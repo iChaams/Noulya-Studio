@@ -1,0 +1,15 @@
+# Site de test (réseau local, HTTPS). deploy.sh le copie en docker-compose.override.yml dans ~/maboutique-staging.
+services:
+  api:
+    environment:
+      NODE_ENV: development
+      PUBLISH_DIR: /publish
+    volumes:
+      - ${PUBLISH_PATH:-${HOME}/maboutique-catalogue}:/publish
+  web:
+    ports:
+      - "${LAN_IP:-192.168.1.10}:443:8443"
+    volumes:
+      - ./nginx/staging.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs/staging.crt:/etc/nginx/staging.crt:ro
+      - ./certs/staging.key:/etc/nginx/staging.key:ro

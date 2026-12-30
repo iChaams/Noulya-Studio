@@ -1,0 +1,22 @@
+{
+  "nom": "Lumières",
+  "description": "Halos colorés qui dérivent sur fond sombre : bougies, décoration, soirées.",
+  "categorie": "anime",
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#121014", "carte": "#1d1a21", "texte": "#f8f1e7", "attenue": "#b3a79b", "accent": "#f59e0b",
+    "or": "#fbbf24", "ligne": "#332d38", "surface": "#1a171e", "bordure_champ": "#4a4250",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "menu": "bouton",
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

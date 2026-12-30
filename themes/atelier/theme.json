@@ -1,0 +1,20 @@
+{
+  "nom": "Atelier",
+  "description": "Colonne à droite, tons terre et cadres en pointillés : esprit artisanal.",
+  "couleurs": {
+    "fond": "#f6efe4", "carte": "#fffaf2", "texte": "#3b2a1e", "attenue": "#84705f", "accent": "#8a4b2a",
+    "or": "#a85f32", "ligne": "#e3d5c1", "surface": "#eee2cf", "bordure_champ": "#d3c0a6",
+    "police_titres": "'Palatino Linotype', 'Book Antiqua', Palatino, serif"
+  },
+  "entete": {
+    "position": "droite", "largeur": "large",
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

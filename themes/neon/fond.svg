@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0418"/><stop offset="1" stop-color="#3a0d5c"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff2e97"/></linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#c)"/>
+<circle cx="800" cy="560" r="290" fill="url(#s)"/>
+<g fill="#2a0a47"><rect x="500" y="540" width="600" height="8"/><rect x="500" y="580" width="600" height="14"/><rect x="500" y="624" width="600" height="20"/></g>
+<path d="M0 650 L170 470 L330 620 L450 540 L600 650Z M1000 650 L1170 500 L1290 600 L1440 440 L1600 650Z" fill="#14052a" stroke="#ff2e97" stroke-width="3"/>
+<rect y="650" width="1600" height="350" fill="#10041f"/>
+<g stroke="#00e5ff" stroke-width="3" fill="none" opacity=".75">
+<path d="M0 650H1600M0 678H1600M0 718H1600M0 775H1600M0 855H1600M0 965H1600"/>
+<path d="M800 650V1000M720 650L440 1000M640 650L80 1000M560 650L0 910M480 650L0 790M880 650L1160 1000M960 650L1520 1000M1040 650L1600 910M1120 650L1600 790"/>
+</g>
+<g fill="#fff" opacity=".8"><circle cx="140" cy="120" r="2"/><circle cx="380" cy="230" r="2"/><circle cx="520" cy="90" r="1.5"/><circle cx="1090" cy="110" r="2"/><circle cx="1300" cy="250" r="1.5"/><circle cx="1500" cy="90" r="2.5"/></g>
+</svg>

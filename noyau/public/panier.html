@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panier – Maboutique</title><link rel="stylesheet" href="/style.css"></head>
+<body data-page="cart"><main class="page">
+<h1>Mon panier</h1>
+<div id="msg" class="msg" role="alert"></div>
+<p id="empty" class="empty" hidden>Votre panier est vide. <a href="/catalogue.html">Découvrir le catalogue</a></p>
+<ul id="lines" class="lines"></ul>
+<div id="summary" class="summary" hidden>
+  <p>Sous-total : <strong id="total"></strong></p>
+  <p class="hint">Frais de livraison calculés à l’étape suivante.</p>
+  <a class="btn" href="/commander.html">Commander</a>
+</div>
+</main><script src="/shop.js" type="module"></script></body></html>

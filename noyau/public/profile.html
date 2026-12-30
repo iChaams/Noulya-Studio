@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace client – Maboutique</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"></head>
+<body data-page="profile"><main class="page" id="space">
+<nav class="space-nav" aria-label="Espace client">
+  <a href="#ventes" data-role="admin">Commandes</a>
+  <a href="#sav" data-role="admin">Réclamations</a>
+  <a href="#annonces" data-role="admin">Annonces</a>
+  <a href="#livraison" data-role="admin">Livraison</a>
+  <a href="#administrateurs" data-role="admin">Administrateurs</a>
+  <a href="#accueil" data-role="client">Tableau de bord</a>
+  <a href="#commandes" data-role="client">Mes commandes</a>
+  <a href="#souhaits" data-role="client">Liste de souhaits</a>
+  <a href="#adresses" data-role="client">Mes adresses</a>
+  <a href="#informations">Mes informations</a>
+  <a href="#securite">Sécurité</a>
+  <a href="#donnees" data-role="client">Mes données</a>
+  <a href="#reclamation" data-role="client">Réclamations</a>
+  <button type="button" id="logout" class="secondary">Se déconnecter</button>
+</nav>
+
+<div class="space-content">
+<div id="msg" class="msg" role="alert"></div>
+
+<form id="completeForm" class="panel" novalidate hidden>
+  <p class="hint">Pour terminer votre inscription, acceptez les conditions.</p>
+  <label class="check"><input name="acceptTerms" type="checkbox" required>
+    <span>J’accepte les conditions d’utilisation et le traitement de mes données pour la gestion de mon compte.</span></label>
+  <button type="submit">Terminer l’inscription</button>
+</form>
+
+<section data-section="ventes" data-role="admin" hidden>
+  <h1>Commandes</h1>
+  <h2>Commandes payées</h2>
+  <ul id="orderList" class="lines"></ul>
+  <h2>Factures et avoirs</h2>
+  <p id="invoiceWarning" class="msg error" hidden>Facturation désactivée : renseignez SELLER_NAME, SELLER_ADDRESS et SELLER_SIRET dans le fichier .env.</p>
+  <ul id="invoiceList" class="lines"></ul>
+</section>
+
+<section data-section="sav" data-role="admin" hidden>
+  <h1 id="claimTitle">Réclamations</h1>
+  <ul id="claimList" class="cards"></ul>
+</section>
+
+<section data-section="annonces" data-role="admin" hidden>
+  <h1>Annonces</h1>
+  <form id="productForm" class="panel" novalidate hidden>
+    <h2 id="formTitle">Nouvelle annonce</h2>
+    <label for="name">Nom</label><input id="name" name="name" maxlength="120" required>
+    <div class="row">
+      <div><label for="category">Catégorie</label><select id="category" name="category"></select></div>
+      <div><label for="material">Finition</label><select id="material" name="material"><option value="">—</option></select></div>
+    </div>
+    <label for="stones">Détails (facultatif)</label><input id="stones" name="stones" maxlength="120">
+    <label for="description">Description</label><textarea id="description" name="description" rows="6" maxlength="4000"></textarea>
+    <div class="row">
+      <div><label for="price">Prix (€)</label><input id="price" name="price" inputmode="decimal" required></div>
+      <div><label for="stock">Stock</label><input id="stock" name="stock" type="number" min="0" value="1" required></div>
+    </div>
+    <label for="sizes">Tailles et quantités (facultatif)</label><input id="sizes" name="sizes" maxlength="400" placeholder="50:2, 52:3, 54:0">
+    <p class="hint">Format taille:quantité, séparés par des virgules. Le stock est alors calculé automatiquement.</p>
+    <label for="photo">Photos (8 maximum, la première est la photo principale)</label>
+    <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    <div id="thumbs" class="admin-thumbs"></div>
+    <button type="submit">Enregistrer</button>
+    <button type="button" id="close" class="secondary">Annuler</button>
+  </form>
+  <div id="adList">
+    <button type="button" id="new">Nouvelle annonce</button>
+    <h2>Mes annonces</h2>
+    <ul id="list" class="lines"></ul>
+  </div>
+</section>
+
+<section data-section="livraison" data-role="admin" hidden>
+  <h1>Livraison</h1>
+  <h2>Livreurs et frais de livraison</h2>
+  <div id="methods"></div>
+</section>
+
+<section data-section="administrateurs" data-role="admin" hidden>
+  <h1>Administrateurs</h1>
+  <ul id="adminList" class="lines"></ul>
+  <form id="adminForm" class="panel" novalidate>
+    <h2>Ajouter un administrateur</h2>
+    <label for="adminEmail">Adresse e-mail</label><input id="adminEmail" name="email" type="email" maxlength="254" required>
+    <p class="hint">Les droits sont acquis dès que le compte de cette adresse est créé et confirmé. Un administrateur ne peut pas passer commande.</p>
+    <button type="submit">Ajouter</button>
+  </form>
+</section>
+
+<section data-section="accueil" data-role="client" hidden>
+  <h1 id="greeting">Espace client</h1>
+  <div class="stats">
+    <a class="panel" href="#commandes"><strong id="statOrders">0</strong> commandes</a>
+    <a class="panel" href="#commandes"><strong id="statCurrent">0</strong> en cours</a>
+    <a class="panel" href="#souhaits"><strong id="statWishes">0</strong> souhaits</a>
+  </div>
+  <h2>Dernière commande</h2>
+  <ul id="lastOrder" class="cards"></ul>
+  <p><a href="/catalogue.html">Découvrir le catalogue</a></p>
+</section>
+
+<section data-section="commandes" data-role="client" hidden>
+  <h1>Mes commandes</h1>
+  <div id="orderFilters" class="chips">
+    <button type="button" class="secondary active" data-filter="all">Toutes</button>
+    <button type="button" class="secondary" data-filter="current">En cours</button>
+    <button type="button" class="secondary" data-filter="shipped">Expédiées</button>
+    <button type="button" class="secondary" data-filter="cancelled">Annulées</button>
+  </div>
+  <p id="noOrders" class="hint">Aucune commande ici.</p>
+  <ul id="orders" class="cards"></ul>
+</section>
+
+<section data-section="reclamation" data-role="client" hidden>
+  <h1>Réclamations</h1>
+  <p id="noClaimOrders" class="hint">Aucune commande à sélectionner. Pour une autre question, <a href="/contact.html">contactez-nous</a>.</p>
+  <form id="claimForm" class="panel" hidden>
+    <label for="claimOrder">Commande concernée</label>
+    <select id="claimOrder" required></select>
+    <label for="claimMessage">Votre message</label>
+    <textarea id="claimMessage" rows="6" minlength="10" maxlength="2000" required></textarea>
+    <p class="hint">Nous vous répondrons ici et par e-mail.</p>
+    <button type="submit">Envoyer</button>
+  </form>
+  <ul id="claims" class="cards"></ul>
+</section>
+
+<section data-section="souhaits" data-role="client" hidden>
+  <h1>Ma liste de souhaits</h1>
+  <p id="noWishes" class="hint">Votre liste est vide. Ajoutez des articles depuis leur fiche.</p>
+  <div id="wishes" class="grid"></div>
+</section>
+
+<section data-section="adresses" data-role="client" hidden>
+  <h1>Mes adresses</h1>
+  <ul id="addresses" class="cards columns"></ul>
+  <form id="addressForm" class="panel">
+    <h2 id="addressTitle">Ajouter une adresse</h2>
+    <div class="row">
+      <div><label for="aFirstName">Prénom</label><input id="aFirstName" name="firstName" autocomplete="given-name" maxlength="60" required></div>
+      <div><label for="aLastName">Nom</label><input id="aLastName" name="lastName" autocomplete="family-name" maxlength="60" required></div>
+    </div>
+    <label for="aCountryCode">Pays</label><select id="aCountryCode" name="countryCode" autocomplete="country"></select>
+    <label for="aLine1">Adresse</label><input id="aLine1" name="line1" autocomplete="address-line1" maxlength="100" required>
+    <label for="aLine2">Complément (facultatif)</label><input id="aLine2" name="line2" autocomplete="address-line2" maxlength="100">
+    <div class="row">
+      <div><label for="aPostalCode">Code postal</label><input id="aPostalCode" name="postalCode" autocomplete="postal-code" maxlength="8" required></div>
+      <div><label for="aCity">Ville</label><input id="aCity" name="city" autocomplete="address-level2" maxlength="60" required></div>
+    </div>
+    <label for="aPhone">Téléphone</label><input id="aPhone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+    <label class="check"><input name="isDefault" type="checkbox"><span>Adresse de livraison par défaut</span></label>
+    <label class="check"><input name="isBilling" type="checkbox"><span>Adresse de facturation par défaut</span></label>
+    <button type="submit">Enregistrer l’adresse</button>
+    <button type="button" id="addressCancel" class="secondary" hidden>Annuler</button>
+  </form>
+</section>
+
+<section data-section="informations" hidden>
+  <h1>Mes informations</h1>
+  <div class="panel"><dl id="info"></dl></div>
+  <form id="form" class="panel" novalidate>
+    <h2>Modifier mon profil</h2>
+    <label for="username">Nom de profil</label><input id="username" name="username" required>
+    <label for="firstName">Prénom</label><input id="firstName" name="firstName" required>
+    <label for="lastName">Nom</label><input id="lastName" name="lastName" required>
+    <button type="submit">Enregistrer</button>
+  </form>
+  <form id="notifyForm" class="panel" data-role="admin" novalidate>
+    <h2>E-mail de notification</h2>
+    <p class="hint">Les avis de commandes et de réclamations arrivent à cette adresse. La connexion à votre compte ne change pas.</p>
+    <label for="notifyEmail">Adresse de notification</label><input id="notifyEmail" name="email" type="email" maxlength="254" required>
+    <button type="submit">Enregistrer</button>
+  </form>
+  <form id="emailForm" class="panel" novalidate>
+    <h2>Changer d’adresse e-mail</h2>
+    <label for="email">Nouvelle adresse</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <p class="hint">L’adresse actuelle reste active tant que la nouvelle n’est pas confirmée.</p>
+    <button type="submit">Envoyer le lien de confirmation</button>
+  </form>
+</section>
+
+<section data-section="securite" hidden>
+  <h1>Sécurité</h1>
+  <form id="passwordForm" class="panel" novalidate>
+    <h2>Mot de passe</h2>
+    <div id="currentPasswordBox"><label for="currentPassword">Ancien mot de passe</label><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" maxlength="128"></div>
+    <label for="newPassword">Nouveau mot de passe</label><input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="12">
+    <label for="newPasswordConfirm">Confirmez le nouveau mot de passe</label><input id="newPasswordConfirm" type="password" autocomplete="new-password">
+    <ul id="criteria" class="criteria"></ul>
+    <button type="submit">Changer le mot de passe</button>
+  </form>
+  <div class="panel">
+    <h2>Double authentification</h2>
+    <p class="hint">Un code envoyé par e-mail est demandé à chaque connexion par mot de passe, et pour les actions sensibles. Vous pouvez aussi ajouter une clé d’accès (empreinte, visage ou code de votre appareil) pour vous identifier sans attendre l’e-mail.</p>
+    <ul id="passkeys"></ul>
+    <button type="button" id="addPasskey">Ajouter une clé d’accès</button>
+  </div>
+  <div class="panel">
+    <h2>Appareils et comptes liés</h2>
+    <div class="actions">
+      <div id="links"></div>
+      <button type="button" id="logoutAll" class="secondary">Déconnecter tous mes appareils</button>
+    </div>
+  </div>
+</section>
+
+<section data-section="donnees" data-role="client" hidden>
+  <h1>Mes données</h1>
+  <div class="panel">
+    <p>Téléchargez une copie de votre profil, de vos adresses, de vos commandes et de votre liste de souhaits.</p>
+    <a class="btn secondary" href="/api/me/export" download>Télécharger mes données</a>
+    <p class="hint"><a href="/confidentialite" target="_blank">Politique de confidentialité</a></p>
+  </div>
+  <div class="panel">
+    <h2>Supprimer mon compte</h2>
+    <p class="hint">Les commandes sont conservées pour les obligations comptables.</p>
+    <button type="button" id="delete" class="danger">Supprimer mon compte</button>
+  </div>
+</section>
+</div>
+
+<dialog id="deleteDialog" aria-labelledby="deleteTitle">
+  <form method="dialog">
+    <h2 id="deleteTitle"></h2>
+    <button value="all" class="danger">Supprimer partout</button>
+    <button value="prod" class="secondary">Seulement en prod</button>
+    <button value="" class="secondary" autofocus>Annuler</button>
+  </form>
+</dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+  <form method="dialog">
+    <h2 id="confirmTitle">Confirmez votre identité</h2>
+    <p class="hint">Par sécurité, cette action demande une vérification.</p>
+    <div id="passwordProof"><label for="confirmPassword">Votre mot de passe actuel</label><input id="confirmPassword" type="password" autocomplete="current-password"></div>
+    <div id="codeProof">
+      <button type="button" id="confirmPasskey" hidden>Confirmer avec ma clé d’accès</button>
+      <label for="confirmCode">Code à 6 chiffres reçu par e-mail</label><input id="confirmCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+      <button type="button" id="confirmSendCode" class="secondary">Envoyer un code par e-mail</button>
+    </div>
+    <p id="confirmError" class="hint" role="status"></p>
+    <button value="ok">Confirmer</button>
+    <button value="cancel" class="secondary" formnovalidate>Annuler</button>
+  </form>
+</dialog>
+</main><script src="/account.js" type="module"></script><script src="/app.js" type="module"></script></body></html>

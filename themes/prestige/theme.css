@@ -1,0 +1,17 @@
+.site-header { background:var(--accent); border-bottom:1px solid var(--gold); }
+.brand, .account a, .nav a, .menu-btn { color:#f6f1e6; }
+.brand { font-family:var(--serif); font-weight:400; letter-spacing:.18em; }
+.nav { background:var(--accent); text-transform:uppercase; letter-spacing:.18em; font-size:.75rem; }
+h1, h2 { font-weight:400; }
+h2 { text-align:center; }
+main.page { max-width:none; width:100%; margin-top:0; }
+main.page > :not(.hero) { max-width:1100px; margin-left:auto; margin-right:auto; width:calc(100% - 32px); }
+main.page > .hero:first-child { margin-top:0; }
+.hero { min-height:72vh; display:flex; flex-direction:column; justify-content:center; align-items:center; color:#fff; padding:64px 20px; background:linear-gradient(rgba(14,28,23,.55), rgba(14,28,23,.65)), var(--banniere, linear-gradient(180deg, #44605f, #7c6a5a 55%, #1e3a30)) center / cover; }
+.hero .overline { color:#e4c98f; }
+.hero h1 { font-size:clamp(2.4rem, 6vw, 5rem); line-height:1.1; max-width:18ch; }
+.hero .btn { border-radius:0; background:#c9a96a; color:#14231d; padding:16px 34px; text-transform:uppercase; letter-spacing:.16em; font-size:.8rem; }
+.story { padding:40px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.card { text-align:center; }
+.card img { aspect-ratio:4 / 5; object-fit:cover; }
+.card-price { color:var(--gold); }

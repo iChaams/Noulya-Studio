@@ -1,0 +1,21 @@
+{
+  "nom": "Jardin",
+  "description": "Feuillages et fleurs en fond fixe, tons vert sauge et crème : botanique et artisanal.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#f6f3ea", "carte": "#fffdf7", "texte": "#1f3526", "attenue": "#66755f", "accent": "#2f5d41",
+    "or": "#b5713f", "ligne": "#e2ddc9", "surface": "#ebe6d4", "bordure_champ": "#ccc5a8",
+    "police_titres": "'Palatino Linotype', 'Book Antiqua', Palatino, serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "gauche", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

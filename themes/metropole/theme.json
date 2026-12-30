@@ -1,0 +1,21 @@
+{
+  "nom": "Métropole",
+  "description": "Ville au crépuscule et titres massifs : mode urbaine, accessoires, high-tech.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#0f0f12", "carte": "#1a1a20", "texte": "#f4f4f5", "attenue": "#a1a1aa", "accent": "#facc15",
+    "or": "#facc15", "ligne": "#2e2e36", "surface": "#17171c", "bordure_champ": "#45454f",
+    "police_titres": "'Arial Black', 'Segoe UI Black', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "gauche", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

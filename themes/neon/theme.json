@@ -1,0 +1,21 @@
+{
+  "nom": "Néon",
+  "description": "Soleil rétro et grille lumineuse en fond fixe, rose et cyan : jeux, high-tech, streetwear.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#0f0520", "carte": "#1a0b33", "texte": "#f5edff", "attenue": "#a99bc4", "accent": "#ff2e97",
+    "or": "#00e5ff", "ligne": "#35205c", "surface": "#180a30", "bordure_champ": "#4a2f7a",
+    "police_titres": "'Arial Black', Impact, sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

@@ -1,0 +1,20 @@
+{
+  "nom": "Épuré",
+  "description": "Menu derrière un bouton, logo centré, beaucoup d’air : pour une petite collection.",
+  "couleurs": {
+    "fond": "#fdfdfc", "carte": "#ffffff", "texte": "#222222", "attenue": "#7a7a7a", "accent": "#222222",
+    "or": "#8a7560", "ligne": "#ececec", "surface": "#f5f4f2", "bordure_champ": "#d8d8d8",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "menu": "bouton",
+    "elements": [
+      { "id": "menu", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "recherche", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

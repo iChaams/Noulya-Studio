@@ -1,0 +1,16 @@
+h1, h2 { font-weight:400; }
+.hero { position:relative; overflow:hidden; min-height:520px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:var(--banniere, linear-gradient(#1d1a21, #121014)) center / cover; }
+.hero::before { content:''; position:absolute; inset:-20%; pointer-events:none; mix-blend-mode:screen; background:
+  radial-gradient(circle at 25% 35%, rgba(245,158,11,.5), transparent 28%),
+  radial-gradient(circle at 75% 65%, rgba(220,38,120,.4), transparent 30%),
+  radial-gradient(circle at 60% 25%, rgba(99,102,241,.35), transparent 26%); }
+.hero > :not(.pastille) { position:relative; }
+.hero h1 { font-size:clamp(2.6rem, 6vw, 5rem); font-style:italic; }
+.hero .btn { border-radius:999px; background:var(--accent); color:#1b1207; }
+.card { background:var(--card); border-radius:14px; padding-bottom:16px; text-align:center; }
+.card:hover { box-shadow:0 0 36px rgba(245,158,11,.35); }
+button, .btn { color:#1b1207; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before { animation:derive 11s ease-in-out infinite alternate; }
+}
+@keyframes derive { from { transform:translate(-7%, -4%) rotate(-6deg); } to { transform:translate(7%, 5%) rotate(8deg); } }

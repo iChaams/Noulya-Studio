@@ -1,0 +1,6 @@
+:root { --bouton:#2fd6a5; --bouton-texte:#04201a; --voile:rgba(4,8,24,.15); --voile-recit:rgba(4,8,24,.5); }
+h1, h2 { font-weight:800; }
+.hero h1 { text-shadow:0 6px 40px rgba(0,0,0,.6); }
+.card { background:var(--card); border:1px solid var(--line); padding-bottom:14px; text-align:center; }
+.card:hover { box-shadow:0 0 34px rgba(47,214,165,.35); }
+button, .btn { color:#04201a; }

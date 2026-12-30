@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9b2"/><stop offset="1" stop-color="#49745a"/></linearGradient>
+<path id="s" d="M0-260 L55-160 L30-160 L90-60 L55-60 L120 60 L20 60 V130 H-20 V60 L-120 60 L-55-60 L-90-60 L-30-160 L-55-160Z"/></defs>
+<rect width="1600" height="1000" fill="url(#c)"/>
+<circle cx="820" cy="200" r="90" fill="#fbf3cd"/>
+<g fill="#7da07c"><use href="#s" x="80" y="640"/><use href="#s" x="280" y="610"/><use href="#s" x="470" y="670"/><use href="#s" x="690" y="640"/><use href="#s" x="900" y="660"/><use href="#s" x="1110" y="620"/><use href="#s" x="1330" y="660"/><use href="#s" x="1530" y="630"/></g>
+<rect y="720" width="1600" height="280" fill="#7da07c"/>
+<g fill="#3f6649" transform="scale(1.5)"><use href="#s" x="40" y="520"/><use href="#s" x="230" y="560"/><use href="#s" x="830" y="560"/><use href="#s" x="1020" y="520"/></g>
+<path d="M0 860 Q400 790 800 870 T1600 850 V1000 H0Z" fill="#2a4a35"/>
+<g fill="#152a1d" transform="scale(2.2)"><use href="#s" x="0" y="370"/><use href="#s" x="120" y="420"/><use href="#s" x="640" y="430"/><use href="#s" x="730" y="360"/></g>
+<rect y="950" width="1600" height="50" fill="#152a1d"/>
+</svg>

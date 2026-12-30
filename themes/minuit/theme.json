@@ -1,0 +1,18 @@
+{
+  "nom": "Minuit",
+  "description": "Noir et blanc, sans fioriture : les produits au premier plan.",
+  "couleurs": {
+    "fond": "#000000", "carte": "#0c0c0c", "texte": "#fafafa", "attenue": "#9a9a9a", "accent": "#e5e5e5",
+    "or": "#ffffff", "ligne": "#242424", "surface": "#0a0a0a", "bordure_champ": "#3a3a3a",
+    "police_titres": "'Century Gothic', 'Segoe UI', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  }
+}

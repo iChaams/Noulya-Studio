@@ -1,0 +1,33 @@
+/* Mise en scène des thèmes immersifs : grande image, fond fixe au défilement, apparitions.
+   Variables propres à chaque thème : --voile, --voile-recit, --clair, --bouton, --bouton-texte. */
+main.page { max-width:none; width:100%; margin-top:0; }
+main.page > :not(.hero, .story) { max-width:1180px; margin-left:auto; margin-right:auto; width:calc(100% - 32px); }
+main.page > .hero:first-child { margin-top:0; }
+h1, h2 { letter-spacing:-.02em; }
+.hero { position:relative; overflow:hidden; min-height:86vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:80px 20px; color:var(--clair, #fff); background:linear-gradient(var(--voile, rgba(0,0,0,.2)), var(--voile, rgba(0,0,0,.2))), var(--banniere) center / cover fixed; }
+.hero h1 { font-size:clamp(2.8rem, 7vw, 6rem); line-height:1.02; max-width:14ch; margin:0 0 18px; }
+.hero .overline { color:inherit; opacity:.85; }
+.hero .btn { border-radius:999px; padding:16px 34px; font-weight:700; background:var(--bouton, var(--gold)); color:var(--bouton-texte, #fff); }
+.hero .btn::after { content:' \2197'; margin-left:14px; }
+.hero::after { content:'\2193'; position:absolute; bottom:18px; left:50%; translate:-50% 0; font-size:1.4rem; opacity:.8; }
+.story { min-height:64vh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:80px 20px; color:var(--clair, #fff); background:linear-gradient(var(--voile-recit, rgba(0,0,0,.45)), var(--voile-recit, rgba(0,0,0,.45))), var(--banniere) center bottom / cover fixed; }
+.story h2 { font-size:clamp(2rem, 4vw, 3.4rem); }
+.story a { color:inherit; font-weight:700; }
+section h2 { text-align:center; }
+.card { border-radius:18px; overflow:hidden; }
+.card img { aspect-ratio:4 / 5; object-fit:cover; transition:scale .5s; }
+.card:hover img { scale:1.07; }
+:is(.hero, .story).al-gauche { align-items:flex-start; }
+:is(.hero, .story).al-droite { align-items:flex-end; }
+/* Sur mobile, le fond fixe est mal pris en charge : il défile avec la page. */
+@media (max-width:760px) { .hero, .story { background-attachment:scroll; } .hero { min-height:76vh; } }
+@media (prefers-reduced-motion:no-preference) {
+  .hero::after { animation:indique 1.8s ease-in-out infinite; }
+  @supports (animation-timeline:view()) {
+    main.page > section:not(.hero) > h2, .story > p, .card, .tile { animation:apparait linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; }
+    .hero > :not(.pastille) { animation:fuit linear both; animation-timeline:scroll(); animation-range:0 90vh; }
+  }
+}
+@keyframes apparait { from { opacity:0; transform:translateY(46px) scale(.96); } }
+@keyframes fuit { to { opacity:0; transform:translateY(-70px); } }
+@keyframes indique { 50% { transform:translateY(9px); } }

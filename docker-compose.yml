@@ -1,0 +1,24 @@
+name: shop-creator
+
+services:
+  cms:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8765:8765" # Seul le tunnel du serveur y accède.
+    environment:
+      CMS_URL: ${CMS_URL:?Définir CMS_URL dans .env (voir .env.example)}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 100
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8765/api/modeles"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

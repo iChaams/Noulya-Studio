@@ -1,0 +1,12 @@
+h1, h2 { font-weight:900; letter-spacing:-.03em; }
+.hero { min-height:500px; display:flex; flex-direction:column; justify-content:center; align-items:center; border-radius:32px; color:#fff; background:var(--banniere, linear-gradient(120deg, #4f46e5, #a21caf, #e11d48, #ea580c, #4f46e5)) center / 300% 300%; }
+.hero h1 { font-size:clamp(2.8rem, 7vw, 5.6rem); }
+.hero .overline { color:#fff; }
+.hero .btn { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.6); color:#fff; border-radius:14px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+.card { background:linear-gradient(160deg, #fff, var(--surface)); border:1px solid var(--line); border-radius:20px; padding:12px 12px 18px; }
+.card img { border-radius:12px; }
+button, .btn { border-radius:14px; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero { animation:spectre 12s ease-in-out infinite; }
+}
+@keyframes spectre { 50% { background-position:100% 100%; } }

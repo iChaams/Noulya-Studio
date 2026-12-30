@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma commande – Maboutique</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"></head>
+<body data-page="order"><main class="page doc">
+<h1 id="title">Ma commande</h1>
+<div id="msg" class="msg" role="alert"></div>
+<div id="order" class="panel" hidden>
+  <p><strong id="status"></strong></p>
+  <ul id="items" class="recap"></ul>
+  <dl id="totals"></dl>
+  <h2>Livraison</h2>
+  <p id="carrier"></p>
+  <p id="address" class="description"></p>
+  <h2>Facturation</h2>
+  <p id="billingAddress" class="description"></p>
+  <div id="actions" class="no-print"></div>
+  <p class="actions"><button type="button" id="print" class="secondary">Imprimer le récapitulatif</button></p>
+  <p class="no-print"><a href="/profile.html#commandes">Retour à mes commandes</a></p>
+</div>
+</main><script src="/checkout.js" type="module"></script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue – Maboutique</title><link rel="stylesheet" href="/style.css"></head>
+<body data-page="catalogue"><main class="page">
+<h1 id="title">Catalogue</h1>
+<nav id="categories" class="tiles universe" aria-label="Catégories"></nav>
+<form id="filters" class="filters" action="/catalogue.html">
+  <input type="hidden" name="category">
+  <input type="search" name="q" placeholder="Rechercher" aria-label="Rechercher" maxlength="80">
+  <select name="material" aria-label="Finition"><option value="">Toutes les finitions</option></select>
+  <input type="number" name="min" min="0" placeholder="Prix min (€)" aria-label="Prix minimum">
+  <input type="number" name="max" min="0" placeholder="Prix max (€)" aria-label="Prix maximum">
+  <select name="sort" aria-label="Trier">
+    <option value="new">Nouveautés</option><option value="price-asc">Prix croissant</option><option value="price-desc">Prix décroissant</option>
+  </select>
+  <button type="submit">Filtrer</button>
+</form>
+<p id="total" class="hint"></p>
+<div id="msg" class="msg" role="alert"></div>
+<div id="results" class="grid"></div>
+<nav id="pager" class="pager" aria-label="Pages"></nav>
+<aside class="ad" hidden></aside>
+</main><script src="/shop.js" type="module"></script></body></html>

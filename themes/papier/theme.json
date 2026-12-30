@@ -1,0 +1,19 @@
+{
+  "nom": "Papier",
+  "description": "Ton crème, filets fins et titres en italique : librairie, papeterie, affiches.",
+  "banniere": "dessous",
+  "couleurs": {
+    "fond": "#faf6ec", "carte": "#fffcf4", "texte": "#2a251d", "attenue": "#7a7264", "accent": "#8a3b12",
+    "or": "#8a6d2f", "ligne": "#ddd3bd", "surface": "#f2ebda", "bordure_champ": "#c9bd9f",
+    "police_titres": "'Palatino Linotype', 'Book Antiqua', Georgia, serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 3, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  }
+}

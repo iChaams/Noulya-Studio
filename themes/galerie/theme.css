@@ -1,0 +1,13 @@
+.brand { font-family:system-ui, sans-serif; font-size:1.4rem; font-weight:800; letter-spacing:.02em; }
+.rang { max-width:none; padding:12px 32px; grid-template-columns:minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+h1, h2 { font-weight:800; letter-spacing:-.02em; }
+main.page { max-width:1100px; }
+.hero { background:linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), var(--banniere, linear-gradient(var(--fg), var(--fg))) center / cover; color:#fff; padding:140px 24px; }
+.hero .overline { color:#ddd; }
+.hero h1 { font-size:clamp(2.8rem, 9vw, 6.5rem); line-height:1; }
+.hero .btn { background:#fff; color:#111; }
+.grid, #featured { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+.card { position:relative; }
+.card img { aspect-ratio:4 / 5; }
+.card-name { font-family:system-ui, sans-serif; font-size:1rem; font-weight:700; }
+@media (max-width:760px) { .rang { padding:12px 16px; } .hero { padding:64px 16px; } .brand { font-size:1.15rem; } }

@@ -1,0 +1,21 @@
+{
+  "nom": "Confiserie",
+  "description": "Bonbons pastel en fond fixe, formes rondes et animations vives : enfants, gourmandises, cadeaux.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#fff7fb", "carte": "#ffffff", "texte": "#3b2254", "attenue": "#7d6b91", "accent": "#7b4dff",
+    "or": "#ff5d9a", "ligne": "#f3dcec", "surface": "#f6e9ff", "bordure_champ": "#dcc3ef",
+    "police_titres": "'Segoe UI Rounded', 'Trebuchet MS', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

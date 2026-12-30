@@ -1,0 +1,21 @@
+{
+  "nom": "Littoral",
+  "description": "Coucher de soleil sur la mer, vagues et voilier en fond fixe : lumineux et estival.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#fffaf3", "carte": "#ffffff", "texte": "#10344a", "attenue": "#5f7685", "accent": "#0f6e8c",
+    "or": "#d9784a", "ligne": "#eee2d2", "surface": "#f7ebdb", "bordure_champ": "#dccbb3",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

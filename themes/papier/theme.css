@@ -1,0 +1,7 @@
+h1, h2 { font-weight:400; font-style:italic; }
+.site-header { border-bottom:3px double var(--line); }
+.hero { background:none; border-block:1px solid var(--line); text-align:center; padding:56px 20px; }
+.hero h1 { font-size:clamp(2.4rem, 5vw, 4rem); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:0; padding:14px 14px 18px; text-align:center; }
+.card img { border:1px solid var(--line); }
+button, .btn { border-radius:0; }

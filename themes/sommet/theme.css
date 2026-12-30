@@ -1,0 +1,5 @@
+:root { --bouton:#e0643a; --bouton-texte:#fff; --voile:rgba(30,20,40,.12); --voile-recit:rgba(30,30,50,.5); }
+h1, h2 { font-weight:800; }
+.hero h1 { text-transform:uppercase; text-shadow:0 4px 30px rgba(40,20,30,.45); }
+.card { background:var(--card); border-radius:6px; padding-bottom:14px; box-shadow:0 10px 30px rgba(29,43,58,.08); }
+.card-price { color:var(--accent); font-weight:700; }

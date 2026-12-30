@@ -1,0 +1,21 @@
+{
+  "categorie": "anime",
+  "nom": "Pop",
+  "banniere": "plein",
+  "description": "Couleurs vives, formes arrondies, recherche en haut et menu en pastilles : jeune et festif.",
+  "couleurs": {
+    "fond": "#fff7fb", "carte": "#ffffff", "texte": "#2a1140", "attenue": "#7b6690", "accent": "#7a2ee6",
+    "or": "#e0367c", "ligne": "#f3ddec", "surface": "#fbe7f4", "bordure_champ": "#e5c6dd",
+    "police_titres": "'Trebuchet MS', 'Segoe UI', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "marque", "ligne": 2, "position": "centre", "visible": true },
+      { "id": "menu", "ligne": 3, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

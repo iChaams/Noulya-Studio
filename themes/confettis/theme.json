@@ -1,0 +1,21 @@
+{
+  "nom": "Confettis",
+  "description": "Pluie de confettis et boutons qui rebondissent : fêtes, cadeaux, jouets.",
+  "categorie": "anime",
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#fffaf0", "carte": "#ffffff", "texte": "#2b1b45", "attenue": "#7b6c93", "accent": "#db2777",
+    "or": "#7c3aed", "ligne": "#f1e4d8", "surface": "#fdf0fa", "bordure_champ": "#e6cfe0",
+    "police_titres": "'Comic Sans MS', 'Trebuchet MS', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

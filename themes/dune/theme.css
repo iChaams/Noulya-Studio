@@ -1,0 +1,6 @@
+:root { --clair:#3d2314; --bouton:#3d2314; --bouton-texte:#faf3ea; --voile:rgba(255,244,232,.1); --voile-recit:rgba(255,240,224,.55); }
+h1, h2 { font-weight:300; text-transform:uppercase; letter-spacing:.08em; }
+.hero h1 { letter-spacing:.1em; }
+.card { border-radius:0; background:transparent; }
+.card-price { color:var(--gold); }
+.hero .btn { border-radius:0; }

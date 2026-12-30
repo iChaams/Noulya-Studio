@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article – Maboutique</title><link rel="stylesheet" href="/style.css"></head>
+<body data-page="product"><main class="page">
+<div id="msg" class="msg" role="alert"></div>
+<article class="product">
+  <div id="gallery" class="gallery"></div>
+  <div>
+    <h1 id="name"></h1>
+    <div id="details">
+      <p id="price" class="price"></p>
+      <div id="sizeBox" hidden>
+        <label for="size">Taille</label>
+        <select id="size"><option value="">Choisir une taille</option></select>
+        <details id="sizeGuide" hidden>
+          <summary>Guide des tailles</summary>
+          <p class="hint">Indiquez ici comment choisir la bonne taille.</p>
+        </details>
+      </div>
+      <button type="button" id="add" disabled>Ajouter au panier</button>
+      <button type="button" id="wish" class="secondary" aria-pressed="false">♡ Ajouter à ma liste de souhaits</button>
+      <p id="soon" class="hint" hidden>La vente en ligne ouvre bientôt. Une question sur cet article ? <a href="/contact.html">Écrivez-nous</a>.</p>
+      <p id="description" class="description"></p>
+      <dl id="facts"></dl>
+    </div>
+  </div>
+</article>
+<section id="related" hidden><h2>Vous aimerez aussi</h2><div id="relatedItems" class="grid"></div></section>
+<aside class="ad" hidden></aside>
+</main><script src="/shop.js" type="module"></script></body></html>

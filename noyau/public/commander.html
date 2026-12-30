@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commander – Maboutique</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"></head>
+<body data-page="checkout"><main class="page checkout-page">
+<h1>Passer la commande</h1>
+<div id="msg" class="msg" role="alert"></div>
+<form id="checkout" hidden>
+<ol class="steps">
+  <li><button type="button" data-goto="0"><span>1</span> Adresse</button></li>
+  <li><button type="button" data-goto="1"><span>2</span> Livraison</button></li>
+  <li><button type="button" data-goto="2"><span>3</span> Paiement</button></li>
+</ol>
+<div class="checkout-layout">
+<div>
+<section class="panel" data-step="0">
+  <h2 tabindex="-1">Où livrer votre commande ?</h2>
+  <div id="savedBox" hidden><label for="saved">Mes adresses</label><select id="saved"></select></div>
+  <div class="row">
+    <div><label for="firstName">Prénom</label><input id="firstName" name="firstName" autocomplete="given-name" maxlength="60" required></div>
+    <div><label for="lastName">Nom</label><input id="lastName" name="lastName" autocomplete="family-name" maxlength="60" required></div>
+  </div>
+  <label for="countryCode">Pays</label><select id="countryCode" name="countryCode" autocomplete="country"></select>
+  <label for="line1">Adresse</label><input id="line1" name="line1" autocomplete="address-line1" maxlength="100" required>
+  <label for="line2">Complément (facultatif)</label><input id="line2" name="line2" autocomplete="address-line2" maxlength="100">
+  <div class="row">
+    <div><label for="postalCode">Code postal</label><input id="postalCode" name="postalCode" autocomplete="postal-code" maxlength="8" required></div>
+    <div><label for="city">Ville</label><input id="city" name="city" autocomplete="address-level2" maxlength="60" required></div>
+  </div>
+  <label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+  <p class="hint">France métropolitaine, Belgique, Luxembourg, Pays-Bas, Espagne et Portugal (hors Canaries, Açores et Madère).</p>
+  <label class="check" id="saveBox"><input name="saveAddress" type="checkbox"><span>Enregistrer cette adresse</span></label>
+
+  <h3>Facturation</h3>
+  <label class="check"><input id="sameBilling" type="checkbox" checked><span>Identique à l’adresse de livraison</span></label>
+  <fieldset id="billing" disabled hidden>
+    <div id="billSavedBox" hidden><label for="billSaved">Mes adresses</label><select id="billSaved"></select></div>
+    <div class="row">
+      <div><label for="billFirstName">Prénom</label><input id="billFirstName" data-bill="firstName" autocomplete="billing given-name" maxlength="60" required></div>
+      <div><label for="billLastName">Nom</label><input id="billLastName" data-bill="lastName" autocomplete="billing family-name" maxlength="60" required></div>
+    </div>
+    <label for="billCountryCode">Pays</label><select id="billCountryCode" data-bill="countryCode" autocomplete="billing country"></select>
+    <label for="billLine1">Adresse</label><input id="billLine1" data-bill="line1" autocomplete="billing address-line1" maxlength="100" required>
+    <label for="billLine2">Complément (facultatif)</label><input id="billLine2" data-bill="line2" autocomplete="billing address-line2" maxlength="100">
+    <div class="row">
+      <div><label for="billPostalCode">Code postal</label><input id="billPostalCode" data-bill="postalCode" autocomplete="billing postal-code" maxlength="8" required></div>
+      <div><label for="billCity">Ville</label><input id="billCity" data-bill="city" autocomplete="billing address-level2" maxlength="60" required></div>
+    </div>
+  </fieldset>
+  <button type="button" data-goto="1">Continuer vers la livraison</button>
+</section>
+
+<section class="panel" data-step="1" hidden>
+  <h2 tabindex="-1">Comment souhaitez-vous être livré ?</h2>
+  <div id="carriers"></div>
+  <div id="relayBox" hidden>
+    <div id="relayFinder" hidden>
+      <label for="relayQuery">Chercher un point relais près de</label>
+      <input id="relayQuery" maxlength="150" placeholder="Adresse, code postal ou ville">
+      <button type="button" id="relaySearch" class="secondary">Chercher</button>
+      <p id="relayNotice" class="hint" aria-live="polite"></p>
+      <label for="relaySelect">Point relais</label><select id="relaySelect"><option value="">Indiquez une adresse puis « Chercher »</option></select>
+      <div id="relayMap" hidden></div>
+    </div>
+    <div id="relayManual">
+      <label for="relay">Point relais souhaité (nom et adresse)</label><input id="relay" name="relay" maxlength="200">
+    </div>
+  </div>
+
+  <button type="button" data-goto="2">Continuer vers le paiement</button>
+</section>
+
+<section class="panel" data-step="2" hidden>
+  <h2 tabindex="-1">Vérifiez et payez</h2>
+  <div class="review">
+    <div><h3>Adresse de livraison</h3><p id="reviewAddress"></p></div>
+    <button type="button" class="secondary" data-goto="0">Modifier</button>
+  </div>
+  <div class="review">
+    <div><h3>Facturation</h3><p id="reviewBilling"></p></div>
+    <button type="button" class="secondary" data-goto="0">Modifier</button>
+  </div>
+  <div class="review">
+    <div><h3>Livraison</h3><p id="reviewShipping"></p></div>
+    <button type="button" class="secondary" data-goto="1">Modifier</button>
+  </div>
+  <label class="check"><input name="acceptTerms" type="checkbox" required>
+    <span>J’accepte les <a href="/cgv.html" target="_blank">conditions générales de vente</a>.</span></label>
+  <button type="submit" id="pay">Commander et payer</button>
+  <p class="hint">Vous serez redirigé vers Stripe pour payer par carte, Apple Pay ou Google Pay. Maboutique n’a jamais accès à votre numéro de carte. La flèche de retour de la page de paiement vous ramène ici pour modifier votre commande.</p>
+</section>
+</div>
+<aside class="panel order-summary">
+  <h2>Votre commande</h2>
+  <ul id="items" class="recap"></ul>
+  <dl id="totals"></dl>
+  <p><a href="/panier.html">← Modifier mon panier</a></p>
+</aside>
+</div>
+</form>
+</main><script src="/checkout.js" type="module"></script></body></html>

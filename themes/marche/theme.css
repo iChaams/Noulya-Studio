@@ -1,0 +1,23 @@
+.site-header { background:var(--accent); border-bottom:0; }
+.rang { padding:12px 16px; }
+.brand, .account a, .menu-btn { color:#fff; }
+.brand { font-family:system-ui, sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:0; text-transform:none; }
+.brand img { background:#fff; border-radius:8px; }
+.account a:hover { color:#fff; text-decoration:underline; }
+.search input[type=search] { border:0; border-radius:999px; padding:12px 20px; }
+.nav { background:var(--card); text-transform:none; letter-spacing:0; font-size:.9rem; }
+.menu.seul .nav { padding:10px 16px; gap:8px; }
+.nav a { padding:5px 12px; border-radius:999px; background-color:var(--surface); }
+@media (min-width:761px) { .pos-haut .rang:not(.sans-centre) { grid-template-columns:auto minmax(0, 1fr) auto; } }
+h1, h2 { font-weight:700; }
+main.page { margin-top:16px; }
+main.page > section { margin-top:24px; }
+.hero { padding:24px 16px; border-radius:12px; }
+.hero h1 { font-size:1.6rem; }
+.story { text-align:left; border-top:1px solid var(--line); }
+.grid, #featured { grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px; }
+.card img { border-radius:6px; }
+.card-name { font-family:system-ui, sans-serif; font-size:.95rem; }
+.card-price { color:var(--gold); font-weight:700; font-size:1.1rem; }
+@media (max-width:420px) { .grid, #featured { grid-template-columns:repeat(2, minmax(0, 1fr)); } }

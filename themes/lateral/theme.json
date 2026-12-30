@@ -1,0 +1,20 @@
+{
+  "nom": "Menu latéral",
+  "description": "Logo, recherche et menu dans une colonne à gauche (en haut sur mobile), cartes arrondies.",
+  "couleurs": {
+    "fond": "#f5f6f8", "carte": "#ffffff", "texte": "#172033", "attenue": "#64708a", "accent": "#2453d6",
+    "or": "#2453d6", "ligne": "#dde2ec", "surface": "#e8edf8", "bordure_champ": "#c6cede",
+    "police_titres": "system-ui, sans-serif"
+  },
+  "entete": {
+    "position": "gauche",
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "gauche", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

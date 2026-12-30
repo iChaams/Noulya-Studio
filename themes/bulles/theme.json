@@ -1,0 +1,21 @@
+{
+  "nom": "Bulles",
+  "description": "Des bulles montent derrière le titre : savons, cosmétiques, boissons, univers enfant.",
+  "categorie": "anime",
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#f4fbff", "carte": "#ffffff", "texte": "#14324a", "attenue": "#64839a", "accent": "#0ea5e9",
+    "or": "#0284c7", "ligne": "#d7ecf7", "surface": "#e6f5fd", "bordure_champ": "#b6dcee",
+    "police_titres": "'Trebuchet MS', 'Segoe UI', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

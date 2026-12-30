@@ -1,0 +1,21 @@
+{
+  "nom": "Prisme",
+  "description": "Dégradé mouvant et cartes en verre : marques jeunes, numérique, création.",
+  "categorie": "anime",
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#faf9ff", "carte": "#ffffff", "texte": "#171331", "attenue": "#6e6a8a", "accent": "#6d28d9",
+    "or": "#be185d", "ligne": "#e7e3fb", "surface": "#f1eefe", "bordure_champ": "#d2ccf5",
+    "police_titres": "'Segoe UI', Roboto, sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

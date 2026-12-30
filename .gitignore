@@ -1,0 +1,4 @@
+sorties/
+secrets/
+__pycache__/
+/.env

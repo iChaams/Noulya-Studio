@@ -1,0 +1,21 @@
+{
+  "nom": "Comptoir",
+  "description": "Grand titre centré puis large image en dessous, tons chauds : gourmandise et boissons.",
+  "banniere": "dessous",
+  "couleurs": {
+    "fond": "#f8f4ee", "carte": "#fffdf9", "texte": "#1f1714", "attenue": "#77685f", "accent": "#6e1f2e",
+    "or": "#8a2a3b", "ligne": "#e8ded2", "surface": "#f1e8dd", "bordure_champ": "#d8cabb",
+    "police_titres": "'Trebuchet MS', 'Segoe UI', sans-serif"
+  },
+  "entete": {
+    "fixe": true,
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

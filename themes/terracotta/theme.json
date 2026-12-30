@@ -1,0 +1,20 @@
+{
+  "nom": "Terracotta",
+  "description": "Terre cuite et arches : poterie, décoration, artisanat.",
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#fbf3ec", "carte": "#fff9f4", "texte": "#3b231a", "attenue": "#8b6b5e", "accent": "#b4532f",
+    "or": "#a9702d", "ligne": "#ecd8ca", "surface": "#f5e4d7", "bordure_champ": "#ddc0ac",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "recherche", "ligne": 2, "position": "gauche", "visible": true },
+      { "id": "compte", "ligne": 2, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 2, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

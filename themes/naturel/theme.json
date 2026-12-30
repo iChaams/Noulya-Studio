@@ -1,0 +1,21 @@
+{
+  "nom": "Naturel",
+  "description": "Texte à gauche et image à droite, boutons arrondis, tons crème et sauge : artisanat et bien-être.",
+  "banniere": "cote",
+  "couleurs": {
+    "fond": "#f7f5ee", "carte": "#ffffff", "texte": "#1d3a2b", "attenue": "#647265", "accent": "#1d3a2b",
+    "or": "#5f7f35", "ligne": "#e3e1d3", "surface": "#ecead9", "bordure_champ": "#cfd0bd",
+    "police_titres": "'Segoe UI', system-ui, sans-serif"
+  },
+  "entete": {
+    "menu": "mobile",
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

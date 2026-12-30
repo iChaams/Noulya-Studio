@@ -1,0 +1,20 @@
+{
+  "nom": "Dune",
+  "description": "Dunes chaudes en fond fixe, grands titres fins : déco, mode, objets faits main.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#faf3ea", "carte": "#fffaf4", "texte": "#3d2314", "attenue": "#85695a", "accent": "#9c5533",
+    "or": "#b86f3c", "ligne": "#ecdccb", "surface": "#f2e3d1", "bordure_champ": "#d9c2a8",
+    "police_titres": "'Century Gothic', 'Trebuchet MS', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

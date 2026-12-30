@@ -1,0 +1,22 @@
+{
+  "nom": "Rebelle",
+  "description": "Bannière plein écran, très grands titres serrés, boutons francs : mode et urbain.",
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#ffffff", "carte": "#ffffff", "texte": "#14122b", "attenue": "#6b6880", "accent": "#14122b",
+    "or": "#e8338b", "ligne": "#e8e6f0", "surface": "#eeedf5", "bordure_champ": "#c9c6da",
+    "police_titres": "'Arial Narrow', 'Roboto Condensed', Impact, sans-serif"
+  },
+  "entete": {
+    "fixe": true,
+    "menu": "bouton",
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "recherche", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

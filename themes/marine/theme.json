@@ -1,0 +1,14 @@
+{
+  "nom": "Marine",
+  "description": "Bleu profond, touches dorées et colonne de menu à droite : élégant et structuré.",
+  "banniere": "cote",
+  "couleurs": {
+    "fond": "#ffffff", "carte": "#ffffff", "texte": "#10233f", "attenue": "#5d6b82", "accent": "#14315c",
+    "or": "#a8832f", "ligne": "#dde3ee", "surface": "#eef2f9", "bordure_champ": "#c6cfe0",
+    "police_titres": "Cambria, Georgia, serif"
+  },
+  "entete": {
+    "position": "droite"
+  },
+  "animations": "douces"
+}

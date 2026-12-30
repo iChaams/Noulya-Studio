@@ -1,0 +1,7 @@
+.hero { background:var(--card); border:2px dashed var(--champ); border-radius:6px; padding:56px 24px; }
+.story { background:var(--surface); padding:32px; border-radius:6px; }
+.card { background:var(--card); padding:12px 12px 16px; box-shadow:0 3px 12px rgba(59,42,30,.12); text-align:center; }
+.card:nth-child(odd) { rotate:-.6deg; }
+.card:nth-child(even) { rotate:.6deg; }
+.grid, #featured { grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:28px; }
+.nav a { font-family:var(--serif); font-size:1.05rem; text-transform:none; letter-spacing:0; }

@@ -1,0 +1,7 @@
+.hero { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; min-height:400px; padding:48px 45% 48px 40px; color:#fff; background:var(--banniere, linear-gradient(90deg, var(--accent) 60%, var(--gold) 60%)) center / cover; }
+.hero .overline { color:#e8cf8f; }
+.hero .btn { background:var(--gold); color:#fff; }
+.card { border-top:4px solid var(--accent); background:var(--surface); padding-bottom:16px; text-align:center; }
+.card:hover { border-top-color:var(--gold); }
+.card-price { color:var(--gold); font-weight:700; }
+@media (max-width:760px) { .hero { padding:36px 20px; } }

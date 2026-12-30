@@ -1,0 +1,18 @@
+# Production en mode vitrine : docker compose -f docker-compose.yml -f docker-compose.vitrine.yml up -d --build
+services:
+  api:
+    environment:
+      SHOWCASE: "true"
+      CATALOG_DIR: /catalogue
+    volumes:
+      - ${CATALOG_PATH:?}:/catalogue:ro
+    logging: &logging
+      driver: json-file
+      options: { max-size: 10m, max-file: "5" }
+
+  web:
+    ports: !override
+      - "127.0.0.1:${PUBLIC_PORT:-80}:80"
+    volumes:
+      - ./nginx/vitrine.conf:/etc/nginx/conf.d/default.conf:ro
+    logging: *logging

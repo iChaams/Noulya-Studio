@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd1e3"/><stop offset=".5" stop-color="#e3d4ff"/><stop offset="1" stop-color="#c4f0ea"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#c)"/>
+<circle cx="180" cy="190" r="150" fill="#ff8fb8"/>
+<circle cx="1430" cy="220" r="110" fill="#ffd166"/>
+<circle cx="1330" cy="830" r="200" fill="#8ee3d6"/>
+<circle cx="260" cy="850" r="120" fill="#b59cff"/>
+<g fill="none" stroke="#fff" stroke-width="34" opacity=".85"><circle cx="1330" cy="830" r="120"/><circle cx="180" cy="190" r="80"/></g>
+<g fill="none" stroke-width="28" stroke-linecap="round">
+<path d="M420 120q60-60 120 0t120 0" stroke="#8a63ff"/>
+<path d="M960 880q60-60 120 0t120 0" stroke="#ff6fa5"/>
+<path d="M100 520l90 60" stroke="#2ec4b6"/><path d="M1500 500l-70 80" stroke="#ff6fa5"/>
+</g>
+<g fill="#fff"><circle cx="520" cy="860" r="34"/><circle cx="1120" cy="140" r="46"/><circle cx="900" cy="80" r="16"/><circle cx="700" cy="930" r="18"/></g>
+<path d="M1150 330l26 52 58 9-42 40 10 58-52-28-52 28 10-58-42-40 58-9Z" fill="#8a63ff" opacity=".7"/>
+<path d="M400 640l20 40 44 7-32 31 8 44-40-21-40 21 8-44-32-31 44-7Z" fill="#ffd166"/>
+</svg>

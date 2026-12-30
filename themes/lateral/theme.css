@@ -1,0 +1,12 @@
+h1, h2 { font-weight:700; }
+.hero { border-radius:16px; text-align:left; padding:48px 40px; }
+.story { text-align:left; background:var(--card); border-radius:16px; padding:28px; }
+.card { background:var(--card); border-radius:14px; overflow:hidden; padding-bottom:12px; box-shadow:0 2px 10px rgba(23,32,51,.07); }
+.card-name, .card-price, .card .tag { padding:0 14px; }
+.tile, .panel, input:not([type=checkbox], [type=radio]), select, textarea, button, .btn { border-radius:10px; }
+.nav a { border-radius:8px; }
+@media (min-width:761px) {
+  :is(.pos-gauche, .pos-droite) .nav { gap:2px; }
+  :is(.pos-gauche, .pos-droite) .nav a { padding:9px 10px; align-self:stretch; }
+  :is(.pos-gauche, .pos-droite) .nav a:hover { background:var(--surface); }
+}

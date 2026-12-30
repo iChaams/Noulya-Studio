@@ -1,0 +1,12 @@
+.brand { font-family:var(--serif); font-weight:700; letter-spacing:-.02em; text-transform:none; }
+h1, h2 { font-weight:400; letter-spacing:-.03em; }
+h2 { text-align:center; }
+.hero { background:none; padding:40px 16px 0; }
+.hero h1 { font-size:clamp(2.6rem, 7.5vw, 5.6rem); line-height:1; max-width:14ch; margin:0 auto 18px; }
+.hero .btn { border-radius:2px; background:var(--accent); padding:16px 30px; }
+.hero .btn::after { content:' \2197'; margin-left:18px; }
+.hero::after { content:''; display:block; height:clamp(200px, 34vw, 420px); margin-top:40px; border-radius:6px; background:var(--banniere, radial-gradient(ellipse at 50% 110%, #d9b98c 0 40%, transparent 41%), linear-gradient(180deg, #5a1724, #8a2a3b 70%, #cdb08c 70%)) center / cover; }
+.hero > .pastille { background:var(--accent); }
+.tile, .card { border-radius:6px; }
+.card { text-align:center; }
+.card-price { color:var(--accent); font-weight:700; }

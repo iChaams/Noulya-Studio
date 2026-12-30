@@ -1,0 +1,20 @@
+{
+  "nom": "Prestige",
+  "description": "Titre élégant centré sur une grande image, en-tête foncé et touches dorées : haut de gamme.",
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#fbf9f5", "carte": "#ffffff", "texte": "#1e3a30", "attenue": "#6f766f", "accent": "#1e3a30",
+    "or": "#a9854a", "ligne": "#e9e3d6", "surface": "#efe9dc", "bordure_champ": "#d5cdbb",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

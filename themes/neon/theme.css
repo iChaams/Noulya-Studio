@@ -1,0 +1,7 @@
+:root { --bouton:#00e5ff; --bouton-texte:#0f0520; --voile:rgba(11,4,24,.3); --voile-recit:rgba(11,4,24,.55); }
+h1, h2 { text-transform:uppercase; }
+.hero h1 { text-shadow:0 0 14px #ff2e97, 0 0 44px #ff2e97; }
+.card { background:var(--card); border:1px solid var(--accent); border-radius:6px; padding-bottom:14px; text-align:center; }
+.card:hover { box-shadow:0 0 28px var(--accent); }
+.card-price { color:var(--gold); }
+.hero .btn { border-radius:4px; box-shadow:0 0 24px #00e5ff; }

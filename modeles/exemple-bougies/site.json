@@ -1,0 +1,42 @@
+{
+  "identifiant": "lueur",
+  "domaine": "lueur.example",
+  "nom": "Lueur",
+  "editeur": { "nom": "Atelier Lueur", "ville": "69001 Lyon" },
+  "serveur": { "ip_locale": "192.168.1.10" },
+  "theme": { "fond": "#f7f5f0", "accent": "#2f4a3c", "or": "#b06a3b", "surface": "#eee7db" },
+  "catalogue": {
+    "categories": { "bougies": "Bougies", "diffuseurs": "Diffuseurs", "coffrets": "Coffrets" },
+    "matiere": "Cire végétale",
+    "finitions": { "ivoire": "Ivoire", "sauge": "Sauge", "ambre": "Ambre" }
+  },
+  "textes": {
+    "public/layout.js": { "Rechercher un article": "Rechercher une bougie" },
+    "public/contact.html": { "Une question sur un article ou une idée de cadeau ?": "Une question sur une bougie ou une idée de cadeau ?" },
+    "public/shop.js": {
+      "['Détails', p.stones]": "['Parfum', p.stones]",
+      "Choisissez une taille.": "Choisissez un format.",
+      "– taille ${size}": "– format ${size}"
+    },
+    "public/checkout.js": { "– taille ${size}": "– format ${size}" },
+    "src/invoices.js": { "(taille ${i.size})": "(format ${i.size})" },
+    "src/payments.js": { "– taille ${i.size}": "– format ${i.size}" },
+    "src/shop.js": { "Tailles invalides.": "Formats invalides." },
+    "public/profile.html": {
+      "Détails (facultatif)": "Parfum (facultatif)",
+      "Tailles et quantités (facultatif)": "Formats et quantités (facultatif)",
+      "Format taille:quantité": "Saisie format:quantité"
+    },
+    "public/produit.html": {
+      ">Taille</label>": ">Format</label>",
+      "Choisir une taille": "Choisir un format",
+      "Guide des tailles": "Guide des formats",
+      "Indiquez ici comment choisir la bonne taille.": "Choisissez la contenance souhaitée."
+    },
+    "public/cgv.html": {
+      "vend [À COMPLÉTER : nature des produits].": "vend des bougies et des parfums d’intérieur.",
+      " [À COMPLÉTER : autres exclusions éventuelles.]": ""
+    }
+  },
+  "mots_interdits": ["maboutique", "bijou", "bague", "collier", "bracelet", "parure", "inoxydable"]
+}

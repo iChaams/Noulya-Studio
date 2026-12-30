@@ -1,0 +1,23 @@
+{
+  "nom": "Marché",
+  "description": "En-tête coloré avec grande recherche, articles avant la bannière, grille dense : pour un large catalogue.",
+  "couleurs": {
+    "fond": "#eef1ec", "carte": "#ffffff", "texte": "#1d2b22", "attenue": "#66756b", "accent": "#1f7a4d",
+    "or": "#c2620e", "ligne": "#dbe2da", "surface": "#e2efe6", "bordure_champ": "#c3d0c5",
+    "police_titres": "system-ui, sans-serif"
+  },
+  "entete": {
+    "fixe": true,
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "gauche", "visible": true }
+    ]
+  },
+  "animations": "vives",
+  "mise_en_page": {
+    "public/index.html": { "ordre": { "": ["section", "section.hero", "section.story"] } }
+  }
+}

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Générateur de boutiques</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Générateur de boutiques</h1>
+  <button id="nouveau" type="button">＋ Nouveau site</button>
+  <button id="ouvrir" type="button" title="Reprendre un fichier « -projet.json » téléchargé">Ouvrir un projet</button>
+  <input id="fichier_projet" type="file" accept=".json,application/json" hidden>
+  <select id="modeles" hidden></select>
+  <button id="previsualiser" type="button">Prévisualiser</button>
+  <button id="telecharger" type="button" class="principal">Télécharger</button>
+</header>
+<div id="message" role="alert" hidden></div>
+<main>
+  <aside id="panneau">
+  <nav id="onglets" role="tablist" aria-label="Réglages">
+    <button type="button" role="tab" data-onglet="theme">Thème</button>
+    <button type="button" role="tab" data-onglet="identite">Identité</button>
+    <button type="button" role="tab" data-onglet="catalogue">Catalogue</button>
+    <button type="button" role="tab" data-onglet="blocs">Pages</button>
+    <button type="button" role="tab" data-onglet="entete">En-tête et menu</button>
+    <button type="button" role="tab" data-onglet="animations">Animations</button>
+    <button type="button" role="tab" data-onglet="textes">Textes</button>
+    <button type="button" role="tab" data-onglet="publicite">Publicité</button>
+    <button type="button" role="tab" data-onglet="serveur">Serveur et Docker</button>
+    <button type="button" role="tab" data-onglet="generer">Télécharger</button>
+  </nav>
+  <form id="formulaire">
+    <section data-panneau="blocs">
+      <p class="aide">Cliquez un bloc (ici ou dans l'aperçu) : ses réglages s'affichent à droite. Glissez pour réordonner.</p>
+      <div id="blocs_page"></div>
+      <button id="ajouter_bloc" type="button" class="principal">＋ Ajouter un bloc</button>
+      <button id="page_origine" type="button" hidden>Revenir à la page d'origine</button>
+      <button id="vers_details" type="button">Retouches fines (avancé)</button>
+    </section>
+
+    <section data-panneau="animations">
+      <p class="aide">Cliquez n'importe quel élément de l'aperçu pour l'animer. Ci-dessous, les animations posées.</p>
+      <div id="liste_effets"></div>
+    </section>
+
+    <section data-panneau="identite">
+      <table class="reglages">
+        <tr><th>Nom de la boutique</th><td><input name="nom" required></td></tr>
+        <tr><th>Domaine (sans www)</th><td><input name="domaine" required></td></tr>
+        <tr><th>Adresse de contact</th><td><input name="contact" placeholder="contact@domaine"></td></tr>
+        <tr><th>Éditeur</th><td><input name="editeur" required></td></tr>
+        <tr><th>Ville de l'éditeur</th><td><input name="ville" required></td></tr>
+      </table>
+      <h2>Logo (SVG)</h2>
+      <table class="liste"><tbody id="logo"></tbody></table>
+      <details>
+        <summary>Avancé</summary>
+        <table class="reglages">
+          <tr><th>Texte à côté du logo</th><td><input name="enseigne" placeholder="nom de la boutique"></td></tr>
+          <tr><th>Identifiant technique</th><td><input name="identifiant" required></td></tr>
+          <tr><th>Nom du dépôt</th><td><input name="depot" placeholder="identifiant"></td></tr>
+        </table>
+        <p class="aide">Ne plus changer l'identifiant après la mise en service.</p>
+      </details>
+    </section>
+
+    <section data-panneau="theme">
+      <select name="modele_theme" hidden></select>
+      <div id="themes"></div>
+      <h2>Couleurs</h2>
+      <div id="couleurs" class="couleurs"></div>
+      <h2>Police, ambiance et bannière</h2>
+      <table class="reglages">
+        <tr><th>Police des titres</th><td><input name="police_titres"></td></tr>
+        <tr><th>Animations d'ambiance</th><td><select name="animations">
+          <option value="aucune">Aucune</option><option value="douces">Douces</option><option value="vives">Vives</option>
+        </select></td></tr>
+        <tr><th>Image de bannière<br><small>JPEG, PNG, WebP, 2 Mo</small></th><td><input id="banniere" type="file" accept="image/jpeg,image/png,image/webp">
+          <span id="banniere_nom" class="aide"></span> <button id="banniere_retirer" type="button">Retirer l'image</button></td></tr>
+      </table>
+      <details>
+        <summary>Avancé</summary>
+        <table class="reglages">
+          <tr><th>CSS en plus</th><td><textarea name="css" rows="4" spellcheck="false"></textarea></td></tr>
+        </table>
+      </details>
+    </section>
+
+    <section data-panneau="entete">
+      <p class="aide">Cliquez une disposition. Pour ajuster, cliquez un élément dans l'aperçu : une barre d'outils apparaît au-dessus.</p>
+      <div id="presets"></div>
+      <h2>Liens du menu</h2>
+      <div id="liens" class="cases"></div>
+      <details id="avance_entete">
+        <summary>Personnaliser en détail</summary>
+      <table class="reglages">
+        <tr><th>Position</th><td><select id="e_position">
+          <option value="haut">En haut</option><option value="gauche">Colonne à gauche</option><option value="droite">Colonne à droite</option>
+        </select></td></tr>
+        <tr><th>Menu</th><td><select id="e_menu">
+          <option value="visible">Toujours visible</option><option value="bouton">Caché derrière un bouton</option>
+          <option value="mobile">Bouton sur mobile seulement</option>
+        </select></td></tr>
+        <tr><th>Largeur de la colonne</th><td><select id="e_largeur">
+          <option value="etroite">Étroite</option><option value="moyenne">Moyenne</option><option value="large">Large</option>
+        </select></td></tr>
+        <tr><th>Fixe au défilement</th><td><input id="e_fixe" type="checkbox"></td></tr>
+      </table>
+      <h2>Éléments de l'en-tête</h2>
+      <p class="aide">Glissez un élément vers une case, ou contre un autre élément pour l'ancrer (à gauche, à droite, au-dessus, en dessous). Cela marche aussi dans l'aperçu.</p>
+      <div id="plateau"></div>
+      <div id="reserve"></div>
+      <button id="ajouter_boite" type="button">+ Ajouter un panneau vide</button>
+      <div id="fiche_entete" class="fiche"></div>
+      <details id="precis">
+        <summary>Réglages précis</summary>
+        <table class="liste">
+          <thead><tr><th>Élément</th><th>Ligne</th><th>Position</th><th>Ordre</th><th>Visible</th></tr></thead>
+          <tbody id="elements_entete"></tbody>
+        </table>
+      </details>
+      </details>
+      <button id="retablir_entete" type="button">Revenir à l'en-tête du thème</button>
+    </section>
+
+    <section data-panneau="mise">
+      <button id="vers_blocs" type="button">← Retour aux blocs</button>
+      <p class="aide">Cliquez un élément dans l'aperçu : la barre d'outils permet de le monter, l'aligner, modifier son texte ou le masquer. Ci-dessous, les grandes parties de la page.</p>
+      <div id="sections"></div>
+      <details id="avance_mise">
+        <summary>Avancé : tous les éléments, panneaux et tailles</summary>
+      <p class="aide">Glissez une ligne, ou un bloc dans l'aperçu : en haut ou en bas pour l'ordre, sur un côté pour le placer à côté, au milieu d'un panneau pour le mettre dedans.</p>
+      <button id="ajouter_boite_bloc" type="button">+ Ajouter un panneau vide</button>
+      <div id="fiche_bloc" class="fiche"></div>
+      <table class="liste">
+        <thead><tr><th>Élément</th><th>Alignement</th><th>Ordre</th><th>Visible</th></tr></thead>
+        <tbody id="blocs"></tbody>
+      </table>
+      </details>
+      <button id="retablir" type="button">Rétablir la page</button>
+    </section>
+
+    <section data-panneau="catalogue">
+      <h2>Catégories de produits</h2>
+      <div data-liste="categories" data-nouveau="Nouvelle catégorie"></div>
+      <h2>Finitions</h2>
+      <div data-liste="finitions" data-nouveau="Nouvelle finition"></div>
+      <table class="reglages">
+        <tr><th>Matière</th><td><input name="matiere" required></td></tr>
+        <tr><th>Guide des tailles</th><td><select name="categorie_guide"></select></td></tr>
+      </table>
+      <textarea name="categories" hidden></textarea>
+      <textarea name="finitions" hidden></textarea>
+      <h2>Images (SVG)</h2>
+      <table class="liste"><tbody id="images"></tbody></table>
+    </section>
+
+    <section data-panneau="publicite">
+      <h2>Annonce et promotion</h2>
+      <table class="reglages">
+        <tr><th>Barre d'annonce</th><td><input name="promo_bandeau" maxlength="120" placeholder="Livraison offerte dès 60 €"></td></tr>
+        <tr><th>Lien de l'annonce</th><td><input name="promo_lien" maxlength="100" placeholder="/catalogue.html"></td></tr>
+        <tr><th>Pastille de la bannière</th><td><input name="promo_pastille" maxlength="30" placeholder="-20 %"></td></tr>
+      </table>
+      <h2>Google AdSense</h2>
+      <table class="reglages">
+        <tr><th>Identifiant éditeur<br><small>pub- et 16 chiffres</small></th><td><input name="pub_editeur" placeholder="pub-0000000000000000" maxlength="20" autocomplete="off"></td></tr>
+      </table>
+      <p class="aide">Une fois renseigné, le site généré reçoit <code>ads.txt</code> et la balise de vérification demandée par Google. Aucune publicité n'est encore chargée : il faudra d'abord un compte approuvé et un bandeau de consentement certifié.</p>
+      <h2>Emplacements réservés</h2>
+      <table class="reglages">
+        <tr><th>Accueil</th><td><select name="pub_index"><option value="oui">Oui</option><option value="non">Non</option></select></td></tr>
+        <tr><th>Catalogue</th><td><select name="pub_catalogue"><option value="oui">Oui</option><option value="non">Non</option></select></td></tr>
+        <tr><th>Fiche produit</th><td><select name="pub_produit"><option value="oui">Oui</option><option value="non">Non</option></select></td></tr>
+      </table>
+      <p class="aide">Les cadres « emplacement réservé » apparaissent dans l'aperçu ; sur le site, ils restent masqués tant que <code>ADS_PREVIEW</code> n'est pas activé.</p>
+    </section>
+
+    <section data-panneau="serveur">
+      <p class="aide">Tout a une valeur par défaut : ne changez que le nécessaire. Ces choix sont écrits dans Docker, nginx, les scripts et le guide de déploiement.</p>
+      <ul class="alertes"></ul>
+      <table class="reglages">
+        <tr><th>Adresse locale du serveur</th><td><input name="ip_locale" required></td></tr>
+        <tr><th>Autres sites du serveur<br><small>sous-domaines vérifiés par check.sh</small></th><td><input name="autres_sites" placeholder="aucun"></td></tr>
+        <tr><th>Sélecteur DKIM<br><small>donné par le service d'e-mail</small></th><td><input name="selecteur_dkim" placeholder="default"></td></tr>
+      </table>
+      <div id="serveur_reglages"></div>
+      <h2>Variables d'environnement et secrets</h2>
+      <p class="aide">Facultatives. Écrites dans le <code>.env</code> du fichier téléchargé, que Git n'envoie pas. Les secrets ne sont gardés nulle part ailleurs : à ressaisir après avoir rechargé la page.</p>
+      <div id="serveur_variables"></div>
+    </section>
+
+    <section data-panneau="textes">
+      <table class="reglages"><tr><th>Page</th><td><select id="page"></select></td></tr></table>
+      <table class="liste textes"><tbody id="textes"></tbody></table>
+    </section>
+
+    <section data-panneau="generer">
+      <h2>À compléter avant la mise en ligne</h2>
+      <ul id="manques"></ul>
+      <ul class="alertes"></ul>
+      <p class="aide">Rien n'empêche de télécharger tout de suite pour essayer.</p>
+      <div class="actions">
+        <button id="previsualiser_ici" type="button">Prévisualiser</button>
+        <button id="telecharger_ici" type="button" class="principal">Télécharger (zip)</button>
+      </div>
+      <p class="aide">Le zip contient le dossier du site, prêt à envoyer dans votre dépôt, et un fichier <code>-projet.json</code> pour reprendre vos réglages ici (« Ouvrir un projet »). Suivre ensuite <code>DEPLOIEMENT.md</code> : dépôt Git, serveur, Docker et Cloudflare restent à votre charge.</p>
+    </section>
+  </form>
+  <nav id="pas"><button id="precedent" type="button"></button><button id="suivant" type="button" class="principal"></button></nav>
+  </aside>
+  <div id="poignee" role="separator" aria-orientation="vertical" aria-label="Largeur du panneau" tabindex="0" title="Glisser pour élargir le panneau"></div>
+  <section id="apercu">
+    <nav>
+      <button id="annuler" type="button" title="Annuler (Ctrl+Z)" disabled>↶ Annuler</button>
+      <button id="refaire" type="button" title="Rétablir (Ctrl+Y)" disabled>↷ Rétablir</button>
+      <select id="vue" aria-label="Page affichée">
+        <option value="">Accueil</option>
+        <option value="catalogue.html">Catalogue</option>
+        <option value="produit.html?id=10">Fiche produit</option>
+        <option value="panier.html">Panier</option>
+        <option value="login.html">Connexion</option>
+        <option value="register.html">Inscription</option>
+        <option value="maison.html">La Maison</option>
+        <option value="contact.html">Contact</option>
+        <option value="cgv.html">Conditions de vente</option>
+        <option value="mentions-legales.html">Mentions légales</option>
+      </select>
+      <button id="ordinateur" type="button">Ordinateur</button>
+      <button id="mobile" type="button">Mobile</button>
+      <button id="rejouer" type="button">▶ Rejouer les animations</button>
+    </nav>
+    <iframe id="cadre" title="Aperçu du site"></iframe>
+  </section>
+  <aside id="inspecteur" hidden></aside>
+</main>
+<div id="accueil" hidden>
+  <button id="accueil_fermer" type="button" title="Fermer">✕</button>
+  <section data-etape="themes">
+    <h2>1. Choisissez un thème</h2>
+    <p>Couleurs, polices et disposition se changent ensuite à volonté.</p>
+    <div id="accueil_familles" class="segments"></div>
+    <div id="accueil_themes"></div>
+    <h3>Ou reprendre votre travail</h3>
+    <div id="accueil_reprise" class="actions"></div>
+    <h3>Ou partir d'un exemple</h3>
+    <div id="accueil_modeles" class="actions"></div>
+  </section>
+  <section data-etape="infos" hidden>
+    <h2>2. Votre boutique</h2>
+    <p id="accueil_choisi"></p>
+    <form id="a_form">
+      <label>Nom de la boutique <input id="a_nom" required maxlength="40"></label>
+      <label>Domaine, sans www <small>facultatif</small> <input id="a_domaine" maxlength="80" placeholder="maboutique.fr"></label>
+      <label>Adresse de contact <small>facultatif</small> <input id="a_contact" type="email" maxlength="80"></label>
+      <label>Vos catégories de produits <small>facultatif, une par ligne</small> <textarea id="a_categories" rows="4" maxlength="400" placeholder="Bougies&#10;Diffuseurs&#10;Coffrets"></textarea></label>
+      <div class="actions">
+        <button id="a_retour" type="button">← Thèmes</button>
+        <button id="a_generer" class="principal">Télécharger maintenant</button>
+        <button id="a_personnaliser">Personnaliser →</button>
+      </div>
+    </form>
+  </section>
+</div>
+<datalist id="liens_connus">
+  <option value="/catalogue.html"></option>
+  <option value="/maison.html"></option>
+  <option value="/contact.html"></option>
+  <option value="/register.html"></option>
+</datalist>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

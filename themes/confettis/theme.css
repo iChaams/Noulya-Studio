@@ -1,0 +1,23 @@
+.hero { position:relative; overflow:hidden; min-height:440px; display:flex; flex-direction:column; justify-content:center; align-items:center; border-radius:28px; background:var(--banniere, #2b1b45) center / cover; color:#fff; }
+.hero::before { content:''; position:absolute; inset:0; pointer-events:none; background:
+  radial-gradient(ellipse 3px 9px at 12% 18%, #f472b6 95%, transparent) 0 0 / 230px 260px,
+  radial-gradient(ellipse 9px 3px at 58% 8%, #facc15 95%, transparent) 0 0 / 230px 260px,
+  radial-gradient(circle 4px at 85% 42%, #34d399 95%, transparent) 0 0 / 230px 260px,
+  radial-gradient(ellipse 3px 9px at 36% 62%, #60a5fa 95%, transparent) 0 0 / 230px 260px,
+  radial-gradient(ellipse 9px 3px at 74% 86%, #f472b6 95%, transparent) 0 0 / 230px 260px,
+  radial-gradient(circle 4px at 8% 78%, #facc15 95%, transparent) 0 0 / 230px 260px; }
+.hero > :not(.pastille) { position:relative; text-shadow:0 3px 12px rgba(0,0,0,.9); }
+.hero h1 { font-size:clamp(2.4rem, 5.5vw, 4.6rem); }
+.hero .overline { color:#facc15; }
+.hero .btn { background:var(--accent); color:#fff; border-radius:999px; text-shadow:none; }
+.card { background:var(--card); border:3px solid var(--line); border-radius:22px; padding:10px 10px 16px; text-align:center; }
+.card:nth-child(3n+1):hover { border-color:#f472b6; rotate:-1.5deg; }
+.card:nth-child(3n+2):hover { border-color:#facc15; rotate:1.5deg; }
+.card:nth-child(3n+3):hover { border-color:#34d399; rotate:-1deg; }
+button, .btn, .tile { border-radius:999px; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before { animation:tombe 9s linear infinite; }
+  .hero .btn { animation:rebond 1.8s ease-in-out infinite; }
+}
+@keyframes tombe { to { background-position:0 260px; } }
+@keyframes rebond { 40% { transform:translateY(-10px); } 60% { transform:translateY(-3px); } }

@@ -1,0 +1,8 @@
+:root { --bouton:#facc15; --bouton-texte:#111; --voile:rgba(10,8,20,.2); --voile-recit:rgba(10,8,20,.6); }
+h1, h2 { text-transform:uppercase; }
+.hero { align-items:flex-start; text-align:left; padding-left:8vw; }
+.hero h1 { font-size:clamp(3rem, 8vw, 7rem); line-height:.95; }
+.hero .btn { border-radius:0; }
+.card { background:var(--card); border-radius:0; padding-bottom:14px; }
+.card:hover { box-shadow:8px 8px 0 var(--accent); }
+button, .btn { border-radius:0; color:#111; }

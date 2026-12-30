@@ -1,0 +1,22 @@
+{
+  "nom": "Cosmos",
+  "description": "Planètes et nébuleuse, menu derrière un bouton : pour des produits hors du commun.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#0a0716", "carte": "#15102a", "texte": "#f2eefe", "attenue": "#a99fca", "accent": "#8b5cf6",
+    "or": "#f7b267", "ligne": "#2b2250", "surface": "#120d24", "bordure_champ": "#43367a",
+    "police_titres": "'Century Gothic', 'Segoe UI', sans-serif"
+  },
+  "entete": {
+    "menu": "bouton",
+    "elements": [
+      { "id": "menu", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

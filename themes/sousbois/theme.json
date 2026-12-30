@@ -1,0 +1,16 @@
+{
+  "nom": "Sous-bois",
+  "description": "Forêt profonde et colonne de menu à gauche : artisanat, bois, produits naturels.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#f4f1e8", "carte": "#fffdf7", "texte": "#213022", "attenue": "#6d7a68", "accent": "#35633f",
+    "or": "#9a7b3c", "ligne": "#dcd7c6", "surface": "#e9e4d3", "bordure_champ": "#c4bea9",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "position": "gauche",
+    "largeur": "moyenne"
+  },
+  "animations": "douces"
+}

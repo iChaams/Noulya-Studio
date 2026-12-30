@@ -1,0 +1,15 @@
+h1, h2 { font-weight:800; letter-spacing:-.02em; }
+.hero { position:relative; overflow:hidden; min-height:480px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:60px 20px 130px; border-radius:24px; color:#fff; background:var(--banniere, linear-gradient(170deg, #155e75, #14b8a6)) center / cover; }
+.hero::before, .hero::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:90px; pointer-events:none; background:radial-gradient(60px 45px at 50% 100%, var(--bg) 98%, transparent) 0 100% / 120px 60px repeat-x; }
+.hero::after { bottom:12px; height:70px; opacity:.35; background-position:60px 100%; }
+.hero > :not(.pastille) { position:relative; z-index:1; }
+.hero h1 { font-size:clamp(2.4rem, 5.5vw, 4.8rem); }
+.hero .overline { color:#fff; }
+.hero .btn { background:var(--gold); color:#fff; border-radius:999px; font-weight:700; }
+.card { background:var(--card); border-radius:16px; padding-bottom:14px; overflow:hidden; box-shadow:0 8px 22px rgba(15,41,66,.1); }
+button, .btn { border-radius:999px; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before { animation:houle 6s linear infinite; }
+  .hero::after { animation:houle 4s linear infinite reverse; }
+}
+@keyframes houle { from { background-position-x:0; } to { background-position-x:120px; } }

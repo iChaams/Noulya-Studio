@@ -1,0 +1,8 @@
+h1, h2 { font-weight:400; text-transform:uppercase; letter-spacing:.18em; }
+.hero { background:var(--banniere, none) center / cover; min-height:420px; display:flex; flex-direction:column; justify-content:center; align-items:center; border-bottom:1px solid var(--line); }
+.hero .btn { background:transparent; border:1px solid var(--text); color:var(--text); }
+.hero .btn:hover { background:var(--text); color:var(--bg); }
+.card { background:none; border-radius:0; text-align:left; }
+.card img { filter:grayscale(1); transition:filter .4s; }
+.card:hover img { filter:none; }
+button, .btn { border-radius:0; color:#000; }

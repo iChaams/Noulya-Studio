@@ -1,0 +1,21 @@
+{
+  "nom": "Sommet",
+  "description": "Lever de soleil sur les cimes, fond fixe au défilement : grands espaces et plein air.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#f6f3ee", "carte": "#ffffff", "texte": "#1d2b3a", "attenue": "#6b7787", "accent": "#e0643a",
+    "or": "#c4772f", "ligne": "#e2ddd3", "surface": "#ece6dc", "bordure_champ": "#cfc8bb",
+    "police_titres": "'Segoe UI', Roboto, sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

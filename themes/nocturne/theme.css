@@ -1,0 +1,8 @@
+:root { color-scheme:dark; }
+.hero { background:radial-gradient(ellipse at top, var(--surface), var(--bg) 70%); padding:80px 16px; }
+.hero h1, .story h2, .card-price { color:var(--gold); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; text-align:center; }
+.card:hover { border-color:var(--gold); }
+.card img { border-radius:4px; }
+.msg.error { background:#3b1a1a; color:#ffb4b4; }
+.msg.ok { background:#14301f; color:#9ee6bd; }

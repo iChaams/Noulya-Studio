@@ -1,0 +1,21 @@
+{
+  "nom": "Abysses",
+  "description": "Plongée dans les profondeurs : rayons de lumière, bulles et apparitions au défilement.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#031a26", "carte": "#08283a", "texte": "#e6fbff", "attenue": "#8fb8c6", "accent": "#27c4d9",
+    "or": "#9df3ff", "ligne": "#104257", "surface": "#062232", "bordure_champ": "#1c5a72",
+    "police_titres": "'Segoe UI', Roboto, sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 2, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

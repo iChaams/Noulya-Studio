@@ -1,0 +1,22 @@
+{
+  "nom": "Magazine",
+  "description": "Logo et menu centrés, grands titres alignés à gauche, photos en hauteur sur trois colonnes.",
+  "couleurs": {
+    "fond": "#ffffff", "carte": "#ffffff", "texte": "#141414", "attenue": "#6d6d6d", "accent": "#141414",
+    "or": "#b0413e", "ligne": "#e6e6e6", "surface": "#f4f1ee", "bordure_champ": "#cccccc",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "recherche", "ligne": 2, "position": "centre", "visible": true },
+      { "id": "menu", "ligne": 3, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces",
+  "mise_en_page": {
+    "public/index.html": { "ordre": { "": ["section.hero", "section.story", "div#msg", "section"] } }
+  }
+}

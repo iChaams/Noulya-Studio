@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b6f8e"/><stop offset="1" stop-color="#021018"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#c)"/>
+<g fill="#bff6ff" opacity=".12"><path d="M300 0 L420 0 L260 1000 L60 1000Z M700 0 L780 0 L820 1000 L640 1000Z M1100 0 L1250 0 L1500 1000 L1260 1000Z"/></g>
+<g fill="none" stroke="#c9f8ff" stroke-width="3" opacity=".55"><circle cx="180" cy="640" r="16"/><circle cx="210" cy="560" r="9"/><circle cx="170" cy="480" r="22"/><circle cx="1400" cy="700" r="12"/><circle cx="1430" cy="610" r="26"/><circle cx="1390" cy="500" r="8"/><circle cx="1010" cy="220" r="10"/></g>
+<g fill="#04202c"><path d="M250 420 q60-45 130 0 q-70 45-130 0 l-40 28 v-56Z M1220 260 q50-35 105 0 q-55 35-105 0 l-32 22 v-44Z"/></g>
+<g fill="none" stroke="#0a4a45" stroke-width="22" stroke-linecap="round"><path d="M90 1000 q40-90 0-170 q-35-80 10-160 M170 1000 q-30-70 10-130 q30-50 0-110 M1480 1000 q-45-90 0-180 q40-80-5-150 M1540 1000 q30-60 0-120"/></g>
+<path d="M0 940 Q400 870 800 940 T1600 920 V1000 H0Z" fill="#010b10"/>
+</svg>

@@ -1,0 +1,12 @@
+.brand { font-family:var(--serif); font-weight:700; letter-spacing:-.02em; text-transform:none; }
+h1, h2 { font-weight:700; letter-spacing:-.02em; }
+button, .btn { border-radius:999px; }
+.hero { position:relative; min-height:440px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; text-align:left; padding:48px 52% 48px clamp(20px, 5vw, 56px); border-radius:28px; overflow:hidden; background:var(--surface); }
+.hero::after { content:''; position:absolute; inset:0 0 0 52%; background:var(--banniere, radial-gradient(circle at 60% 45%, #c9d98f 0 22%, transparent 23%), linear-gradient(160deg, #cdd5bd, #8fa283)) center / cover; }
+.hero h1 { font-size:clamp(2.4rem, 5.5vw, 4.4rem); line-height:1.02; margin:0 0 16px; }
+.hero .btn { padding:16px 30px; font-weight:600; }
+.hero .btn::after { content:' \2197'; margin-left:18px; }
+.hero > .pastille { z-index:2; background:#d8ee78; color:var(--fg); }
+.card img { border-radius:20px; }
+.card-name { font-family:var(--serif); font-size:1.05rem; font-weight:600; }
+@media (max-width:760px) { .hero { padding:32px 20px 260px; justify-content:flex-start; } .hero::after { inset:auto 0 0 0; height:230px; } }

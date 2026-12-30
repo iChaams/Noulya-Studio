@@ -1,0 +1,15 @@
+{
+  "reference": true,
+  "identifiant": "maboutique",
+  "depot": "maboutique-site",
+  "domaine": "maboutique.example",
+  "nom": "Maboutique",
+  "editeur": { "nom": "Éditeur Exemple", "ville": "00000 Ville" },
+  "serveur": { "ip_locale": "192.168.1.10", "autres_sites": "autre-site", "selecteur_dkim": "selecteur-dkim" },
+  "catalogue": {
+    "categories": { "nouveautes": "Nouveautés", "collections": "Collections", "accessoires": "Accessoires" },
+    "matiere": "Matière à préciser",
+    "finitions": { "standard": "Standard", "premium": "Premium" },
+    "categorie_guide": "collections"
+  }
+}

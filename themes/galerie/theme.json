@@ -1,0 +1,23 @@
+{
+  "categorie": "anime",
+  "nom": "Galerie",
+  "banniere": "plein",
+  "description": "Grandes images en deux colonnes, menu à côté du logo : pour les beaux visuels.",
+  "couleurs": {
+    "fond": "#ffffff", "carte": "#ffffff", "texte": "#0f0f0f", "attenue": "#707070", "accent": "#0f0f0f",
+    "or": "#555555", "ligne": "#eeeeee", "surface": "#f2f2f2", "bordure_champ": "#d0d0d0",
+    "police_titres": "system-ui, sans-serif"
+  },
+  "entete": {
+    "fixe": true,
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "recherche", "ligne": 2, "position": "centre", "visible": true }
+    ],
+    "menu": "mobile"
+  },
+  "animations": "vives"
+}

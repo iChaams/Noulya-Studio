@@ -1,0 +1,19 @@
+h1, h2 { font-weight:800; }
+.hero { position:relative; overflow:hidden; min-height:460px; display:flex; flex-direction:column; justify-content:center; align-items:center; border-radius:40px; color:#fff; background:var(--banniere, linear-gradient(160deg, #38bdf8, #0369a1)) center / cover; }
+.hero::before { content:''; position:absolute; inset:0; pointer-events:none; background:
+  radial-gradient(circle, rgba(255,255,255,.35) 0 18px, transparent 20px) 0 0 / 230px 230px,
+  radial-gradient(circle, rgba(255,255,255,.28) 0 9px, transparent 11px) 60px 90px / 140px 140px,
+  radial-gradient(circle, transparent 30px, rgba(255,255,255,.4) 31px 33px, transparent 35px) 110px 40px / 310px 310px; }
+.hero > :not(.pastille) { position:relative; }
+.hero h1 { font-size:clamp(2.4rem, 5vw, 4.4rem); }
+.hero .overline { color:#fff; }
+.hero .btn { background:#fff; color:#0369a1; border-radius:999px; font-weight:700; }
+.card { background:var(--card); border-radius:30px; padding:12px 12px 18px; box-shadow:0 10px 28px rgba(14,116,190,.12); text-align:center; }
+.card img { border-radius:50%; aspect-ratio:1; object-fit:cover; }
+button, .btn, .tile { border-radius:999px; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before { animation:bulles 14s linear infinite; }
+  .card:hover { animation:flotte 1.6s ease-in-out infinite; }
+}
+@keyframes bulles { to { background-position:0 -460px, 60px -470px, 110px -580px; } }
+@keyframes flotte { 50% { transform:translateY(-8px); } }
