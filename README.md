@@ -56,7 +56,7 @@ cd shop-creator
 cp .env.example .env    # CMS_URL=https://votre-adresse
 docker compose up -d --build
 ```
-Dans le tunnel, une seule route : votre adresse → `HTTP` `localhost:8765` (si `cloudflared` tourne dans un conteneur, le placer sur le même réseau Docker et viser `cms:8765`). `CMS_URL` doit être exactement l'adresse publique, sinon les requêtes sont refusées.
+Dans le tunnel, une seule route : votre adresse → `HTTP` `localhost:8765` (en `HTTPS`, Cloudflare répond 502 ; si `cloudflared` tourne dans un conteneur, le placer sur le même réseau Docker et viser `cms:8765`). `CMS_URL` doit être exactement l'adresse publique, sinon les requêtes sont refusées.
 
 Mise à jour : `git pull` puis `docker compose up -d --build`.
 
