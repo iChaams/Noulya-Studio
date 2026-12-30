@@ -4,7 +4,7 @@ import time
 
 RESERVE = 60          # Demandes possibles d'un coup par visiteur,
 RECHARGE = 1.0        # puis par seconde.
-SIMULTANEES = 3       # Demandes en cours par visiteur.
+SIMULTANEES = 6       # Demandes en cours par visiteur : ce qu'un navigateur ouvre à la fois.
 COUTS = {'/api/telecharger': 10, '/api/code': 4, '/api/projet': 3}
 
 TEXTE_MAXI = 20_000

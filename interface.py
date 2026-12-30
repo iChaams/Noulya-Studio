@@ -389,7 +389,19 @@ class Interface(BaseHTTPRequestHandler):
         except ConnectionError:
             pass  # Page rechargée avant la fin de l'envoi.
 
+    restant = 0  # Octets de l'envoi pas encore lus.
+
+    def vider(self):
+        """Lit la fin d'un envoi refusé : sinon la coupure ferait perdre la réponse au navigateur."""
+        echeance = time.monotonic() + DUREE_ENVOI
+        while self.restant and time.monotonic() < echeance:
+            morceau = self.rfile.read1(min(self.restant, 65536))
+            if not morceau:
+                break
+            self.restant -= len(morceau)
+
     def json(self, donnees, code=200):
+        self.vider()
         self.repondre(json.dumps(donnees, ensure_ascii=False).encode('utf-8'), 'application/json', code)
 
     def fichier(self, nom, contenu):
@@ -428,6 +440,7 @@ class Interface(BaseHTTPRequestHandler):
     def do_POST(self):
         origine = self.headers.get('Origin', '')
         taille = self.headers.get('Content-Length', '')
+        self.restant = int(taille) if taille.isdigit() and int(taille) <= TAILLE_MAXI else 0
         if (not self.hote_admis() or origine not in origines_interface()
                 or urlsplit(origine).netloc != self.headers.get('Host')
                 or self.headers.get('Content-Type') != 'application/json' or not taille.isdigit()
@@ -458,9 +471,11 @@ class Interface(BaseHTTPRequestHandler):
         while taille:
             morceau = self.rfile.read1(min(taille, 65536))
             if not morceau or time.monotonic() > echeance:
+                self.restant = 0
                 raise protection.Refus('Envoi interrompu ou trop lent.', 408)
             morceaux.append(morceau)
             taille -= len(morceau)
+            self.restant = taille
         return b''.join(morceaux)
 
     def traiter(self, chemin, taille):
@@ -491,6 +506,7 @@ class Interface(BaseHTTPRequestHandler):
 class Serveur(ThreadingHTTPServer):
     """Au-delà de 64 connexions, les suivantes sont fermées : les fils ne s'accumulent pas."""
     places = threading.BoundedSemaphore(64)
+    request_queue_size = 64  # 5 par défaut : une page ouvre plus de connexions.
 
     def process_request(self, request, client_address):
         if not self.places.acquire(blocking=False):

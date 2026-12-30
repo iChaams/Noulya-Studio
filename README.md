@@ -62,7 +62,7 @@ Mise à jour : `git pull` puis `docker compose up -d --build`.
 
 **Service public.** Il n'y a pas de comptes et le serveur ne garde rien. Il se protège lui-même (`protection.py`) :
 
-- par visiteur (adresse `CF-Connecting-IP`) : rafale de 60 points, puis 1 par seconde (téléchargement 10, code 4, projet 3, le reste 1) et 3 demandes à la fois ;
+- par visiteur (adresse `CF-Connecting-IP`) : rafale de 60 points, puis 1 par seconde (téléchargement 10, code 4, projet 3, le reste 1) et 6 demandes à la fois ;
 - envois de 16 Mo et 60 s au plus, textes, images et profondeur bornés, 2 générations et 64 connexions simultanées ;
 - demandes d'une autre origine et secrets refusés, CSP sur les pages, rien de la saisie dans les journaux ;
 - conteneur en lecture seule, sans privilèges, limité en mémoire, processeur et journaux, ouvert sur `127.0.0.1` seulement.
