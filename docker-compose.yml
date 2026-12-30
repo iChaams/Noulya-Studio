@@ -16,7 +16,9 @@ services:
     security_opt:
       - no-new-privileges:true
     mem_limit: 512m
+    cpus: "2" # Le serveur héberge d'autres services.
     pids_limit: 100
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8765/api/modeles"]
       interval: 30s

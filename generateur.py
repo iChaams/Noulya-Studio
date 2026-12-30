@@ -66,8 +66,9 @@ class Erreur(Exception):
 
 
 def controle(valeur, motif, champ):
-    if not isinstance(valeur, str) or not re.fullmatch(motif, valeur):
-        raise Erreur(f'{champ} : valeur invalide ({valeur!r}).')
+    # Courtes par nature : ces valeurs sont recopiées des centaines de fois dans le site.
+    if not isinstance(valeur, str) or len(valeur) > 300 or not re.fullmatch(motif, valeur):
+        raise Erreur(f'{champ} : valeur invalide ({str(valeur)[:100]!r}).')
     return valeur
 
 

@@ -23,6 +23,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import generateur as g
+import protection
 
 WEB = g.RACINE / 'web'
 PORT = 8765
@@ -41,13 +42,18 @@ NATURES = {'title': 'Titre de l’onglet du navigateur', 'h1': 'Grand titre', 'h
 ECOUTE = os.environ.get('CMS_ECOUTE', '127.0.0.1')
 URL = os.environ.get('CMS_URL', '').rstrip('/')
 LOCAUX = ('127.0.0.1', 'localhost')
-TAILLE_MAXI = 20_000_000
+TAILLE_MAXI = 16_000_000
+DUREE_ENVOI = 60
 # Adresse demandée → fichier de web/.
 FICHIERS = {**{n: n for n in ('index.html', 'style.css', 'app.js', 'editeur.js', 'assistant.js', 'serveur.js',
-                             'boutique.js')},
+                             'boutique.js', 'zip.js')},
             '__sw.js': 'sw.js', '__modes.js': 'modes.js', '__selection.js': 'selection.js'}
-# Borne le travail simultané quand plusieurs personnes utilisent le service.
-travaux = threading.BoundedSemaphore(4)
+# Bornent la mémoire et le processeur quand plusieurs personnes utilisent le service.
+receptions = threading.BoundedSemaphore(8)
+travaux = threading.BoundedSemaphore(2)
+quotas = protection.Quotas()
+CSP = ("default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; "
+       "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 
 
 def origines_interface():
@@ -130,7 +136,12 @@ def lire_modele(nom, propre=None):
 
 
 def variables_saisies(demande):
-    """Seulement ce que le visiteur a saisi : le dossier secrets/ du poste n'est jamais lu ici."""
+    """Seulement ce que le visiteur a saisi : le dossier secrets/ du poste n'est jamais lu ici.
+
+    Les secrets ne sont pas admis : le navigateur les écrit lui-même dans le .env du zip.
+    """
+    if any(g.serveur.PAR_VARIABLE.get(k, {}).get('secret') for k in demande.get('variables', {})):
+        raise g.Erreur('Les secrets ne doivent pas quitter votre navigateur : actualisez la page (Ctrl+F5).')
     try:
         return g.serveur.fusionner({}, demande.get('variables', {}))
     except g.serveur.Invalide as e:
@@ -195,7 +206,8 @@ def brouillon(demande):
         for cle, texte in modifications.items():
             if cle not in connus:
                 continue
-            texte = ' '.join(texte.splitlines())
+            # « @@…@@ » désigne une variable des modèles : saisi à la main, il multiplierait le texte.
+            texte = re.sub('@{2,}', '@', ' '.join(texte.splitlines()))[:5000]
             if chemin.endswith('.js'):
                 texte = texte.replace("'", '’').replace('\\', '')
             else:
@@ -316,10 +328,11 @@ def archive(identifiant, sortie, fiche):
 
 
 def telecharger(demande):
+    """Le zip et le texte du .env, auquel le navigateur ajoute les secrets avant de l'y ranger."""
     _site, v, sortie = construire(demande)
     valeurs = variables_saisies(demande)
-    g.ajouter_env(sortie, v, valeurs)
-    return v['identifiant'], archive(v['identifiant'], sortie, projet(demande, valeurs))
+    env = g.serveur.fichier_env(sortie['.env.example'].decode('utf-8'), valeurs, v) if '.env.example' in sortie else ''
+    return v['identifiant'], archive(v['identifiant'], sortie, projet(demande, valeurs)), env
 
 
 def action(chemin, demande):
@@ -367,6 +380,7 @@ class Interface(BaseHTTPRequestHandler):
         self.send_header('Referrer-Policy', 'no-referrer')
         # L'aperçu vient du navigateur (sw.js) : seules les pages du générateur sortent d'ici.
         self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('Content-Security-Policy', CSP)
         for nom, valeur in entetes:
             self.send_header(nom, valeur)
         self.end_headers()
@@ -382,6 +396,10 @@ class Interface(BaseHTTPRequestHandler):
         type_ = TYPES.get(Path(nom).suffix) or mimetypes.guess_type(nom)[0] or 'application/octet-stream'
         self.repondre(contenu, type_)
 
+    def visiteur(self):
+        # Le port n'est ouvert qu'au tunnel, qui transmet l'adresse réelle.
+        return self.headers.get('CF-Connecting-IP') or self.client_address[0]
+
     def do_GET(self):
         url = urlsplit(self.path)
         if not self.hote_admis():
@@ -390,7 +408,13 @@ class Interface(BaseHTTPRequestHandler):
             if url.path == '/api/modeles':
                 return self.json({'modeles': modeles()})
             if url.path == '/api/modele':
-                return self.json(lire_modele(parse_qs(url.query).get('nom', [''])[0]))
+                quotas.entrer(self.visiteur(), url.path)
+                try:
+                    return self.json(lire_modele(parse_qs(url.query).get('nom', [''])[0]))
+                finally:
+                    quotas.sortir(self.visiteur())
+        except protection.Refus as e:
+            return self.json({'error': str(e)}, e.code)
         except (g.Erreur, ValueError, KeyError) as e:
             return self.json({'error': str(e)}, 400)
         nom = url.path.lstrip('/') or 'index.html'
@@ -409,25 +433,82 @@ class Interface(BaseHTTPRequestHandler):
                 or self.headers.get('Content-Type') != 'application/json' or not taille.isdigit()
                 or int(taille) > TAILLE_MAXI):
             return self.json({'error': 'Refusé.'}, 403)
+        chemin, visiteur = urlsplit(self.path).path, self.visiteur()
         try:
-            demande = json.loads(self.rfile.read(int(taille)))
-            chemin = urlsplit(self.path).path
-            with travaux:
-                if chemin == '/api/telecharger':
-                    identifiant, contenu = telecharger(demande)
-                else:
-                    return self.json(action(chemin, demande))
-            self.repondre(contenu, 'application/zip', entetes=[
-                ('Content-Disposition', f'attachment; filename="{identifiant}.zip"')])
-        except (g.Erreur, ValueError, KeyError, TypeError, AttributeError) as e:
-            self.json({'error': str(e)}, 400)
+            quotas.entrer(visiteur, chemin)
+        except protection.Refus as e:
+            return self.json({'error': str(e)}, e.code)
+        try:
+            self.traiter(chemin, int(taille))
+        except protection.Refus as e:
+            self.json({'error': str(e)}, e.code)
+        except (g.Erreur, ValueError, KeyError, TypeError, AttributeError, RecursionError) as e:
+            self.json({'error': str(e)[:500]}, 400)
+        except ConnectionError:
+            pass
         except Exception as e:  # Imprévu : un message vaut mieux qu'une coupure.
-            print(f'{type(e).__name__} : {e}', flush=True)
+            # Le détail n'est pas journalisé : il peut contenir la saisie d'un visiteur.
+            print(f'Erreur sur {chemin[:40]!r} : {type(e).__name__}', flush=True)
             self.json({'error': 'Erreur inattendue du générateur.'}, 500)
+        finally:
+            quotas.sortir(visiteur)
+
+    def recevoir(self, taille):
+        morceaux, echeance = [], time.monotonic() + DUREE_ENVOI
+        while taille:
+            morceau = self.rfile.read1(min(taille, 65536))
+            if not morceau or time.monotonic() > echeance:
+                raise protection.Refus('Envoi interrompu ou trop lent.', 408)
+            morceaux.append(morceau)
+            taille -= len(morceau)
+        return b''.join(morceaux)
+
+    def traiter(self, chemin, taille):
+        occupe = protection.Refus('Le générateur est très demandé : réessayez dans un instant.', 503)
+        if not receptions.acquire(timeout=10):
+            raise occupe
+        try:
+            demande = json.loads(self.recevoir(taille))
+            protection.borner(demande)
+            if not travaux.acquire(timeout=20):
+                raise occupe
+            try:
+                if chemin == '/api/telecharger':
+                    identifiant, contenu, env = telecharger(demande)
+                else:
+                    resultat = action(chemin, demande)
+            finally:
+                travaux.release()
+        finally:
+            receptions.release()
+        if chemin != '/api/telecharger':
+            return self.json(resultat)
+        self.repondre(contenu, 'application/zip', entetes=[
+            ('Content-Disposition', f'attachment; filename="{identifiant}.zip"'),
+            ('X-Env', base64.b64encode(env.encode('utf-8')).decode('ascii'))])
+
+
+class Serveur(ThreadingHTTPServer):
+    """Au-delà de 64 connexions, les suivantes sont fermées : les fils ne s'accumulent pas."""
+    places = threading.BoundedSemaphore(64)
+
+    def process_request(self, request, client_address):
+        if not self.places.acquire(blocking=False):
+            return self.shutdown_request(request)
+        super().process_request(request, client_address)
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.places.release()
+
+    def handle_error(self, request, client_address):
+        pass  # Connexion rompue : rien à journaliser.
 
 
 def main():
-    serveur = ThreadingHTTPServer((ECOUTE, PORT), Interface)
+    serveur = Serveur((ECOUTE, PORT), Interface)
     threading.Thread(target=serveur.serve_forever, daemon=True).start()
     adresse = URL or f'http://127.0.0.1:{PORT}/'
     print(f'Interface : {adresse} (Ctrl+C pour arrêter)', flush=True)

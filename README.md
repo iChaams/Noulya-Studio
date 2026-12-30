@@ -32,7 +32,7 @@ Les rubriques sont numérotées dans l'ordre conseillé, avec « Précédent » 
 | 11. Serveur et Docker | Adresse du serveur, ports, ressources, images, conteneurs, nginx, sécurité, sauvegardes, redirections, services ajoutés, variables du `.env` |
 | 12. Télécharger | Ce qui reste à compléter (liens directs), avertissements, prévisualisation, téléchargement, consultation du code généré (lecture seule, sans le `.env`) |
 
-**Secrets.** Facultatifs et masqués, ils ne sont ni enregistrés ni gardés dans le fichier projet : ils sont seulement écrits dans le `.env` du zip, à saisir à nouveau après un rechargement.
+**Secrets.** Facultatifs et masqués, ils restent dans le navigateur, qui les ajoute au `.env` du zip : ni envoyés au serveur, ni enregistrés, ni gardés dans le fichier projet. À saisir à nouveau après un rechargement.
 
 **Aperçu.** Les pages sont gardées par le navigateur du visiteur et affichées sous `/preview/` (service worker) : chacun a le sien, le serveur ne garde rien. Il faut HTTPS ou `127.0.0.1`, hors navigation privée.
 
@@ -58,7 +58,16 @@ docker compose up -d --build
 ```
 Dans le tunnel, une seule route : votre adresse → `HTTP` `localhost:8765` (si `cloudflared` tourne dans un conteneur, le placer sur le même réseau Docker et viser `cms:8765`). `CMS_URL` doit être exactement l'adresse publique, sinon les requêtes sont refusées.
 
-Il n'y a pas de comptes : pour limiter l'accès, protéger l'adresse avec Cloudflare Access. Les secrets saisis transitent par le serveur le temps de fabriquer le zip. Mise à jour : `git pull` puis `docker compose up -d --build`.
+Mise à jour : `git pull` puis `docker compose up -d --build`.
+
+**Service public.** Il n'y a pas de comptes et le serveur ne garde rien. Il se protège lui-même (`protection.py`) :
+
+- par visiteur (adresse `CF-Connecting-IP`) : rafale de 60 points, puis 1 par seconde (téléchargement 10, code 4, projet 3, le reste 1) et 3 demandes à la fois ;
+- envois de 16 Mo et 60 s au plus, textes, images et profondeur bornés, 2 générations et 64 connexions simultanées ;
+- demandes d'une autre origine et secrets refusés, CSP sur les pages, rien de la saisie dans les journaux ;
+- conteneur en lecture seule, sans privilèges, limité en mémoire, processeur et journaux, ouvert sur `127.0.0.1` seulement.
+
+Ces limites ne remplacent pas celles de Cloudflare : ajouter une règle de limitation de débit sur `/api/*`. `CF-Connecting-IP` n'est fiable que si le port n'est joignable que par le tunnel.
 
 ### Ligne de commande
 

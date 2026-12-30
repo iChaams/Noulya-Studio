@@ -2,6 +2,7 @@ import { creerAssistant } from './assistant.js';
 import { creerBoutique } from './boutique.js';
 import { creerEditeur } from './editeur.js';
 import { creerServeur } from './serveur.js';
+import { ajouterAuZip } from './zip.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('formulaire');
@@ -59,9 +60,10 @@ function demande() {
   const theme = Object.fromEntries([...Object.keys(COULEURS), 'police_titres'].map((k) => [k, v(k)]));
   const { infra, variables } = reglagesServeur.donnees();
   const autres = v('autres_sites');
+  const prives = new Set(modele.serveur.variables.filter((x) => x.secret).map((x) => x.cle));
   return {
     source: $('modeles').value,
-    variables,
+    variables: Object.fromEntries(Object.entries(variables).filter(([cle]) => !prives.has(cle))),
     site: {
       identifiant: v('identifiant'), domaine: v('domaine'), nom: v('nom'), depot: v('depot'), contact: v('contact'),
       enseigne: v('enseigne'),
@@ -157,14 +159,34 @@ async function actualiser(retenir = true) {
   }
 }
 
-// Travail gardé dans le navigateur et dans le fichier projet : jamais les secrets.
+// Travail gardé dans le navigateur et dans le fichier projet : jamais les secrets (« demande » les écarte).
 function projet() {
   const { source, site, textes, images: choisies, variables } = demande();
-  const secrets = new Set(modele.serveur.variables.filter((x) => x.secret).map((x) => x.cle));
-  return {
-    format: 'boutique-projet', version: 1, source, site, textes, images: choisies,
-    variables: Object.fromEntries(Object.entries(variables).filter(([cle]) => !secrets.has(cle))),
-  };
+  return { format: 'boutique-projet', version: 1, source, site, textes, images: choisies, variables };
+}
+
+// Les secrets saisis : ils restent dans le navigateur.
+function secrets() {
+  const { variables } = reglagesServeur.donnees();
+  return modele.serveur.variables.filter((x) => x.secret && variables[x.cle]?.trim()).map((x) => {
+    const valeur = variables[x.cle].trim();
+    if (!new RegExp(`^(?:${x.motif})$`).test(valeur) || /['\x00-\x1f]/.test(valeur)) {
+      throw new Error(`${x.titre} : valeur invalide.`);
+    }
+    return [x.cle, valeur];
+  });
+}
+
+// Le .env préparé par le serveur, complété des secrets.
+function completerEnv(env, saisis) {
+  const lignes = env.replace(/\n$/, '').split('\n');
+  for (const [cle, valeur] of saisis) {
+    const ligne = /^[A-Za-z0-9_.,@:/+=-]*$/.test(valeur) ? `${cle}=${valeur}` : `${cle}='${valeur}'`;
+    const i = lignes.findIndex((l) => l.startsWith(`${cle}=`));
+    if (i < 0) lignes.push(ligne);
+    else lignes[i] = ligne;
+  }
+  return `${lignes.join('\n')}\n`;
 }
 
 function garder() {
@@ -205,6 +227,7 @@ async function previsualiser() {
 
 async function telecharger() {
   message('Préparation du fichier…');
+  const saisis = secrets();
   const corps = demande();
   const res = await fetch('/api/telecharger', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps),
@@ -213,13 +236,22 @@ async function telecharger() {
   });
   if (!res.ok) throw new Error((await res.json()).error);
   const nom = `${corps.site.identifiant}.zip`;
-  const lien = el('a', { href: URL.createObjectURL(await res.blob()), download: nom });
+  let zip = await res.blob();
+  const avecEnv = saisis.length > 0 || Object.keys(corps.variables).length > 0;
+  if (avecEnv) {
+    const env = new TextDecoder().decode(octets(res.headers.get('X-Env')));
+    zip = await ajouterAuZip(zip, `${corps.site.identifiant}/.env`, completerEnv(env, saisis));
+  }
+  const lien = el('a', { href: URL.createObjectURL(zip), download: nom });
   document.body.append(lien);
   lien.click();
   lien.remove();
   setTimeout(() => URL.revokeObjectURL(lien.href), 60000);
   garder();
-  message(`« ${nom} » téléchargé. Décompressez-le puis suivez DEPLOIEMENT.md. Il contient vos secrets (.env) : ne le partagez pas.`);
+  const reelle = saisis.some(([cle, valeur]) => cle === 'STRIPE_SECRET_KEY' && valeur.startsWith('sk_live_'));
+  message(`« ${nom} » téléchargé. Décompressez-le puis suivez DEPLOIEMENT.md.${
+    avecEnv ? ' Son .env peut contenir vos secrets : ne le partagez pas.' : ''}${
+    reelle ? ' Attention : la clé Stripe est réelle, les paiements le seront aussi sur le site de test.' : ''}`);
 }
 
 async function voirCode() {
