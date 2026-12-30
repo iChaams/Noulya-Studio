@@ -174,9 +174,12 @@ input[type=color] { width:42px; height:30px; padding:2px; }
 [data-panneau=serveur] .reglages small { color:#6b7280; font-weight:400; }
 #manques li { margin-bottom:4px; }
 #manques button { width:100%; text-align:left; border-color:#f59e0b; background:#fffbeb; }
-#accueil { position:fixed; inset:0; z-index:20; overflow:auto; padding:32px max(16px, calc(50vw - 560px)) 48px; background:#f4f5f7; }
+:root { --bande:32px; }
+#bande { position:relative; z-index:30; flex:0 0 var(--bande); display:flex; align-items:center; justify-content:center; padding:0 8px; background:#fbbf24; color:#1f2430; font-size:13px; font-weight:600; text-align:center; }
+@media (max-width:420px) { :root { --bande:46px; } }
+#accueil { position:fixed; inset:var(--bande) 0 0; z-index:20; overflow:auto; padding:32px max(16px, calc(50vw - 560px)) 48px; background:#f4f5f7; }
 #accueil h2 { margin:0 0 4px; font-size:24px; }
-#accueil_fermer { position:fixed; top:14px; right:22px; }
+#accueil_fermer { position:fixed; top:calc(var(--bande) + 14px); right:22px; }
 #accueil_familles { margin:14px 0; }
 #accueil_familles button { flex:0 0 auto; padding:6px 16px; font-size:13px; }
 #accueil_themes { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:14px; margin-bottom:24px; }
