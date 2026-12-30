@@ -281,6 +281,18 @@ def apercu(demande):
                                + g.boutique.avertissements(g.reglages_boutique(site)))}
 
 
+def code(demande):
+    """Fichiers produits, à consulter ; le .env et ses secrets n'en font pas partie."""
+    _site, _v, sortie = construire(demande)
+    fichiers = {}
+    for chemin, contenu in sorted(sortie.items()):
+        try:
+            fichiers[chemin] = contenu.decode('utf-8')
+        except UnicodeDecodeError:
+            fichiers[chemin] = None
+    return {'fichiers': fichiers}
+
+
 def projet(demande, valeurs):
     """Fichier à rouvrir plus tard : tous les réglages, sans les secrets."""
     variables = {k: x for k, x in valeurs.items() if not g.serveur.PAR_VARIABLE[k]['secret']}
@@ -313,6 +325,8 @@ def telecharger(demande):
 def action(chemin, demande):
     if chemin == '/api/apercu':
         return apercu(demande)
+    if chemin == '/api/code':
+        return code(demande)
     if chemin == '/api/projet':
         if demande.get('format') != 'boutique-projet':
             raise g.Erreur('Ce fichier n’est pas un projet du générateur.')

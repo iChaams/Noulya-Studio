@@ -222,6 +222,20 @@ async function telecharger() {
   message(`« ${nom} » téléchargé. Décompressez-le puis suivez DEPLOIEMENT.md. Il contient vos secrets (.env) : ne le partagez pas.`);
 }
 
+async function voirCode() {
+  const { fichiers } = await api('/api/code', demande());
+  const liste = $('code_fichiers');
+  const ouvert = Object.hasOwn(fichiers, liste.value) ? liste.value : 'DEPLOIEMENT.md';
+  liste.replaceChildren(...Object.keys(fichiers).map((chemin) => el('option', { value: chemin, textContent: chemin })));
+  liste.onchange = () => {
+    $('code_contenu').textContent = fichiers[liste.value] ?? 'Fichier binaire : non affiché.';
+    $('code_contenu').scrollTo(0, 0);
+  };
+  liste.value = ouvert;
+  liste.onchange();
+  $('code').showModal();
+}
+
 const planifier = () => {
   assistant.etat(rubrique);
   clearTimeout(attente);
@@ -1414,6 +1428,7 @@ assistant = creerAssistant({
 });
 bouton('telecharger_ici', telecharger);
 bouton('previsualiser_ici', previsualiser);
+bouton('voir_code', voirCode);
 $('vers_details').addEventListener('click', () => onglet('mise'));
 $('vers_blocs').addEventListener('click', () => onglet('blocs'));
 depot($('reserve'), deEntete, survol($('reserve')), (id) => deplacerEntete(id, { masquer: true }));

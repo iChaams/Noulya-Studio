@@ -241,6 +241,7 @@
       <div class="actions">
         <button id="previsualiser_ici" type="button">Prévisualiser</button>
         <button id="telecharger_ici" type="button" class="principal">Télécharger (zip)</button>
+        <button id="voir_code" type="button">Voir le code généré</button>
       </div>
       <p class="aide">Le zip contient le dossier du site, prêt à envoyer dans votre dépôt, et un fichier <code>-projet.json</code> pour reprendre vos réglages ici (« Ouvrir un projet »). Suivre ensuite <code>DEPLOIEMENT.md</code> : dépôt Git, serveur, Docker et Cloudflare restent à votre charge.</p>
     </section>
@@ -272,6 +273,15 @@
   </section>
   <aside id="inspecteur" hidden></aside>
 </main>
+<dialog id="code" aria-label="Code généré">
+  <header>
+    <strong>Code généré</strong>
+    <span>Lecture seule, sans le <code>.env</code>.</span>
+    <form method="dialog"><button>Fermer</button></form>
+  </header>
+  <select id="code_fichiers" size="20" aria-label="Fichiers"></select>
+  <pre id="code_contenu" tabindex="0"></pre>
+</dialog>
 <div id="accueil" hidden>
   <button id="accueil_fermer" type="button" title="Fermer">✕</button>
   <section data-etape="themes">

@@ -30,7 +30,7 @@ Les rubriques sont numérotées dans l'ordre conseillé, avec « Précédent » 
 | 9. Boutique | Pays livrés, modes de livraison et tarifs de départ, fonctions activables (souhaits, réclamations, suggestions d'adresses), couleur, signature et textes des e-mails, accès aux réglages Stripe et aux pages légales |
 | 10. Publicité | Barre d'annonce, pastille promotionnelle, AdSense |
 | 11. Serveur et Docker | Adresse du serveur, ports, ressources, images, conteneurs, nginx, sécurité, sauvegardes, redirections, services ajoutés, variables du `.env` |
-| 12. Télécharger | Ce qui reste à compléter (liens directs), avertissements, prévisualisation, téléchargement |
+| 12. Télécharger | Ce qui reste à compléter (liens directs), avertissements, prévisualisation, téléchargement, consultation du code généré (lecture seule, sans le `.env`) |
 
 **Secrets.** Facultatifs et masqués, ils ne sont ni enregistrés ni gardés dans le fichier projet : ils sont seulement écrits dans le `.env` du zip, à saisir à nouveau après un rechargement.
 
