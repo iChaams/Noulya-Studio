@@ -25,6 +25,7 @@
     <button type="button" role="tab" data-onglet="catalogue">Catalogue</button>
     <button type="button" role="tab" data-onglet="blocs">Pages</button>
     <button type="button" role="tab" data-onglet="entete">En-tête et menu</button>
+    <button type="button" role="tab" data-onglet="styles">Style</button>
     <button type="button" role="tab" data-onglet="animations">Animations</button>
     <button type="button" role="tab" data-onglet="textes">Textes</button>
     <button type="button" role="tab" data-onglet="publicite">Publicité</button>
@@ -33,11 +34,17 @@
   </nav>
   <form id="formulaire">
     <section data-panneau="blocs">
+      <div id="pages_perso"></div>
       <p class="aide">Cliquez un bloc (ici ou dans l'aperçu) : ses réglages s'affichent à droite. Glissez pour réordonner.</p>
       <div id="blocs_page"></div>
       <button id="ajouter_bloc" type="button" class="principal">＋ Ajouter un bloc</button>
       <button id="page_origine" type="button" hidden>Revenir à la page d'origine</button>
       <button id="vers_details" type="button">Retouches fines (avancé)</button>
+    </section>
+
+    <section data-panneau="styles">
+      <p class="aide">Cliquez n'importe quel élément de l'aperçu pour changer ses couleurs, sa taille, ses marges ou le masquer. Ci-dessous, les réglages posés.</p>
+      <div id="liste_styles"></div>
     </section>
 
     <section data-panneau="animations">

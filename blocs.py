@@ -14,6 +14,8 @@ LIEN = re.compile(r'(/(?!/)[\w\-./?=&%#]*|https://[^\s"\'<>]+|mailto:[\w.+-]+@[\
 MAX_BLOCS = 60
 MAX_ELEMENTS = 24
 MAX_EFFETS = 200
+MAX_PAGES = 20
+SLUG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*')
 EFFETS = {
     'type': ('aucune', 'fondu', 'monter', 'descendre', 'gauche', 'droite', 'zoom-avant', 'zoom-arriere', 'rotation',
              'bascule', 'retournement', 'flou', 'rebond', 'pulsation', 'flottement', 'balancement', 'secousse',
@@ -202,6 +204,106 @@ def valider_effets(effets):
             propre.append(sortie)
         if propre:
             resultat[page] = propre
+    return resultat
+
+
+COULEUR = re.compile(r'#[0-9a-fA-F]{6}')
+# Propriétés numériques : (propriété CSS, minimum, maximum, unité).
+MESURES = {
+    'taille': ('font-size', 8, 120, 'px'), 'marge': ('margin', 0, 200, 'px'), 'interieur': ('padding', 0, 200, 'px'),
+    'arrondi': ('border-radius', 0, 200, 'px'), 'bordure': ('border-width', 0, 20, 'px'),
+    'largeur': ('width', 5, 100, '%'), 'opacite': ('opacity', 0, 100, '%'),
+}
+LISTES = {
+    'police': {'titres': 'font-family:var(--serif)', 'serif': 'font-family:Georgia,serif',
+               'sans': 'font-family:system-ui,sans-serif', 'mono': 'font-family:ui-monospace,monospace'},
+    'graisse': {'fin': 'font-weight:300', 'normal': 'font-weight:400', 'gras': 'font-weight:700'},
+    'casse': {'normale': 'text-transform:none', 'majuscules': 'text-transform:uppercase'},
+    'alignement': {'gauche': 'text-align:left', 'centre': 'text-align:center', 'droite': 'text-align:right'},
+    'ombre': {'aucune': 'box-shadow:none', 'legere': 'box-shadow:0 2px 10px rgba(0,0,0,.12)',
+              'forte': 'box-shadow:0 12px 34px rgba(0,0,0,.3)'},
+    'visibilite': {'masque': 'display:none', 'mobile': 'display:none', 'ordinateur': 'display:none'},
+}
+TEINTES = {'couleur': 'color', 'fond': 'background', 'couleur_bordure': 'border-color'}
+ECRANS = {'mobile': '(max-width:640px)', 'ordinateur': '(min-width:641px)'}
+
+
+def valider_styles(styles):
+    """Apparence par élément : {page ou « * »: [réglages]}."""
+    if not isinstance(styles, dict):
+        raise Invalide('styles : structure invalide.')
+    resultat = {}
+    for page, liste in styles.items():
+        if not (page == '*' or re.fullmatch(r'public/[\w-]+\.html', page)) or not isinstance(liste, list):
+            raise Invalide(f'styles : entrée invalide ({page}).')
+        if len(liste) > MAX_EFFETS:
+            raise Invalide(f'styles : {MAX_EFFETS} éléments au plus par page.')
+        propre = []
+        for s in liste:
+            if not isinstance(s, dict) or not isinstance(s.get('cible'), str) or not SELECTEUR.fullmatch(s['cible']):
+                raise Invalide('styles : élément visé invalide.')
+            sortie = {'cible': s['cible']}
+            if isinstance(s.get('nom'), str):
+                sortie['nom'] = s['nom'][:120]
+            for cle in TEINTES:
+                if cle in s:
+                    if not isinstance(s[cle], str) or not COULEUR.fullmatch(s[cle]):
+                        raise Invalide(f'styles : couleur refusée ({cle}).')
+                    sortie[cle] = s[cle]
+            for cle, (_propriete, mini, maxi, _unite) in MESURES.items():
+                if cle in s:
+                    valeur = s[cle]
+                    if isinstance(valeur, bool) or not isinstance(valeur, (int, float)) or not mini <= valeur <= maxi:
+                        raise Invalide(f'styles : « {cle} » entre {mini} et {maxi}.')
+                    sortie[cle] = valeur
+            for cle, valeurs in LISTES.items():
+                if cle in s:
+                    if s[cle] not in valeurs:
+                        raise Invalide(f'styles : {cle} refusé.')
+                    sortie[cle] = s[cle]
+            if len(sortie) > (2 if 'nom' in sortie else 1):
+                propre.append(sortie)
+        if propre:
+            resultat[page] = propre
+    return resultat
+
+
+def css_styles(liste, annoter=False):
+    """Feuille de style des réglages ; « !important » pour l'emporter sur le thème."""
+    regles = []
+    for s in liste:
+        declarations = [f'{TEINTES[k]}:{s[k]}' for k in TEINTES if k in s]
+        declarations += [f'{p}:{s[k] / 100 if k == "opacite" else f"{s[k]}{u}"}'
+                         for k, (p, _mini, _maxi, u) in MESURES.items() if k in s]
+        declarations += [LISTES[k][s[k]] for k in LISTES if k in s and k != 'visibilite']
+        if 'bordure' in s:
+            declarations.append('border-style:solid')
+        if 'largeur' in s:
+            declarations.append('max-width:100%')
+        if declarations:
+            regles.append(f'{s["cible"]} {{ {"".join(f"{d} !important;" for d in declarations)} }}')
+        visibilite = s.get('visibilite')
+        if visibilite:
+            # L'aperçu laisse l'élément visible, estompé, pour pouvoir le reprendre.
+            masque = 'opacity:.3 !important; outline:2px dashed #999' if annoter else 'display:none !important'
+            regle = f'{s["cible"]} {{ {masque}; }}'
+            regles.append(f'@media {ECRANS[visibilite]} {{ {regle} }}' if visibilite in ECRANS else regle)
+    return '\n'.join(regles) + '\n'
+
+
+def valider_pages_ajoutees(liste, existantes):
+    """Pages créées par l'utilisateur : [{slug, titre, menu}]."""
+    if not isinstance(liste, list) or len(liste) > MAX_PAGES:
+        raise Invalide(f'pages_ajoutees : {MAX_PAGES} pages au plus.')
+    resultat, vues = [], set(existantes) | {'api'}
+    for p in liste:
+        slug = p.get('slug') if isinstance(p, dict) else None
+        if not isinstance(slug, str) or len(slug) > 40 or not SLUG.fullmatch(slug):
+            raise Invalide('pages_ajoutees : adresse invalide (lettres minuscules, chiffres et tirets).')
+        if slug in vues:
+            raise Invalide(f'pages_ajoutees : l’adresse « {slug} » est déjà prise.')
+        vues.add(slug)
+        resultat.append({'slug': slug, 'titre': p.get('titre'), 'menu': p.get('menu') is not False})
     return resultat
 
 

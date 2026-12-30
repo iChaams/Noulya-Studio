@@ -1116,7 +1116,25 @@ function onglet(nom) {
   editeur.onglet(nom);
 }
 
-const MODES_EDITEUR = ['blocs', 'animations'];
+const MODES_EDITEUR = ['blocs', 'animations', 'styles'];
+
+// La liste « Page affichée » suit les pages ajoutées ; « aller » ouvre l'une d'elles.
+function pagesChangees(aller) {
+  const vue = $('vue');
+  const actuelle = aller ?? vue.value;
+  for (const o of vue.querySelectorAll('[data-perso]')) o.remove();
+  for (const p of editeur.pagesAjoutees()) {
+    const option = el('option', { value: `${p.slug}.html`, textContent: p.titre });
+    option.dataset.perso = '';
+    vue.querySelector(`option[value="${p.slug}.html"]`)?.remove();
+    vue.append(option);
+  }
+  vue.value = [...vue.options].some((o) => o.value === actuelle) ? actuelle : '';
+  if (aller !== undefined) {
+    defilement = 0;
+    editeur.pageChangee();
+  }
+}
 
 let defilement = 0;
 addEventListener('message', ({ origin, source, data }) => {
@@ -1366,7 +1384,7 @@ bouton('previsualiser', previsualiser);
 bouton('telecharger', telecharger);
 
 editeur = creerEditeur({
-  form, planifier, envoyer, pageAffichee, rafraichir: afficherPage, categoriesChangees: categories,
+  form, planifier, envoyer, pageAffichee, rafraichir: afficherPage, categoriesChangees: categories, pagesChangees,
 });
 reglagesServeur = creerServeur({ planifier });
 assistant = creerAssistant({

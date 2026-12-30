@@ -18,12 +18,33 @@ const ANIMATIONS = {
 };
 const DECLENCHEURS = { apparition: 'À l’arrivée à l’écran', chargement: 'Au chargement', survol: 'Au survol', clic: 'Au clic' };
 const COURBES = { ease: 'Naturelle', linear: 'Constante', 'ease-in': 'Accélère', 'ease-out': 'Ralentit', 'ease-in-out': 'Douce', rebond: 'Élastique' };
-const MODES = { blocs: 'blocs', animations: 'animer' };
+const MODES = { blocs: 'blocs', animations: 'animer', styles: 'animer' };
+const TEINTES = { couleur: 'Texte', fond: 'Fond', couleur_bordure: 'Bordure' };
+const MESURES = {
+  taille: ['Taille du texte', 8, 96, 'px'], interieur: ['Espace intérieur', 0, 100, 'px'], marge: ['Espace extérieur', 0, 100, 'px'],
+  largeur: ['Largeur', 5, 100, '%'], arrondi: ['Arrondi des coins', 0, 100, 'px'], bordure: ['Épaisseur de bordure', 0, 12, 'px'],
+  opacite: ['Opacité', 0, 100, '%'],
+};
+const LISTES = {
+  police: ['Police', { titres: 'Titres', serif: 'Serif', sans: 'Sans', mono: 'Chasse fixe' }],
+  graisse: ['Graisse', { fin: 'Fin', normal: 'Normal', gras: 'Gras' }],
+  casse: ['Casse', { normale: 'Normale', majuscules: 'MAJUSCULES' }],
+  alignement: ['Alignement', { gauche: 'Gauche', centre: 'Centre', droite: 'Droite' }],
+  ombre: ['Ombre', { aucune: 'Aucune', legere: 'Légère', forte: 'Forte' }],
+  visibilite: ['Masquer', { masque: 'Partout', mobile: 'Sur mobile', ordinateur: 'Sur ordinateur' }],
+};
+const RESERVEES = ['index', 'catalogue', 'produit', 'panier', 'commander', 'commande', 'login', 'register', 'verify', 'reset',
+  'forgot', 'email', 'profile', 'maison', 'contact', 'cgv', 'conditions', 'confidentialite', 'confidentialite-vitrine',
+  'mentions-legales', 'api'];
+const slug = (texte) => texte.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '').slice(0, 40).replace(/-$/, '');
 
-export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichir, categoriesChangees }) {
+export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichir, categoriesChangees, pagesChangees }) {
   let schema = { types: {}, style: [] };
   let pages = {};
   let effets = {};
+  let styles = {};
+  let ajoutees = [];
   let plans = {};
   const fichiers = {};
   let section = '';
@@ -266,11 +287,163 @@ export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichi
     ];
   }
 
-  /* ---------- Animations ---------- */
+  /* ---------- Élément choisi (style et animations) ---------- */
 
   const page = () => (element?.commun ? '*' : pageAffichee());
   const cible = () => element.options[element.portee].cible;
   const effetActuel = () => (effets[page()] || []).find((e) => e.cible === cible());
+  const styleActuel = () => (styles[page()] || []).find((s) => s.cible === cible());
+  const nomElement = () => `${element.nom} — ${element.options[element.portee].nom.toLowerCase()}`;
+
+  const enTeteElement = () => [
+    el('h3', { textContent: element.nom }),
+    groupe('Appliquer à', ...element.options.map((o, i) => bouton(`${o.nom} (${o.nombre})`, () => {
+      element.portee = i;
+      afficherInspecteur();
+      informer();
+    }, '', { className: 'portee', ariaPressed: String(i === element.portee) }))),
+    bouton('⤴ Sélectionner l’élément qui le contient', () => envoyer({ mode: 'animer', remonter: true, cible: cible() })),
+  ];
+
+  // Rouvre un réglage de la liste, même si l'élément n'est pas cliquable.
+  function reprendre(cle, reglage, nombre = 1) {
+    element = { nom: reglage.nom?.split(' — ')[0] || reglage.cible, commun: cle === '*', portee: 0,
+      options: [{ nom: 'Cible actuelle', cible: reglage.cible, nombre }] };
+    afficherInspecteur();
+    informer();
+  }
+
+  /* ---------- Style ---------- */
+
+  function poserStyle(changements, redessiner = false) {
+    const liste_ = (styles[page()] ??= []);
+    let s = styleActuel();
+    if (!s) {
+      s = { cible: cible() };
+      liste_.push(s);
+    }
+    for (const [k, v] of Object.entries(changements)) {
+      if (v === undefined) delete s[k];
+      else s[k] = v;
+    }
+    s.nom = nomElement();
+    if (!Object.keys(s).some((k) => k !== 'cible' && k !== 'nom')) {
+      retirerStyle(page(), s.cible);
+      return;
+    }
+    planifier();
+    afficherStyles();
+    if (redessiner) afficherInspecteur();
+  }
+
+  function retirerStyle(cle, selecteur) {
+    styles[cle] = styles[cle].filter((s) => s.cible !== selecteur);
+    if (!styles[cle].length) delete styles[cle];
+    planifier();
+    afficherStyles();
+    afficherInspecteur();
+  }
+
+  const effacer = (cle) => bouton('↺', () => poserStyle({ [cle]: undefined }, true), 'Valeur du thème', { className: 'effacer' });
+
+  function ficheStyle() {
+    if (!element) {
+      return [el('h3', { textContent: '🎨 Style' }),
+        el('p', { className: 'aide', textContent: 'Cliquez n’importe quel élément de l’aperçu : titre, image, article, bouton, lien du menu…' })];
+    }
+    const s = styleActuel() || {};
+    return [
+      ...enTeteElement(),
+      el('h4', { textContent: 'Couleurs' }),
+      ...Object.entries(TEINTES).map(([cle, nom]) => {
+        const c = el('input', { type: 'color', value: s[cle] || '#000000', className: s[cle] ? '' : 'inutilise' });
+        c.addEventListener('input', () => {
+          c.className = '';
+          poserStyle({ [cle]: c.value });
+        });
+        return groupe(nom, el('div', { className: 'ligne' }, c, effacer(cle)));
+      }),
+      el('h4', { textContent: 'Dimensions' }),
+      ...Object.entries(MESURES).map(([cle, [nom, min, max, unite]]) => {
+        const sortie = el('output', { textContent: s[cle] === undefined ? 'thème' : `${s[cle]} ${unite}` });
+        const c = el('input', { type: 'range', min, max, value: s[cle] ?? min });
+        c.addEventListener('input', () => {
+          sortie.textContent = `${c.value} ${unite}`;
+          poserStyle({ [cle]: Number(c.value) });
+        });
+        return groupe(nom, el('div', { className: 'curseur' }, c, sortie, effacer(cle)));
+      }),
+      el('h4', { textContent: 'Présentation' }),
+      ...Object.entries(LISTES).map(([cle, [nom, valeurs]]) => groupe(nom,
+        liste({ '': cle === 'visibilite' ? 'Non' : 'Comme le thème', ...valeurs }, s[cle] || '',
+          (v) => poserStyle({ [cle]: v || undefined })))),
+      styleActuel() && bouton('Tout remettre comme le thème', () => retirerStyle(page(), cible())),
+    ];
+  }
+
+  function afficherStyles() {
+    const lignes = ['*', pageAffichee()].flatMap((cle) => (styles[cle] || []).map((s) => el('div', { className: 'bloc-ligne' },
+      el('span', { className: 'icone', textContent: '🎨' }),
+      el('span', { className: 'titre' }, el('strong', { textContent: s.nom || s.cible }),
+        el('small', { textContent: cle === '*' ? 'Toutes les pages' : 'Cette page' })),
+      bouton('✎', () => reprendre(cle, s), 'Modifier'),
+      bouton('🗑', () => retirerStyle(cle, s.cible), 'Retirer'))));
+    $('liste_styles').replaceChildren(...(lignes.length ? lignes : [el('p', { className: 'aide', textContent: 'Aucun réglage sur cette page.' })]));
+  }
+
+  /* ---------- Pages ajoutées ---------- */
+
+  const chemin = (p) => `public/${p.slug}.html`;
+  const perso = () => ajoutees.find((p) => chemin(p) === pageAffichee());
+
+  function afficherPages() {
+    const actuelle = perso();
+    const nouvelle = el('input', { placeholder: 'Titre de la nouvelle page', maxLength: 60 });
+    const creer = () => {
+      const titre = nouvelle.value.replace(/[^\p{L}\p{N} ’'.&-]/gu, '').trim();
+      const base = slug(titre);
+      if (!base || ajoutees.length >= 20) return;
+      let adresse = base;
+      for (let i = 2; RESERVEES.includes(adresse) || ajoutees.some((p) => p.slug === adresse); i += 1) adresse = `${base}-${i}`;
+      ajoutees.push({ slug: adresse, titre, menu: true });
+      pagesChangees(`${adresse}.html`);
+      planifier();
+    };
+    nouvelle.addEventListener('keydown', (e) => { if (e.key === 'Enter') creer(); });
+    nouvelle.addEventListener('input', (e) => e.stopPropagation());
+    let reglages = null;
+    if (actuelle) {
+      const titre = el('input', { value: actuelle.titre, maxLength: 60 });
+      titre.addEventListener('input', (e) => {
+        e.stopPropagation();
+        const valeur = titre.value.replace(/[^\p{L}\p{N} ’'.&-]/gu, '').trim();
+        if (!valeur) return;
+        actuelle.titre = valeur;
+        pagesChangees();
+        planifier();
+      });
+      const menu = el('input', { type: 'checkbox', checked: actuelle.menu });
+      menu.addEventListener('input', (e) => {
+        e.stopPropagation();
+        actuelle.menu = menu.checked;
+        planifier();
+      });
+      reglages = el('div', { className: 'entree' },
+        groupe(`Titre de la page /${actuelle.slug}.html`, titre),
+        el('label', { className: 'ligne' }, menu, el('span', { textContent: 'Lien dans le menu' })),
+        bouton('🗑 Supprimer cette page', () => {
+          if (!confirm(`Supprimer la page « ${actuelle.titre} » ?`)) return;
+          for (const liste_ of [pages, effets, styles]) delete liste_[chemin(actuelle)];
+          ajoutees = ajoutees.filter((p) => p !== actuelle);
+          pagesChangees('');
+          planifier();
+        }));
+    }
+    $('pages_perso').replaceChildren(...[reglages,
+      el('div', { className: 'ligne' }, nouvelle, bouton('＋ Nouvelle page', creer))].filter(Boolean));
+  }
+
+  /* ---------- Animations ---------- */
 
   function poserEffet(changements, redessiner = false) {
     const liste_ = (effets[page()] ??= []);
@@ -281,7 +454,7 @@ export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichi
       liste_.push(e);
     }
     Object.assign(e, changements);
-    e.nom = `${element.nom} — ${element.options[element.portee].nom.toLowerCase()}`;
+    e.nom = nomElement();
     planifier();
     afficherEffets();
     if (redessiner) afficherInspecteur();
@@ -304,13 +477,7 @@ export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichi
     const nombre = element.options[element.portee].nombre;
     const boucle = e && e.repetition === 0;
     return [
-      el('h3', { textContent: element.nom }),
-      groupe('Appliquer à', ...element.options.map((o, i) => bouton(`${o.nom} (${o.nombre})`, () => {
-        element.portee = i;
-        afficherInspecteur();
-        informer();
-      }, '', { className: 'portee', ariaPressed: String(i === element.portee) }))),
-      bouton('⤴ Sélectionner l’élément qui le contient', () => envoyer({ mode: 'animer', remonter: true, cible: cible() })),
+      ...enTeteElement(),
       groupe('Animation', el('div', { className: 'effets' }, ...Object.entries(ANIMATIONS).map(([type, [icone, nom]]) => bouton(`${icone} ${nom}`,
         () => poserEffet({ type }, true), '', { ariaPressed: String(e?.type === type) })))),
       ...(e && e.type !== 'aucune' ? [
@@ -332,12 +499,7 @@ export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichi
       el('span', { className: 'icone', textContent: ANIMATIONS[e.type][0] }),
       el('span', { className: 'titre' }, el('strong', { textContent: ANIMATIONS[e.type][1] }),
         el('small', { textContent: `${cle === '*' ? 'Toutes les pages · ' : ''}${e.nom || e.cible}` })),
-      bouton('✎', () => {
-        element = { nom: e.nom?.split(' — ')[0] || e.cible, commun: cle === '*', portee: 0,
-          options: [{ nom: 'Cible actuelle', cible: e.cible, nombre: e.decalage ? 2 : 1 }] };
-        afficherInspecteur();
-        informer();
-      }, 'Modifier'),
+      bouton('✎', () => reprendre(cle, e, e.decalage ? 2 : 1), 'Modifier'),
       bouton('🗑', () => retirerEffet(cle, e.cible), 'Retirer'))));
     $('liste_effets').replaceChildren(...(lignes.length ? lignes : [el('p', { className: 'aide', textContent: 'Aucune animation sur cette page.' })]));
   }
@@ -347,7 +509,7 @@ export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichi
     const haut = inspecteur.scrollTop;
     inspecteur.hidden = mode() === 'detail';
     let contenu = [];
-    if (mode() === 'animer') contenu = ficheEffet();
+    if (mode() === 'animer') contenu = ongletActif === 'styles' ? ficheStyle() : ficheEffet();
     else if (mode() === 'blocs') {
       contenu = bloc() ? fiche(bloc()) : [el('h3', { textContent: 'Aucun bloc sélectionné' }),
         el('p', { className: 'aide', textContent: 'Cliquez un bloc dans l’aperçu ou dans la liste. Double-cliquez un texte pour l’écrire directement.' })];
@@ -406,7 +568,9 @@ export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichi
   function afficher() {
     afficherListe();
     afficherEffets();
+    afficherStyles();
     // Ne pas reconstruire un champ en cours de saisie.
+    if (!$('pages_perso').contains(document.activeElement)) afficherPages();
     if (!$('inspecteur').contains(document.activeElement)) afficherInspecteur();
   }
 
@@ -426,19 +590,24 @@ export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichi
       schema = recu;
       pages = structuredClone(site.pages || {});
       effets = structuredClone(site.effets || {});
+      styles = structuredClone(site.styles || {});
+      ajoutees = structuredClone(site.pages_ajoutees || []);
       plans = {};
       section = '';
       element = null;
       listes();
+      pagesChangees();
     },
-    etat: () => ({ pages, effets }),
+    etat: () => ({ pages, effets, styles, ajoutees }),
     restaurer(ancien) {
-      ({ pages, effets } = structuredClone(ancien));
+      ({ pages, effets, styles, ajoutees } = structuredClone(ancien));
+      pagesChangees();
       listes();
       afficher();
       afficherInspecteur();
     },
-    donnees: () => ({ pages, effets }),
+    donnees: () => ({ pages, effets, styles, pages_ajoutees: ajoutees }),
+    pagesAjoutees: () => ajoutees,
     ajouterImages: (recues) => Object.assign(fichiers, recues),
     images() {
       const utilisees = JSON.stringify(pages);
@@ -478,7 +647,8 @@ export function creerEditeur({ form, planifier, envoyer, pageAffichee, rafraichi
       } else if (data.type === 'cible') {
         element = data.options.length ? { nom: data.nom, options: data.options, commun: data.commun, portee: 0 } : null;
         if (element) {
-          const deja = element.options.findIndex((o) => (effets[page()] || []).some((e) => e.cible === o.cible));
+          const poses = (ongletActif === 'styles' ? styles : effets)[page()] || [];
+          const deja = element.options.findIndex((o) => poses.some((e) => e.cible === o.cible));
           if (deja > 0) element.portee = deja;
         }
         $('inspecteur').scrollTop = 0;

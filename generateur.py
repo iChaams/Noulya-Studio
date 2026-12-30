@@ -57,6 +57,9 @@ ORIGINE = {
 }
 
 
+LIENS_AJOUTES = 'const PAGES_AJOUTEES = [];'
+
+
 class Erreur(Exception):
     pass
 
@@ -96,7 +99,8 @@ def charger(nom, site=None):
         site = json.loads(fichier.read_text(encoding='utf-8'))
     connues = {'reference', 'identifiant', 'depot', 'domaine', 'contact', 'nom', 'enseigne', 'editeur',
                'serveur', 'modele_theme', 'theme', 'css', 'mise_en_page', 'entete', 'animations', 'catalogue',
-               'textes', 'exclure', 'mots_interdits', 'publicite', 'promo', 'pages', 'effets', 'infra'}
+               'textes', 'exclure', 'mots_interdits', 'publicite', 'promo', 'pages', 'pages_ajoutees', 'effets', 'styles',
+               'infra'}
     obligatoires = {'identifiant', 'domaine', 'nom', 'editeur', 'serveur', 'catalogue'}
     if set(site) - connues:
         raise Erreur(f'Clés inconnues : {", ".join(sorted(set(site) - connues))}')
@@ -412,6 +416,30 @@ def effets_elements(site):
         raise Erreur(str(e)) from e
 
 
+def pages_ajoutees(site, noyau):
+    existantes = {c[len('public/'):-len('.html')] for c in noyau if c.startswith('public/') and c.endswith('.html')}
+    try:
+        liste = blocs.valider_pages_ajoutees(site.get('pages_ajoutees', []), existantes)
+    except blocs.Invalide as e:
+        raise Erreur(str(e)) from e
+    return [{**p, 'titre': libelle(p['titre'], 'pages_ajoutees.titre')} for p in liste]
+
+
+def page_vide(titre):
+    return Memoire('<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
+                   '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+                   f'<title>{titre} – Maboutique</title><link rel="stylesheet" href="/style.css"></head>\n'
+                   f'<body><main class="page page-libre">\n<h1>{titre}</h1>\n'
+                   '</main><script src="/layout.js" type="module"></script></body></html>\n')
+
+
+def styles_elements(site):
+    try:
+        return blocs.valider_styles(site.get('styles', {}))
+    except blocs.Invalide as e:
+        raise Erreur(str(e)) from e
+
+
 def reglages_serveur(site):
     try:
         return serveur.reglages(site)
@@ -481,6 +509,10 @@ def construire(nom_modele, brouillon=None, ajouts=None, annoter=False, plans=Non
     pub = publicite(site)
     compositions = pages_blocs(site)
     animes = effets_elements(site)
+    styles = styles_elements(site)
+    ajoutees = pages_ajoutees(site, noyau)
+    for p in ajoutees:
+        noyau[f'public/{p["slug"]}.html'] = page_vide(p['titre'])
     infra = reglages_serveur(site)
     for chemin, source in {**noyau, **propres}.items():
         if not est_texte(chemin):
@@ -492,6 +524,11 @@ def construire(nom_modele, brouillon=None, ajouts=None, annoter=False, plans=Non
             contenu = developper(lire(source), v, chemin)
         else:
             generales, obligatoires = regles(chemin, v, t, c, disposition_entete)
+            if chemin == 'public/layout.js' and ajoutees:
+                liens = [[f'/{p["slug"]}.html', p['titre']] for p in ajoutees if p['menu']]
+                obligatoires[LIENS_AJOUTES] = LIENS_AJOUTES.replace('[]', json.dumps(liens, ensure_ascii=False))
+            elif chemin == 'nginx/vitrine.conf' and ajoutees:
+                obligatoires['|mentions-legales)'] = '|mentions-legales|' + '|'.join(p['slug'] for p in ajoutees) + ')'
             for ancien, nouveau in textes.get(chemin, {}).items():
                 obligatoires[ancien] = developper(nouveau, v, chemin)
             contenu = remplacer(lire(source), chemin, generales, obligatoires)
@@ -511,9 +548,14 @@ def construire(nom_modele, brouillon=None, ajouts=None, annoter=False, plans=Non
                     plans[chemin] = liste or blocs.plan(contenu)
                 if liste:
                     contenu = blocs.composer(contenu, liste, annoter)
-                elif annoter or chemin in animes:
+                elif annoter or chemin in animes or chemin in styles:
                     contenu = blocs.marquer(contenu, blocs.plan(contenu), annoter)
             contenu = habiller_promo(contenu, chemin, annonces)
+            # Après les autres feuilles : « * » puis la page.
+            for cle, feuille in (('*', 'styles.css'), (chemin, f'styles-{page}.css')):
+                if cle in styles:
+                    contenu = contenu.replace('</head>', f'<link rel="stylesheet" href="/{feuille}">\n</head>', 1)
+                    sortie[f'public/{feuille}'] = blocs.css_styles(styles[cle], annoter).encode('utf-8')
             if animes:
                 contenu = contenu.replace('</body>', '<script src="/effets.js" defer></script>\n</body>', 1)
         try:

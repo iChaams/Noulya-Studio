@@ -110,7 +110,9 @@ const remember = (change) => localStorage.setItem(STATE, JSON.stringify({ ...rem
 const saved = remembered();
 
 const base = [shown('accueil') && link('/', 'Accueil'), shown('catalogue') && link('/catalogue.html', 'Catalogue')].filter(Boolean);
-const extra = [shown('presentation') && link('/maison.html', 'La Maison'), shown('contact') && link('/contact.html', 'Contact')].filter(Boolean);
+const PAGES_AJOUTEES = [];
+const extra = [shown('presentation') && link('/maison.html', 'La Maison'), ...PAGES_AJOUTEES.map(([href, titre]) => link(href, titre)),
+  shown('contact') && link('/contact.html', 'Contact')].filter(Boolean);
 const nav = el('nav', { className: 'nav' }, ...base, ...extra);
 function showCategories({ categories, menu }) {
   const listed = shown('categories') ? Object.entries(categories).filter(([key]) => menu.includes(key)) : [];

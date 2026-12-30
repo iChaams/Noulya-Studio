@@ -8,6 +8,7 @@ a { color:var(--gold); }
 main { background:var(--card); width:calc(100% - 32px); max-width:440px; margin:40px auto; padding:32px; border:1px solid var(--line); border-radius:4px; }
 main.page { max-width:1180px; background:none; border:0; padding:0; margin:32px auto 56px; }
 main.doc { max-width:720px; line-height:1.6; }
+main.page.page-libre { padding:0 20px; }
 .doc h2 { font-size:1.25rem; margin:24px 0 8px; }
 label { display:block; margin:14px 0 4px; font-size:.9rem; font-weight:600; }
 input:not([type=checkbox], [type=radio]), select, textarea { width:100%; padding:10px 12px; border:1px solid #d6cfc3; border-radius:3px; font:inherit; background:var(--card); color:inherit; }

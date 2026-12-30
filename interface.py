@@ -146,8 +146,8 @@ def brouillon(demande):
             site[cle] = formulaire[cle]
     if not site['catalogue'].get('categorie_guide'):
         site['catalogue'].pop('categorie_guide', None)
-    for cle in ('depot', 'contact', 'enseigne', 'css', 'mise_en_page', 'publicite', 'promo', 'pages', 'effets',
-                'infra'):
+    for cle in ('depot', 'contact', 'enseigne', 'css', 'mise_en_page', 'publicite', 'promo', 'pages', 'pages_ajoutees',
+                'effets', 'styles', 'infra'):
         if formulaire.get(cle):
             site[cle] = formulaire[cle]
         else:

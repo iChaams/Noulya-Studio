@@ -24,11 +24,12 @@ Les rubriques sont numérotées dans l'ordre conseillé, avec « Précédent » 
 | 3. Catalogue | Ajouter, renommer, supprimer les catégories et finitions ; matière, images |
 | 4. Pages | La page est une pile de **blocs** : en ajouter (produits, bannière, catégories, texte, image et texte, avantages, questions, avis, galerie, bouton, publicité, espace), dupliquer, glisser, masquer, supprimer ; « Retouches fines » : détails des éléments |
 | 5. En-tête et menu | Dispositions prêtes en un clic et liens du menu ; « Avancé » : position de l'en-tête, menu, ligne, ordre et visibilité de chaque élément |
-| 6. Animations | Animer n'importe quel élément cliqué dans l'aperçu |
-| 7. Textes | Tous les textes et menus ; l'élément modifié est encadré dans l'aperçu |
-| 8. Publicité | Barre d'annonce, pastille promotionnelle, AdSense |
-| 9. Serveur et Docker | Adresse du serveur, ports, ressources, images, conteneurs, nginx, sécurité, sauvegardes, redirections, services ajoutés, variables du `.env` |
-| 10. Télécharger | Ce qui reste à compléter (liens directs), avertissements, prévisualisation, téléchargement |
+| 6. Style | Apparence de n'importe quel élément cliqué dans l'aperçu |
+| 7. Animations | Animer n'importe quel élément cliqué dans l'aperçu |
+| 8. Textes | Tous les textes et menus ; l'élément modifié est encadré dans l'aperçu |
+| 9. Publicité | Barre d'annonce, pastille promotionnelle, AdSense |
+| 10. Serveur et Docker | Adresse du serveur, ports, ressources, images, conteneurs, nginx, sécurité, sauvegardes, redirections, services ajoutés, variables du `.env` |
+| 11. Télécharger | Ce qui reste à compléter (liens directs), avertissements, prévisualisation, téléchargement |
 
 **Secrets.** Facultatifs et masqués, ils ne sont ni enregistrés ni gardés dans le fichier projet : ils sont seulement écrits dans le `.env` du zip, à saisir à nouveau après un rechargement.
 
@@ -37,6 +38,10 @@ Les rubriques sont numérotées dans l'ordre conseillé, avec « Précédent » 
 « Annuler » et « Rétablir » en haut.
 
 **Blocs.** Un clic dans l'aperçu ou dans la liste ouvre les réglages. Un bloc « Produits » choisit sa catégorie (créable sur place), son ordre, son nombre d'articles (1 à 48), sa disposition (grille, carrousel, liste), ses colonnes, la taille, la forme et le style des articles. Tout bloc a sa largeur (deux blocs d'une demi-largeur partagent la ligne), son espacement, son fond et son alignement. Glisser un bloc sur le côté d'un autre les place côte à côte ; double-cliquer un texte le modifie. Les éléments propres au site de base (bannière d'origine, formulaires) se déplacent et se masquent. « Revenir à la page d'origine » annule la composition.
+
+**Style.** Cliquer un élément, choisir sa portée (comme pour les animations), puis régler couleurs (texte, fond, bordure), taille du texte, espaces, largeur, arrondi, bordure, opacité, police, graisse, casse, alignement, ombre, et le masquer partout, sur mobile ou sur ordinateur (il reste estompé dans l'aperçu). `↺` revient à la valeur du thème.
+
+**Pages.** « Nouvelle page » crée une page `/<titre>.html` (20 au plus), composée de blocs, avec ou sans lien dans le menu ; elle peut être renommée (l'adresse ne change pas) ou supprimée.
 
 **Animations.** Cliquer un élément (titre, image, article, lien du menu…), choisir sa portée (lui seul, le même dans chaque article voisin, tous ceux de ce type, ses enfants), puis parmi 20 effets : déclenchement (à l'écran, au chargement, au survol, au clic), durée, attente, cascade, répétitions, rythme. « Aucune » fige une animation du thème. Une animation reste attachée à sa place dans la page : après un grand remaniement, la vérifier.
 
@@ -84,6 +89,8 @@ Partir de `modeles/base/` (neutre) ou d'un exemple du dossier `modeles/`, copier
 | `animations` | `aucune`, `douces` ou `vives` (celles du thème par défaut) ; coupées si le visiteur réduit les animations |
 | `pages` | Par page (`public/index.html`…), liste ordonnée des blocs (`id`, `type` et réglages, voir `blocs.py`) ; rempli par l'onglet « Blocs » |
 | `effets` | Par page (`*` : toutes), animations : `cible` (sélecteur), `type`, `declencheur`, `duree`, `delai`, `decalage`, `repetition` (0 : en boucle), `courbe` ; rempli par l'onglet « Animations » |
+| `styles` | Par page (`*` : toutes), apparence : `cible` (sélecteur) et réglages (voir `blocs.valider_styles`) ; rempli par l'onglet « Style » |
+| `pages_ajoutees` | Pages créées : `slug`, `titre`, `menu` ; leurs blocs vont dans `pages` |
 | `publicite` | `editeur` (`pub-` et 16 chiffres) et `emplacements` réservés |
 | `promo` | `bandeau` (annonce en haut de page), `lien` (chemin du site), `pastille` (sur la bannière d'accueil) |
 | `catalogue` | `categories`, `matiere`, `finitions`, `categorie_guide` |

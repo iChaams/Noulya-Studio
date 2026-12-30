@@ -25,6 +25,8 @@ main { flex:1; min-height:0; display:grid; grid-template-columns:var(--panneau, 
 .effets button { padding:6px; font-size:12px; text-align:left; }
 .curseur { display:flex; gap:8px; align-items:center; }
 .curseur input { flex:1; }
+.effacer { padding:2px 7px; }
+input[type=color].inutilise { opacity:.35; }
 .curseur output { min-width:44px; font-size:12px; text-align:right; }
 .compteur { display:flex; gap:4px; }
 .compteur input { text-align:center; }
@@ -97,6 +99,7 @@ button:disabled { opacity:.3; cursor:default; }
 .fleches button { padding:1px 7px; }
 .ligne { display:flex; gap:6px; }
 .ligne input { flex:1; min-width:0; }
+.ligne input[type=checkbox] { flex:none; width:auto; }
 .cases { display:flex; flex-wrap:wrap; gap:6px 16px; }
 .cases label { display:flex; gap:5px; align-items:center; }
 form > section > button { margin-top:10px; }
