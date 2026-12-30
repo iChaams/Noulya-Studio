@@ -14,9 +14,12 @@ export function createMailer(env) {
       })
     : null;
   const from = env.MAIL_FROM || 'Maboutique <no-reply@maboutique.example>';
+  const color = '#4f46e5';
+  const signature = '';
 
   async function send(to, subject, intro, url, label, replyTo, attachment) {
-    const text = url ? `${intro}\n${url}` : intro;
+    const body = url ? `${intro}\n${url}` : intro;
+    const text = signature ? `${body}\n\n${signature}` : body;
     if (!transport) {
       // Les liens contiennent des secrets : jamais dans les logs de production.
       if (env.NODE_ENV === 'production') throw new Error('SMTP non configuré');
@@ -24,10 +27,11 @@ export function createMailer(env) {
       return;
     }
     const button = url
-      ? `<p><a href="${esc(url)}" style="background:#4f46e5;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">${esc(label)}</a></p>` +
+      ? `<p><a href="${esc(url)}" style="background:${color};color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">${esc(label)}</a></p>` +
         `<p style="color:#666;font-size:13px">Ou copiez ce lien : ${esc(url)}</p>`
       : '';
-    const html = `<div style="font-family:sans-serif;max-width:480px;margin:auto">    <h2>${esc(subject)}</h2><p style="white-space:pre-wrap">${esc(intro)}</p>${button}</div>`;
+    const foot = signature ? `<p style="white-space:pre-wrap;color:#666;font-size:13px">${esc(signature)}</p>` : '';
+    const html = `<div style="font-family:sans-serif;max-width:480px;margin:auto">    <h2>${esc(subject)}</h2><p style="white-space:pre-wrap">${esc(intro)}</p>${button}${foot}</div>`;
         await transport.sendMail({ from, to, replyTo, subject, text, html, attachments: attachment ? [attachment] : undefined });
   }
 

@@ -27,9 +27,10 @@ Les rubriques sont numérotées dans l'ordre conseillé, avec « Précédent » 
 | 6. Style | Apparence de n'importe quel élément cliqué dans l'aperçu |
 | 7. Animations | Animer n'importe quel élément cliqué dans l'aperçu |
 | 8. Textes | Tous les textes et menus ; l'élément modifié est encadré dans l'aperçu |
-| 9. Publicité | Barre d'annonce, pastille promotionnelle, AdSense |
-| 10. Serveur et Docker | Adresse du serveur, ports, ressources, images, conteneurs, nginx, sécurité, sauvegardes, redirections, services ajoutés, variables du `.env` |
-| 11. Télécharger | Ce qui reste à compléter (liens directs), avertissements, prévisualisation, téléchargement |
+| 9. Boutique | Pays livrés, modes de livraison et tarifs de départ, fonctions activables (souhaits, réclamations, suggestions d'adresses), couleur, signature et textes des e-mails, accès aux réglages Stripe et aux pages légales |
+| 10. Publicité | Barre d'annonce, pastille promotionnelle, AdSense |
+| 11. Serveur et Docker | Adresse du serveur, ports, ressources, images, conteneurs, nginx, sécurité, sauvegardes, redirections, services ajoutés, variables du `.env` |
+| 12. Télécharger | Ce qui reste à compléter (liens directs), avertissements, prévisualisation, téléchargement |
 
 **Secrets.** Facultatifs et masqués, ils ne sont ni enregistrés ni gardés dans le fichier projet : ils sont seulement écrits dans le `.env` du zip, à saisir à nouveau après un rechargement.
 
@@ -81,6 +82,7 @@ Partir de `modeles/base/` (neutre) ou d'un exemple du dossier `modeles/`, copier
 | `editeur` | `nom`, `ville` |
 | `serveur` | `ip_locale`, `autres_sites`, `selecteur_dkim` |
 | `infra` | Réglages Docker, nginx et déploiement différents du défaut, `redirections`, `services` (voir `serveur.py`) |
+| `boutique` | `pays`, `livraison` (tarifs de départ, prix en centimes), `retirees`, `mail_couleur`, `signature` (voir `boutique.py`) |
 | `modele_theme` | Thème de `themes/` (`classique` par défaut) |
 | `theme` | Couleurs remplaçant celles du thème : `fond`, `carte`, `texte`, `attenue`, `accent`, `or`, `ligne`, `surface`, `bordure_champ`, `police_titres` |
 | `css` | CSS ajouté après celui du thème (sans `@import`, `data:` ni ressource externe) |

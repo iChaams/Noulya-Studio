@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import blocs
+import boutique
 import disposition
 import serveur
 
@@ -100,7 +101,7 @@ def charger(nom, site=None):
     connues = {'reference', 'identifiant', 'depot', 'domaine', 'contact', 'nom', 'enseigne', 'editeur',
                'serveur', 'modele_theme', 'theme', 'css', 'mise_en_page', 'entete', 'animations', 'catalogue',
                'textes', 'exclure', 'mots_interdits', 'publicite', 'promo', 'pages', 'pages_ajoutees', 'effets', 'styles',
-               'infra'}
+               'infra', 'boutique'}
     obligatoires = {'identifiant', 'domaine', 'nom', 'editeur', 'serveur', 'catalogue'}
     if set(site) - connues:
         raise Erreur(f'Clés inconnues : {", ".join(sorted(set(site) - connues))}')
@@ -440,6 +441,13 @@ def styles_elements(site):
         raise Erreur(str(e)) from e
 
 
+def reglages_boutique(site):
+    try:
+        return boutique.valider(site.get('boutique', {}))
+    except boutique.Invalide as e:
+        raise Erreur(str(e)) from e
+
+
 def reglages_serveur(site):
     try:
         return serveur.reglages(site)
@@ -514,6 +522,7 @@ def construire(nom_modele, brouillon=None, ajouts=None, annoter=False, plans=Non
     for p in ajoutees:
         noyau[f'public/{p["slug"]}.html'] = page_vide(p['titre'])
     infra = reglages_serveur(site)
+    vente = reglages_boutique(site)
     for chemin, source in {**noyau, **propres}.items():
         if not est_texte(chemin):
             sortie[chemin] = source.read_bytes()
@@ -529,6 +538,7 @@ def construire(nom_modele, brouillon=None, ajouts=None, annoter=False, plans=Non
                 obligatoires[LIENS_AJOUTES] = LIENS_AJOUTES.replace('[]', json.dumps(liens, ensure_ascii=False))
             elif chemin == 'nginx/vitrine.conf' and ajoutees:
                 obligatoires['|mentions-legales)'] = '|mentions-legales|' + '|'.join(p['slug'] for p in ajoutees) + ')'
+            obligatoires.update(boutique.remplacements(chemin, vente))
             for ancien, nouveau in textes.get(chemin, {}).items():
                 obligatoires[ancien] = developper(nouveau, v, chemin)
             contenu = remplacer(lire(source), chemin, generales, obligatoires)
@@ -559,7 +569,7 @@ def construire(nom_modele, brouillon=None, ajouts=None, annoter=False, plans=Non
             if animes:
                 contenu = contenu.replace('</body>', '<script src="/effets.js" defer></script>\n</body>', 1)
         try:
-            contenu = serveur.appliquer(chemin, contenu, infra, v)
+            contenu = serveur.appliquer(chemin, boutique.appliquer(chemin, contenu, vente), infra, v)
         except serveur.Invalide as e:
             raise Erreur(str(e)) from e
         sortie[chemin] = contenu.encode('utf-8')

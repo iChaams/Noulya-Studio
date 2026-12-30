@@ -610,6 +610,17 @@ test('annulation d’une commande payée : remboursée une fois, stock remis, ex
   assert.equal(mails.filter((m) => m.type === 'cancelled').length, 1);
 });
 
+test('fonctions retirées : listes vides et rien ne s’enregistre', async (t) => {
+  const { client } = await start(t, { FONCTIONS_RETIREES: 'souhaits, reclamations' });
+  const call = client();
+  for (const path of ['/api/wishlist', '/api/claims', '/api/admin/claims']) {
+    assert.deepEqual((await call('GET', path)).body, [], path);
+  }
+  assert.equal((await call('PUT', '/api/wishlist/1')).status, 404);
+  assert.equal((await call('POST', '/api/claims', {})).status, 404);
+  assert.equal((await call('GET', '/api/shipping')).status, 200);
+});
+
 test('liste de souhaits, adresses et export : réservés à leur propriétaire, adresses chiffrées', async (t) => {
   const { db, client, signUp, oauthLogin, oauthProfile } = await start(t);
   const call = client();

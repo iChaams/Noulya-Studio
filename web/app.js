@@ -1,4 +1,5 @@
 import { creerAssistant } from './assistant.js';
+import { creerBoutique } from './boutique.js';
 import { creerEditeur } from './editeur.js';
 import { creerServeur } from './serveur.js';
 
@@ -21,6 +22,7 @@ let blocs = [];
 let editeur;
 let assistant;
 let reglagesServeur;
+let reglagesBoutique;
 let rubrique = 'theme';
 
 const el = (balise, props = {}, ...enfants) => {
@@ -70,6 +72,7 @@ function demande() {
         ...(v('selecteur_dkim') && { selecteur_dkim: v('selecteur_dkim') }),
       },
       infra,
+      boutique: reglagesBoutique.donnees(),
       modele_theme: v('modele_theme'),
       theme,
       css: v('css'),
@@ -790,7 +793,7 @@ function choisirBanniere() {
 function etat() {
   const champs = Object.fromEntries([...form.querySelectorAll('[name]')].map((c) => [c.name, c.value]));
   return JSON.stringify({ champs, entete, disposition, modifications, images, blocs: editeur.etat(),
-    serveur: reglagesServeur.etat() });
+    serveur: reglagesServeur.etat(), boutique: reglagesBoutique.etat() });
 }
 
 let historique = [];
@@ -822,6 +825,7 @@ function revenir(pas) {
   for (const [nom, valeur] of Object.entries(ancien.champs)) form.elements[nom].value = valeur;
   editeur.restaurer(ancien.blocs);
   reglagesServeur.restaurer(ancien.serveur);
+  reglagesBoutique.restaurer(ancien.boutique);
   afficherEntete();
   afficherTextes();
   nommerBanniere();
@@ -1227,7 +1231,9 @@ let texteActif;
 // Encadre dans l'aperçu le texte du champ en cours de saisie.
 const reperer = () => texteActif && envoyer({ surligner: normal(decoder(texteActif.champ.value)) });
 
-const titrePage = (chemin) => (chemin === 'public/layout.js' ? 'Menus, en-tête et pied de page' : chemin.slice(7));
+const titrePage = (chemin) => ({
+  'public/layout.js': 'Menus, en-tête et pied de page', 'src/mail.js': 'E-mails envoyés aux clients',
+}[chemin] || chemin.slice(7));
 
 async function charger(nom, recu, fiche) {
   modele = recu || await api(`/api/modele?nom=${encodeURIComponent(nom)}`);
@@ -1252,6 +1258,7 @@ async function charger(nom, recu, fiche) {
   listerThemes(site.modele_theme || 'classique');
   editeur.charger(site, modele.schema);
   reglagesServeur.charger(modele, fiche?.variables);
+  reglagesBoutique.charger(site, modele.boutique);
   afficherEntete();
   const valeurs = {
     ...site, ...site.catalogue, ...theme, editeur: site.editeur.nom, ville: site.editeur.ville,
@@ -1330,6 +1337,7 @@ $('retablir_entete').addEventListener('click', () => changerEntete(() => {
 for (const b of $('onglets').children) b.addEventListener('click', () => onglet(b.dataset.onglet));
 $('page').addEventListener('change', () => {
   afficherTextes();
+  if (!$('page').value.startsWith('public/')) return;
   const page = $('page').value.slice(7);
   if (!page.endsWith('.html')) return;
   const valeur = page === 'index.html' ? '' : page;
@@ -1387,6 +1395,15 @@ editeur = creerEditeur({
   form, planifier, envoyer, pageAffichee, rafraichir: afficherPage, categoriesChangees: categories, pagesChangees,
 });
 reglagesServeur = creerServeur({ planifier });
+reglagesBoutique = creerBoutique({
+  planifier,
+  aller: (nom, page) => {
+    onglet(nom);
+    if (!page) return;
+    $('page').value = page;
+    $('page').dispatchEvent(new Event('change'));
+  },
+});
 assistant = creerAssistant({
   form, categories, partirDe, onglet,
   themes: () => themes, vignette: vignetteTheme,

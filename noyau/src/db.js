@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-export function openDb(path) {
+export function openDb(path, tarifs) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(path);
   db.exec(`
@@ -213,7 +213,10 @@ export function openDb(path) {
   // Tarifs de départ, modifiables dans l'administration.
   const addMethod = db.prepare('INSERT INTO shipping_methods (name, description, price_cents, relay, zone) VALUES (?, ?, ?, ?, ?)');
   const version = db.prepare('PRAGMA user_version').get().user_version;
-  if (!db.prepare('SELECT 1 FROM shipping_methods').get()) {
+  if (!db.prepare('SELECT 1 FROM shipping_methods').get() && tarifs) {
+    const add = db.prepare('INSERT INTO shipping_methods (name, description, price_cents, free_from_cents, relay, zone) VALUES (?, ?, ?, ?, ?, ?)');
+    for (const m of tarifs) add.run(m.nom, m.description, m.prix, m.franco ?? null, m.relais ? 1 : 0, m.zone);
+  } else if (!db.prepare('SELECT 1 FROM shipping_methods').get()) {
     addMethod.run('Mondial Relay', 'En point relais, 3 à 5 jours ouvrés', 450, 1, 'fr');
     addMethod.run('Mondial Relay', 'En point relais, hors de France', 650, 1, 'eu');
     addMethod.run('Colissimo', 'À domicile, avec suivi', 690, 0, 'fr');

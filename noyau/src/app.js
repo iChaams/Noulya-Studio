@@ -251,6 +251,13 @@ export function createApp({ env, db, vault, mailer, providers: injected, payment
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
+  // Fonctions retirées de la boutique : leurs listes sont vides et rien ne s'y enregistre.
+  const optional = { souhaits: ['/api/wishlist'], reclamations: ['/api/claims', '/api/admin/claims'], suggestions: ['/api/geo'] };
+  const removed = String(env.FONCTIONS_RETIREES || '').split(',').flatMap((name) => optional[name.trim()] || []);
+  if (removed.length) {
+    app.use(removed, (req, res) => (req.method === 'GET' ? res.json([]) : res.status(404).json({ error: 'Introuvable.' })));
+  }
+
   app.use((req, res, next) => {
     res.set({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin' });
     // Mode vitrine : ni compte, ni commande, ni administration.

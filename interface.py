@@ -43,7 +43,8 @@ URL = os.environ.get('CMS_URL', '').rstrip('/')
 LOCAUX = ('127.0.0.1', 'localhost')
 TAILLE_MAXI = 20_000_000
 # Adresse demandée → fichier de web/.
-FICHIERS = {**{n: n for n in ('index.html', 'style.css', 'app.js', 'editeur.js', 'assistant.js', 'serveur.js')},
+FICHIERS = {**{n: n for n in ('index.html', 'style.css', 'app.js', 'editeur.js', 'assistant.js', 'serveur.js',
+                             'boutique.js')},
             '__sw.js': 'sw.js', '__modes.js': 'modes.js', '__selection.js': 'selection.js'}
 # Borne le travail simultané quand plusieurs personnes utilisent le service.
 travaux = threading.BoundedSemaphore(4)
@@ -62,7 +63,8 @@ def motif(chemin):
 
 
 def pages():
-    return ['public/layout.js'] + [f'public/{p.name}' for p in sorted((g.NOYAU / 'public').glob('*.html'))]
+    return (['public/layout.js'] + [f'public/{p.name}' for p in sorted((g.NOYAU / 'public').glob('*.html'))]
+            + ['src/mail.js'])
 
 
 def textes(nom):
@@ -88,7 +90,8 @@ def textes(nom):
                 recherche = '|'.join(map(re.escape, sorted(table, key=len, reverse=True)))
                 valeur = re.sub(recherche, lambda m: g.developper(table[m.group(0)], v, chemin), valeur)
             balises = re.findall(r'<([a-z][a-z0-9]*)', source[:trouve.start() + 1])
-            nature = ('Menu, en-tête ou pied de page' if chemin.endswith('.js')
+            nature = ('E-mail envoyé' if chemin == 'src/mail.js'
+                      else 'Menu, en-tête ou pied de page' if chemin.endswith('.js')
                       else NATURES.get(balises[-1] if balises else '', 'Texte'))
             segments.setdefault(segment, (valeur[1:-1], nature))
         resultat[chemin] = [{'cle': k, 'valeur': x, 'nature': n} for k, (x, n) in segments.items()]
@@ -123,7 +126,7 @@ def lire_modele(nom, propre=None):
     return {'site': site, 'theme': hexa(g.theme(site)), 'themes': liste_themes(), 'textes': textes(nom), 'banniere': image,
             'entete': g.entete(site), 'animations': g.animations(site), 'reference': site.get('reference') is True,
             'schema': {'types': g.blocs.TYPES, 'style': g.blocs.STYLE},
-            'serveur': g.serveur.schema()}
+            'serveur': g.serveur.schema(), 'boutique': g.boutique.schema()}
 
 
 def variables_saisies(demande):
@@ -147,7 +150,7 @@ def brouillon(demande):
     if not site['catalogue'].get('categorie_guide'):
         site['catalogue'].pop('categorie_guide', None)
     for cle in ('depot', 'contact', 'enseigne', 'css', 'mise_en_page', 'publicite', 'promo', 'pages', 'pages_ajoutees',
-                'effets', 'styles', 'infra'):
+                'effets', 'styles', 'infra', 'boutique'):
         if formulaire.get(cle):
             site[cle] = formulaire[cle]
         else:
@@ -274,7 +277,8 @@ def apercu(demande):
     c = g.catalogue(site)
     return {'fichiers': fichiers, 'demo': {k: c[k] for k in ('categories', 'matiere', 'finitions')},
             'restes': g.restes(site, sortie), 'plans': plans,
-            'avertissements': g.serveur.avertissements(g.reglages_serveur(site), variables_saisies(demande))}
+            'avertissements': (g.serveur.avertissements(g.reglages_serveur(site), variables_saisies(demande))
+                               + g.boutique.avertissements(g.reglages_boutique(site)))}
 
 
 def projet(demande, valeurs):

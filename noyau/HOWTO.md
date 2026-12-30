@@ -76,6 +76,8 @@ cd ~/maboutique-staging && docker compose -p maboutique-staging up -d api
 | `ADS_PREVIEW` | non | `false` | `true` affiche les emplacements publicitaires réservés. |
 | `MR_ENSEIGNE`, `MR_PRIVATE_KEY` | non | — | Identifiants Mondial Relay (contrat professionnel) : recherche des vrais points relais. |
 | `RELAY_DEMO` | non | `false` | Sans ces identifiants, `true` propose des points relais **fictifs** (essais uniquement). Sinon le client saisit son point relais. |
+| `PAYS_LIVRES` | non | `FR,BE,LU,NL,ES,PT` | Pays livrés, parmi `FR,BE,LU,NL,ES,PT,DE,IT,AT,IE,PL` (la France reste toujours livrée). Vérifier avec le transporteur et adapter les CGV. |
+| `FONCTIONS_RETIREES` | non | vide | `souhaits`, `reclamations`, `suggestions` (suggestions d'adresses), séparés par des virgules. |
 
 ### E-mail (SMTP)
 Indispensable en production : confirmation d'inscription, codes de connexion, commandes, contact.

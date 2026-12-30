@@ -28,6 +28,7 @@
     <button type="button" role="tab" data-onglet="styles">Style</button>
     <button type="button" role="tab" data-onglet="animations">Animations</button>
     <button type="button" role="tab" data-onglet="textes">Textes</button>
+    <button type="button" role="tab" data-onglet="boutique">Boutique</button>
     <button type="button" role="tab" data-onglet="publicite">Publicité</button>
     <button type="button" role="tab" data-onglet="serveur">Serveur et Docker</button>
     <button type="button" role="tab" data-onglet="generer">Télécharger</button>
@@ -162,6 +163,34 @@
       <textarea name="finitions" hidden></textarea>
       <h2>Images (SVG)</h2>
       <table class="liste"><tbody id="images"></tbody></table>
+    </section>
+
+    <section data-panneau="boutique">
+      <h2>Pays livrés</h2>
+      <div id="b_pays" class="cases"></div>
+      <p class="aide">La France est toujours livrée. Les pages de commande et les CGV citent les pays choisis.</p>
+      <h2>Livraison</h2>
+      <p class="aide">Tarifs créés au premier démarrage du site, puis modifiables dans son administration. Les vrais points relais demandent un contrat Mondial Relay.</p>
+      <div id="b_modes"></div>
+      <div class="actions">
+        <button id="b_ajouter_mode" type="button" class="principal">＋ Ajouter un mode</button>
+        <button id="b_modes_origine" type="button" hidden>Tarifs d'origine</button>
+      </div>
+      <h2>Fonctionnalités</h2>
+      <div id="b_fonctions" class="cases"></div>
+      <h2>E-mails envoyés aux clients</h2>
+      <table class="reglages">
+        <tr><th>Couleur du bouton</th><td><input id="b_couleur" type="color"></td></tr>
+        <tr><th>Signature</th><td><textarea id="b_signature" rows="3" maxlength="300" placeholder="Ajoutée au bas de chaque e-mail"></textarea></td></tr>
+      </table>
+      <div class="actions"><button type="button" data-aller="textes src/mail.js">Modifier les objets et messages</button></div>
+      <h2>Paiement, comptes et mentions légales</h2>
+      <div class="actions">
+        <button type="button" data-aller="serveur">Stripe, envoi d'e-mails, connexion Google, facturation</button>
+        <button type="button" data-aller="textes public/mentions-legales.html">Mentions légales</button>
+        <button type="button" data-aller="textes public/cgv.html">Conditions de vente</button>
+        <button type="button" data-aller="textes public/confidentialite.html">Confidentialité</button>
+      </div>
     </section>
 
     <section data-panneau="publicite">
