@@ -56,4 +56,4 @@ Les idées et les signalements de bugs sont bienvenus dans les [issues](https://
 
 ## Licence
 
-[MIT-0](LICENSE) : utilisez, modifiez et vendez librement, y compris les sites générés, sans obligation de mention. Fourni sans garantie. Les bibliothèques utilisées par les sites générés gardent leurs propres licences.
+[MIT](LICENSE) : utilisez, modifiez et vendez librement, en conservant la mention de la licence dans les copies de l'outil. Exception : les sites générés sont à vous, sans aucune mention à conserver. Fourni sans garantie. Les bibliothèques utilisées par les sites générés gardent leurs propres licences.
