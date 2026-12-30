@@ -6,10 +6,11 @@
   <title>Générateur de boutiques</title>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="simple">
 <div id="bande" role="note">🚧 Travail en cours : ce site peut présenter des bugs.</div>
 <header>
   <h1>Générateur de boutiques</h1>
+  <button id="voir_aide" type="button">? Aide</button>
   <button id="nouveau" type="button">＋ Nouveau site</button>
   <button id="ouvrir" type="button" title="Reprendre un fichier « -projet.json » téléchargé">Ouvrir un projet</button>
   <input id="fichier_projet" type="file" accept=".json,application/json" hidden>
@@ -21,19 +22,21 @@
 <main>
   <aside id="panneau">
   <nav id="onglets" role="tablist" aria-label="Réglages">
-    <button type="button" role="tab" data-onglet="theme">Thème</button>
-    <button type="button" role="tab" data-onglet="identite">Identité</button>
-    <button type="button" role="tab" data-onglet="catalogue">Catalogue</button>
+    <button type="button" role="tab" data-onglet="theme">Apparence</button>
+    <button type="button" role="tab" data-onglet="identite">Ma boutique</button>
+    <button type="button" role="tab" data-onglet="catalogue">Produits</button>
     <button type="button" role="tab" data-onglet="blocs">Pages</button>
-    <button type="button" role="tab" data-onglet="entete">En-tête et menu</button>
-    <button type="button" role="tab" data-onglet="styles">Style</button>
-    <button type="button" role="tab" data-onglet="animations">Animations</button>
+    <button type="button" role="tab" data-onglet="entete" data-avance>En-tête et menu</button>
+    <button type="button" role="tab" data-onglet="styles" data-avance>Style</button>
+    <button type="button" role="tab" data-onglet="animations" data-avance>Animations</button>
     <button type="button" role="tab" data-onglet="textes">Textes</button>
-    <button type="button" role="tab" data-onglet="boutique">Boutique</button>
-    <button type="button" role="tab" data-onglet="publicite">Publicité</button>
-    <button type="button" role="tab" data-onglet="serveur">Serveur et Docker</button>
+    <button type="button" role="tab" data-onglet="boutique">Livraison</button>
+    <button type="button" role="tab" data-onglet="publicite" data-avance>Publicité</button>
+    <button type="button" role="tab" data-onglet="serveur" data-avance>Serveur et Docker</button>
     <button type="button" role="tab" data-onglet="generer">Télécharger</button>
   </nav>
+  <button id="mode" type="button"></button>
+  <div id="guide"><small id="guide_etape"></small><strong id="guide_titre"></strong><p id="guide_texte"></p></div>
   <form id="formulaire">
     <section data-panneau="blocs">
       <div id="pages_perso"></div>
@@ -41,7 +44,7 @@
       <div id="blocs_page"></div>
       <button id="ajouter_bloc" type="button" class="principal">＋ Ajouter un bloc</button>
       <button id="page_origine" type="button" hidden>Revenir à la page d'origine</button>
-      <button id="vers_details" type="button">Retouches fines (avancé)</button>
+      <button id="vers_details" type="button" data-avance>Retouches fines (avancé)</button>
     </section>
 
     <section data-panneau="styles">
@@ -57,14 +60,14 @@
     <section data-panneau="identite">
       <table class="reglages">
         <tr><th>Nom de la boutique</th><td><input name="nom" required></td></tr>
-        <tr><th>Domaine (sans www)</th><td><input name="domaine" required></td></tr>
-        <tr><th>Adresse de contact</th><td><input name="contact" placeholder="contact@domaine"></td></tr>
-        <tr><th>Éditeur</th><td><input name="editeur" required></td></tr>
-        <tr><th>Ville de l'éditeur</th><td><input name="ville" required></td></tr>
+        <tr><th>Adresse du site<br><small>sans www, ex. maboutique.fr</small></th><td><input name="domaine" required></td></tr>
+        <tr><th>E-mail de contact<br><small>pour vos clients</small></th><td><input name="contact" placeholder="contact@domaine"></td></tr>
+        <tr><th>Responsable du site<br><small>votre nom ou société</small></th><td><input name="editeur" required></td></tr>
+        <tr><th>Sa ville<br><small>code postal et ville</small></th><td><input name="ville" required></td></tr>
       </table>
-      <h2>Logo (SVG)</h2>
+      <h2>Logo (facultatif, image SVG)</h2>
       <table class="liste"><tbody id="logo"></tbody></table>
-      <details>
+      <details data-avance>
         <summary>Avancé</summary>
         <table class="reglages">
           <tr><th>Texte à côté du logo</th><td><input name="enseigne" placeholder="nom de la boutique"></td></tr>
@@ -80,16 +83,16 @@
       <div id="themes"></div>
       <h2>Couleurs</h2>
       <div id="couleurs" class="couleurs"></div>
-      <h2>Police, ambiance et bannière</h2>
+      <h2>Grande image d'accueil</h2>
       <table class="reglages">
-        <tr><th>Police des titres</th><td><input name="police_titres"></td></tr>
-        <tr><th>Animations d'ambiance</th><td><select name="animations">
+        <tr data-avance><th>Police des titres</th><td><input name="police_titres"></td></tr>
+        <tr data-avance><th>Animations d'ambiance</th><td><select name="animations">
           <option value="aucune">Aucune</option><option value="douces">Douces</option><option value="vives">Vives</option>
         </select></td></tr>
         <tr><th>Image de bannière<br><small>JPEG, PNG, WebP, 2 Mo</small></th><td><input id="banniere" type="file" accept="image/jpeg,image/png,image/webp">
           <span id="banniere_nom" class="aide"></span> <button id="banniere_retirer" type="button">Retirer l'image</button></td></tr>
       </table>
-      <details>
+      <details data-avance>
         <summary>Avancé</summary>
         <table class="reglages">
           <tr><th>CSS en plus</th><td><textarea name="css" rows="4" spellcheck="false"></textarea></td></tr>
@@ -154,15 +157,15 @@
     <section data-panneau="catalogue">
       <h2>Catégories de produits</h2>
       <div data-liste="categories" data-nouveau="Nouvelle catégorie"></div>
-      <h2>Finitions</h2>
+      <h2>Versions proposées (couleurs, finitions…)</h2>
       <div data-liste="finitions" data-nouveau="Nouvelle finition"></div>
       <table class="reglages">
-        <tr><th>Matière</th><td><input name="matiere" required></td></tr>
-        <tr><th>Guide des tailles</th><td><select name="categorie_guide"></select></td></tr>
+        <tr><th>Matière des produits</th><td><input name="matiere" required></td></tr>
+        <tr data-avance><th>Guide des tailles</th><td><select name="categorie_guide"></select></td></tr>
       </table>
       <textarea name="categories" hidden></textarea>
       <textarea name="finitions" hidden></textarea>
-      <h2>Images (SVG)</h2>
+      <h2>Dessin de chaque catégorie (facultatif, SVG)</h2>
       <table class="liste"><tbody id="images"></tbody></table>
     </section>
 
@@ -179,15 +182,17 @@
       </div>
       <h2>Fonctionnalités</h2>
       <div id="b_fonctions" class="cases"></div>
+      <div data-avance>
       <h2>E-mails envoyés aux clients</h2>
       <table class="reglages">
         <tr><th>Couleur du bouton</th><td><input id="b_couleur" type="color"></td></tr>
         <tr><th>Signature</th><td><textarea id="b_signature" rows="3" maxlength="300" placeholder="Ajoutée au bas de chaque e-mail"></textarea></td></tr>
       </table>
       <div class="actions"><button type="button" data-aller="textes src/mail.js">Modifier les objets et messages</button></div>
-      <h2>Paiement, comptes et mentions légales</h2>
+      </div>
+      <h2>Paiement et pages légales</h2>
       <div class="actions">
-        <button type="button" data-aller="serveur">Stripe, envoi d'e-mails, connexion Google, facturation</button>
+        <button type="button" data-aller="serveur">Saisir mes clés de paiement et d'e-mail (facultatif)</button>
         <button type="button" data-aller="textes public/mentions-legales.html">Mentions légales</button>
         <button type="button" data-aller="textes public/cgv.html">Conditions de vente</button>
         <button type="button" data-aller="textes public/confidentialite.html">Confidentialité</button>
@@ -242,9 +247,15 @@
       <div class="actions">
         <button id="previsualiser_ici" type="button">Prévisualiser</button>
         <button id="telecharger_ici" type="button" class="principal">Télécharger (zip)</button>
-        <button id="voir_code" type="button">Voir le code généré</button>
+        <button id="voir_code" type="button" data-avance>Voir le code généré</button>
       </div>
-      <p class="aide">Le zip contient le dossier du site, prêt à envoyer dans votre dépôt, et un fichier <code>-projet.json</code> pour reprendre vos réglages ici (« Ouvrir un projet »). Suivre ensuite <code>DEPLOIEMENT.md</code> : dépôt Git, serveur, Docker et Cloudflare restent à votre charge.</p>
+      <h2>Et après ?</h2>
+      <ol class="suite">
+        <li><strong>Décompressez</strong> le fichier zip sur votre ordinateur.</li>
+        <li><strong>Ouvrez <code>DEPLOIEMENT.md</code></strong> : il explique la mise en ligne pas à pas.</li>
+        <li><strong>Gardez le fichier <code>-projet.json</code></strong> : « Ouvrir un projet » reprend vos réglages ici.</li>
+      </ol>
+      <p class="aide">Mettre le site en ligne demande un nom de domaine, un serveur (avec Docker), un compte Cloudflare et un compte Stripe. Si ce n'est pas votre métier, confiez le zip à quelqu'un qui connaît l'informatique.</p>
     </section>
   </form>
   <nav id="pas"><button id="precedent" type="button"></button><button id="suivant" type="button" class="principal"></button></nav>
@@ -254,7 +265,8 @@
     <nav>
       <button id="annuler" type="button" title="Annuler (Ctrl+Z)" disabled>↶ Annuler</button>
       <button id="refaire" type="button" title="Rétablir (Ctrl+Y)" disabled>↷ Rétablir</button>
-      <select id="vue" aria-label="Page affichée">
+      <label for="vue">Page :</label>
+      <select id="vue">
         <option value="">Accueil</option>
         <option value="catalogue.html">Catalogue</option>
         <option value="produit.html?id=10">Fiche produit</option>
@@ -268,8 +280,9 @@
       </select>
       <button id="ordinateur" type="button">Ordinateur</button>
       <button id="mobile" type="button">Mobile</button>
-      <button id="rejouer" type="button">▶ Rejouer les animations</button>
+      <button id="rejouer" type="button" data-avance>▶ Rejouer les animations</button>
     </nav>
+    <p id="indice"></p>
     <iframe id="cadre" title="Aperçu du site"></iframe>
   </section>
   <aside id="inspecteur" hidden></aside>
@@ -283,11 +296,24 @@
   <select id="code_fichiers" size="20" aria-label="Fichiers"></select>
   <pre id="code_contenu" tabindex="0"></pre>
 </dialog>
+<dialog id="aide_dialogue" aria-labelledby="aide_titre">
+  <h2 id="aide_titre">Comment ça marche ?</h2>
+  <ol>
+    <li><strong>À gauche</strong>, les étapes. Avancez avec le bouton en bas, dans l'ordre ou non.</li>
+    <li><strong>À droite</strong>, votre site tel qu'il sera. Double-cliquez un texte pour le réécrire.</li>
+    <li><strong>↶ Annuler</strong> revient en arrière : vous ne pouvez rien casser.</li>
+    <li><strong>Prévisualiser</strong> ouvre le site en grand, <strong>Télécharger</strong> vous le donne en fichier zip.</li>
+  </ol>
+  <p>Votre travail est gardé dans ce navigateur. Les produits, prix et photos s'ajoutent ensuite sur votre site en ligne, dans son espace administrateur.</p>
+  <form method="dialog"><button class="principal">J'ai compris</button></form>
+</dialog>
 <div id="accueil" hidden>
   <button id="accueil_fermer" type="button" title="Fermer">✕</button>
   <section data-etape="themes">
+    <p class="accroche">Créez votre boutique en ligne sans écrire de code. Gratuit et sans compte.</p>
+    <ol class="parcours"><li>Choisissez un thème</li><li>Donnez un nom</li><li>Personnalisez, puis téléchargez</li></ol>
     <h2>1. Choisissez un thème</h2>
-    <p>Couleurs, polices et disposition se changent ensuite à volonté.</p>
+    <p>Cliquez celui qui vous plaît : tout pourra être changé ensuite.</p>
     <div id="accueil_familles" class="segments"></div>
     <div id="accueil_themes"></div>
     <h3>Ou reprendre votre travail</h3>
@@ -305,8 +331,8 @@
       <label>Vos catégories de produits <small>facultatif, une par ligne</small> <textarea id="a_categories" rows="4" maxlength="400" placeholder="Bougies&#10;Diffuseurs&#10;Coffrets"></textarea></label>
       <div class="actions">
         <button id="a_retour" type="button">← Thèmes</button>
-        <button id="a_generer" class="principal">Télécharger maintenant</button>
-        <button id="a_personnaliser">Personnaliser →</button>
+        <button id="a_personnaliser" class="principal">Voir et personnaliser →</button>
+        <button id="a_generer">Télécharger sans personnaliser</button>
       </div>
     </form>
   </section>

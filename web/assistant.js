@@ -21,6 +21,27 @@ const A_COMPLETER = [
   ['catalogue', 'matiere', (v) => v === 'Matière à préciser', 'La matière des produits'],
 ];
 
+const DOUBLE_CLIC = '👉 Voici votre site. Double-cliquez un texte pour le réécrire.';
+
+// Rubrique : [titre, consigne, indication au-dessus de l'aperçu].
+const GUIDES = {
+  theme: ['Choisissez l’apparence', 'Cliquez un thème, puis ajustez les couleurs si vous le souhaitez.', DOUBLE_CLIC],
+  identite: ['Présentez votre boutique', 'Ces informations s’affichent sur le site et dans les mentions légales.', DOUBLE_CLIC],
+  catalogue: ['Que vendez-vous ?',
+    'Nommez vos catégories. Les produits, prix et photos s’ajouteront sur votre site, dans l’espace administrateur.', DOUBLE_CLIC],
+  blocs: ['Composez vos pages', 'Une page est une pile de blocs. Cliquez-en un pour le modifier, ou « ＋ Ajouter un bloc ».',
+    '👉 Cliquez un bloc pour le régler, double-cliquez un texte pour le réécrire, glissez pour déplacer.'],
+  mise: ['Retouches fines', 'Déplacez, alignez ou masquez chaque élément.', '👉 Cliquez un élément pour le régler.'],
+  entete: ['Réglez le haut du site', 'Choisissez une disposition et les liens du menu.', '👉 Cliquez un élément de l’en-tête pour le déplacer.'],
+  styles: ['Changez le style d’un élément', 'Couleurs, tailles et marges, élément par élément.', '👉 Cliquez un élément pour changer son style.'],
+  animations: ['Animez la page', 'Facultatif.', '👉 Cliquez un élément pour l’animer.'],
+  textes: ['Changez les mots', 'Choisissez une page puis réécrivez : le texte en cours est encadré en orange.', DOUBLE_CLIC],
+  boutique: ['Livraison et paiement', 'Choisissez les pays et les tarifs. Vous pourrez les changer plus tard.', DOUBLE_CLIC],
+  publicite: ['Annonces et publicité', 'Facultatif.', DOUBLE_CLIC],
+  serveur: ['Réglages techniques', 'Utiles pour la mise en ligne seulement. Les valeurs proposées conviennent le plus souvent.', DOUBLE_CLIC],
+  generer: ['Récupérez votre site', 'Complétez ce qui est signalé, puis téléchargez.', DOUBLE_CLIC],
+};
+
 export function creerAssistant({
   form, themes, vignette, categories, partirDe, onglet, telecharger, modeles, travailGarde, reprendre,
 }) {
@@ -45,10 +66,18 @@ export function creerAssistant({
       });
       return el('li', {}, lien);
     }) : [el('li', { textContent: '✅ Tout est rempli.' })]));
-    const rubriques = [...$('onglets').children].map((b) => b.dataset.onglet);
-    const rang = rubriques.indexOf(actif === 'mise' ? 'blocs' : actif);
+    const simple = document.body.classList.contains('simple');
+    const courante = actif === 'mise' ? 'blocs' : actif;
+    const visibles = [...$('onglets').children]
+      .filter((b) => !simple || !b.hasAttribute('data-avance') || b.dataset.onglet === courante);
+    const rang = visibles.findIndex((b) => b.dataset.onglet === courante);
+    const [titre, texte, indice] = GUIDES[actif] || GUIDES.theme;
+    $('guide_etape').textContent = `Étape ${rang + 1} sur ${visibles.length}`;
+    $('guide_titre').textContent = titre;
+    $('guide_texte').textContent = texte;
+    $('indice').textContent = indice;
     for (const [id, pas, signe] of [['precedent', -1, '← '], ['suivant', 1, ' →']]) {
-      const voisin = $('onglets').children[rang + pas];
+      const voisin = visibles[rang + pas];
       $(id).hidden = !voisin;
       if (!voisin) continue;
       $(id).textContent = pas < 0 ? signe + voisin.textContent : voisin.textContent + signe;
@@ -128,24 +157,47 @@ export function creerAssistant({
       for (let i = 0; cle in produits; i += 1) cle = `${base}-${'bcdefghijklmnopqrstuvwxyz'[i % 25]}`;
       produits[cle] = libelle;
     }
-    await partirDe('base', choisi, () => {
-      const valeurs = {
-        nom, identifiant, depot: '', enseigne: '',
-        domaine: $('a_domaine').value.trim().toLowerCase() || `${slug}.example`,
-        contact: $('a_contact').value.trim(),
-      };
-      for (const [champ, valeur] of Object.entries(valeurs)) form.elements[champ].value = valeur;
-      if (Object.keys(produits).length) {
-        form.elements.categories.value = Object.entries(produits).map(([k, v]) => `${k} = ${v}`).join('\n');
-        categories();
-      }
-    });
+    const boutons = [$('a_personnaliser'), $('a_generer'), $('a_retour')];
+    const libelle = $('a_personnaliser').textContent;
+    for (const b of boutons) b.disabled = true;
+    $('a_personnaliser').textContent = '⏳ Préparation de votre boutique…';
+    try {
+      await partirDe('base', choisi, () => {
+        const valeurs = {
+          nom, identifiant, depot: '', enseigne: '',
+          domaine: $('a_domaine').value.trim().toLowerCase() || `${slug}.example`,
+          contact: $('a_contact').value.trim(),
+        };
+        for (const [champ, valeur] of Object.entries(valeurs)) form.elements[champ].value = valeur;
+        if (Object.keys(produits).length) {
+          form.elements.categories.value = Object.entries(produits).map(([k, v]) => `${k} = ${v}`).join('\n');
+          categories();
+        }
+      });
+    } finally {
+      for (const b of boutons) b.disabled = false;
+      $('a_personnaliser').textContent = libelle;
+    }
     fermer();
     $('a_form').reset();
     onglet(direct ? 'generer' : 'identite');
     if (direct) await telecharger();
   }
 
+  function mode(expert) {
+    document.body.classList.toggle('simple', !expert);
+    $('mode').textContent = expert ? '← Revenir au mode simple' : '⚙ Tous les réglages';
+  }
+
+  mode(localStorage.getItem('mode') === 'expert');
+  $('mode').addEventListener('click', () => {
+    const expert = document.body.classList.contains('simple');
+    localStorage.setItem('mode', expert ? 'expert' : 'simple');
+    mode(expert);
+    const actif = $('onglets').querySelector('[aria-selected=true]');
+    onglet(!expert && actif.hasAttribute('data-avance') ? 'theme' : actif.dataset.onglet);
+  });
+  $('voir_aide').addEventListener('click', () => $('aide_dialogue').showModal());
   $('a_domaine').pattern = DOMAINE;
   $('a_retour').addEventListener('click', () => etape('themes'));
   $('a_form').addEventListener('submit', (event) => {

@@ -36,7 +36,7 @@ async function api(chemin, corps) {
   const res = await fetch(chemin, corps && {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps),
   }).catch(() => {
-    throw new Error('Le serveur du générateur est arrêté : relancez « py interface.py » puis actualisez la page (Ctrl+F5).');
+    throw new Error('Le générateur ne répond pas : vérifiez votre connexion, puis actualisez la page.');
   });
   const donnees = await res.json();
   if (!res.ok) throw new Error(donnees.error);
@@ -1360,7 +1360,12 @@ const bouton = (id, action) => $(id).addEventListener('click', async () => {
 });
 
 $('couleurs').append(...Object.entries(COULEURS)
-  .map(([name, libelle]) => el('label', {}, el('input', { type: 'color', name }), libelle)));
+  .map(([name, libelle]) => {
+    const champ = el('label', {}, el('input', { type: 'color', name }), libelle);
+    // En mode simple, seules les trois couleurs principales sont proposées.
+    if (!['accent', 'fond', 'texte'].includes(name)) champ.dataset.avance = '';
+    return champ;
+  }));
 form.addEventListener('submit', (event) => event.preventDefault());
 form.addEventListener('input', (event) => {
   if (event.target.type === 'file' || event.target.id === 'page' || !event.target.name) return;

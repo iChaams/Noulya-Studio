@@ -191,6 +191,21 @@ input[type=color] { width:42px; height:30px; padding:2px; }
 #a_form input:user-invalid { border-color:#dc2626; }
 iframe { flex:1; width:100%; margin:0 auto; border:1px solid #c9ced8; border-radius:8px; background:#fff; }
 iframe.mobile { max-width:390px; }
+body.simple [data-avance]:not([aria-selected=true]) { display:none !important; }
+#mode { align-self:flex-end; margin:4px 12px 0; padding:2px 8px; border:0; background:none; color:#2f7d5b; font-size:12px; text-decoration:underline; }
+#guide { margin:6px 12px 0; padding:10px 12px; border-left:4px solid #2f7d5b; border-radius:8px; background:#fff; }
+#guide small { display:block; color:#6b7280; font-size:11px; }
+#guide strong { font-size:16px; }
+#guide p { margin:4px 0 0; color:#4b5563; font-size:13px; }
+#indice { margin:0; padding:7px 12px; border-radius:8px; background:#e3f4ea; font-size:13px; }
+.suite { padding-left:20px; }
+.suite li { margin-bottom:6px; }
+#aide_dialogue { width:min(560px, 92vw); padding:20px 24px; border:0; border-radius:14px; }
+#aide_dialogue::backdrop { background:#0008; }
+#aide_dialogue li { margin-bottom:8px; }
+#aide_dialogue form { padding:0; text-align:right; }
+.accroche { margin:0 0 6px; font-size:18px; font-weight:600; }
+.parcours { display:flex; flex-wrap:wrap; gap:6px 28px; margin:0 0 22px; padding-left:18px; color:#4b5563; }
 @media (max-width:800px) {
   body { height:auto; }
   main { grid-template-columns:1fr; }
