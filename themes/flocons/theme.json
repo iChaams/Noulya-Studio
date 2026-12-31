@@ -1,0 +1,22 @@
+{
+  "nom": "Flocons",
+  "description": "La neige tombe sur les sapins, fond fixe et apparitions : féerie d’hiver.",
+  "categorie": "anime",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#0b1730", "carte": "#132442", "texte": "#eef5ff", "attenue": "#9fb4d4", "accent": "#8fd0ff",
+    "or": "#ffe6a8", "ligne": "#223a63", "surface": "#0f1f3b", "bordure_champ": "#3a5a8c",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

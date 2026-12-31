@@ -1,0 +1,13 @@
+:root { --clair:#04333a; --bouton:#006b76; --bouton-texte:#fff; --voile:rgba(255,255,255,.2); --voile-recit:rgba(235,252,250,.75); }
+h1, h2 { font-weight:700; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:24px; padding-bottom:16px; text-align:center; }
+.card:hover { border-color:var(--accent); box-shadow:0 0 34px rgba(0,127,140,.25); }
+.card-price { color:var(--gold); }
+button, .btn { border-radius:999px; color:var(--bouton-texte); }
+.hero > :not(.pastille) { position:relative; z-index:1; }
+.hero::before { content:''; position:absolute; inset:-30%; pointer-events:none; background:
+  radial-gradient(circle at 40px 160px, rgba(255,255,255,.8) 0 6px, transparent 8px) 0 0 / 190px 260px,
+  radial-gradient(circle at 120px 60px, rgba(255,255,255,.6) 0 3px, transparent 5px) 0 0 / 130px 180px,
+  radial-gradient(circle at 220px 220px, rgba(255,255,255,.45) 0 11px, transparent 13px) 0 0 / 350px 340px; }
+@media (prefers-reduced-motion:no-preference) { .hero::before { animation:bulles-lagon 18s linear infinite; } }
+@keyframes bulles-lagon { from { background-position:0 0, 0 0, 0 0; } to { background-position:0 -520px, 130px -360px, -350px -680px; } }

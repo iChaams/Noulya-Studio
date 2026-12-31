@@ -1,0 +1,22 @@
+{
+  "nom": "Automne",
+  "description": "Feuilles mortes qui tombent sur la forêt rousse : chaleureux et artisanal.",
+  "categorie": "anime",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#1f140c", "carte": "#2e1f13", "texte": "#fbf0e1", "attenue": "#c2a78a", "accent": "#e8832c",
+    "or": "#f2b63d", "ligne": "#4a3320", "surface": "#281b11", "bordure_champ": "#6e4c2e",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

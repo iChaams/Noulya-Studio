@@ -1,0 +1,22 @@
+{
+  "nom": "Braises",
+  "description": "Feu de camp sous les étoiles, braises qui s’envolent : aventure et plein air.",
+  "categorie": "anime",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#0f0b14", "carte": "#1d1622", "texte": "#f8ece0", "attenue": "#b39f9a", "accent": "#ff7a1a",
+    "or": "#ffc15e", "ligne": "#35283a", "surface": "#17111c", "bordure_champ": "#574159",
+    "police_titres": "'Arial Narrow', Arial, sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

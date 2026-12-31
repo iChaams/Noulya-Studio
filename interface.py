@@ -120,7 +120,8 @@ def liste_themes():
         t = g.charger_theme(nom)
         resultat[nom] = {'nom': t['nom'], 'description': t['description'], 'couleurs': hexa(t['couleurs']),
                          'entete': g.entete({'modele_theme': nom}), 'animations': t['animations'],
-                         'banniere': t['banniere'], 'categorie': t['categorie'], 'fond': bool(t['fond'])}
+                         'banniere': t['banniere'], 'categorie': t['categorie'], 'immersif': t['immersif'],
+                         'fond': bool(t['fond'])}
     return resultat
 
 

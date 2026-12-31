@@ -1,0 +1,13 @@
+:root { --clair:#2c2a4a; --bouton:#c23c26; --bouton-texte:#fff; --voile:rgba(255,250,242,.15); --voile-recit:rgba(255,250,242,.75); }
+h1, h2 { font-weight:700; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding-bottom:16px; text-align:center; }
+.card:hover { border-color:var(--accent); box-shadow:0 0 34px rgba(194,60,38,.22); }
+.card-price { color:var(--gold); }
+button, .btn { border-radius:999px; color:var(--bouton-texte); }
+.hero > :not(.pastille) { position:relative; z-index:1; }
+.hero::before { content:''; position:absolute; inset:-30%; pointer-events:none; background:
+  radial-gradient(ellipse 90px 24px at 120px 90px, rgba(255,255,255,.75) 90%, transparent) 0 0 / 640px 330px,
+  radial-gradient(ellipse 60px 18px at 340px 210px, rgba(255,255,255,.6) 90%, transparent) 0 0 / 480px 290px,
+  radial-gradient(ellipse 40px 16px at 190px 80px, rgba(255,255,255,.85) 90%, transparent) 0 0 / 640px 330px; }
+@media (prefers-reduced-motion:no-preference) { .hero::before { animation:nuages 30s linear infinite; } }
+@keyframes nuages { from { background-position:0 0, 0 0, 0 0; } to { background-position:640px 0, 480px 0, 640px 0; } }

@@ -1,0 +1,22 @@
+{
+  "nom": "Comètes",
+  "description": "Étoiles filantes au-dessus d’un désert violet : rêveur et spectaculaire.",
+  "categorie": "anime",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#0b0822", "carte": "#171238", "texte": "#f0edff", "attenue": "#a7a0d0", "accent": "#b794ff",
+    "or": "#ffd36e", "ligne": "#2c2560", "surface": "#120e2d", "bordure_champ": "#463c8a",
+    "police_titres": "'Century Gothic', 'Trebuchet MS', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

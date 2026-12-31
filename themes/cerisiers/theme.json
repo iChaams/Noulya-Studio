@@ -1,0 +1,22 @@
+{
+  "nom": "Cerisiers",
+  "description": "Pétales de cerisier au vent, ciel rose pâle : délicat et printanier.",
+  "categorie": "anime",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#fff7f8", "carte": "#ffffff", "texte": "#43202c", "attenue": "#8a6470", "accent": "#c2396a",
+    "or": "#a86d17", "ligne": "#f4dbe2", "surface": "#fdeef2", "bordure_champ": "#e3b7c4",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

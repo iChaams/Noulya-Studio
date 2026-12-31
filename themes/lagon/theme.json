@@ -1,0 +1,22 @@
+{
+  "nom": "Lagon",
+  "description": "Eau turquoise, palmiers et bulles qui remontent : des vacances à l’écran.",
+  "categorie": "anime",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#f2fbfa", "carte": "#ffffff", "texte": "#063a40", "attenue": "#4f7a7e", "accent": "#007f8c",
+    "or": "#a85f14", "ligne": "#cdeae7", "surface": "#e2f5f3", "bordure_champ": "#9ed2cd",
+    "police_titres": "'Century Gothic', 'Trebuchet MS', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

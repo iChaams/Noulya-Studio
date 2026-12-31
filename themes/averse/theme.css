@@ -1,0 +1,12 @@
+:root { --bouton:#58c4ff; --bouton-texte:#06121c; --voile:rgba(6,9,15,.2); --voile-recit:rgba(6,9,15,.6); }
+h1, h2 { font-weight:300; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding-bottom:16px; text-align:center; }
+.card:hover { border-color:var(--accent); box-shadow:0 0 34px rgba(88,196,255,.3); }
+.card-price { color:var(--gold); }
+button, .btn { border-radius:999px; color:var(--bouton-texte); }
+.hero > :not(.pastille) { position:relative; z-index:1; }
+.hero::before { content:''; position:absolute; inset:-30%; pointer-events:none; rotate:12deg; background:
+  radial-gradient(ellipse 1px 18px at 30px 40px, rgba(190,220,255,.6) 90%, transparent) 0 0 / 90px 170px,
+  radial-gradient(ellipse 1px 12px at 60px 100px, rgba(190,220,255,.4) 90%, transparent) 0 0 / 130px 230px; }
+@media (prefers-reduced-motion:no-preference) { .hero::before { animation:pluie 1.6s linear infinite; } }
+@keyframes pluie { from { background-position:0 0, 0 0; } to { background-position:0 1020px, 0 690px; } }

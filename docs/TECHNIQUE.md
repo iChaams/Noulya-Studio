@@ -133,7 +133,7 @@ Images et pages entières : les placer dans `modeles/<nom>/fichiers/`, au même 
 
 Pour en ajouter un : créer `themes/<nom>/` (minuscules, chiffres, tirets) avec :
 
-- `theme.json` : `nom`, `description`, `couleurs` et, au besoin, `mise_en_page`, `entete` (seules les clés différentes du défaut), `animations`, `banniere` (`haut`, `plein`, `cote`, `dessous`), `immersif` (`true`) et `categorie` (`immersif`, `anime`, `classique`) ;
+- `theme.json` : `nom`, `description`, `couleurs` et, au besoin, `mise_en_page`, `entete` (seules les clés différentes du défaut), `animations`, `banniere` (`haut`, `plein`, `cote`, `dessous`), `immersif` (`true`) et `categorie` (`immersif`, `anime`, `classique` ; un thème `anime` avec `immersif` figure sur l'accueil dans les deux familles) ;
 - `theme.css` (facultatif) : disposition des blocs, ajoutée à la feuille de style ;
 - `fond.svg` (facultatif) : image de bannière par défaut, remplacée par celle de l'utilisateur.
 

@@ -1,0 +1,14 @@
+:root { --bouton:#b794ff; --bouton-texte:#130a33; --voile:rgba(8,5,30,.1); --voile-recit:rgba(8,5,30,.55); }
+h1, h2 { font-weight:400; }
+.hero h1 { text-shadow:0 0 40px rgba(183,148,255,.6); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding-bottom:16px; text-align:center; }
+.card:hover { border-color:var(--accent); box-shadow:0 0 34px rgba(183,148,255,.35); }
+.card-price { color:var(--gold); }
+button, .btn { border-radius:999px; color:var(--bouton-texte); }
+.hero > :not(.pastille) { position:relative; z-index:1; }
+.hero::before { content:''; position:absolute; inset:-30%; pointer-events:none; rotate:-25deg; background:
+  radial-gradient(ellipse 70px 1px at 90px 60px, rgba(255,255,255,.9) 90%, transparent) 0 0 / 620px 340px,
+  radial-gradient(ellipse 45px 1px at 300px 220px, rgba(183,148,255,.8) 90%, transparent) 0 0 / 470px 410px,
+  radial-gradient(circle at 80px 120px, #fff 0 1px, transparent 3px) 0 0 / 210px 190px; }
+@media (prefers-reduced-motion:no-preference) { .hero::before { animation:filantes 7s linear infinite; } }
+@keyframes filantes { from { background-position:0 0, 0 0, 0 0; } to { background-position:-1240px 0, -940px 0, 0 0; } }

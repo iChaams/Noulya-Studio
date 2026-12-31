@@ -94,7 +94,8 @@ export function creerAssistant({
       return b;
     }));
     $('accueil_themes').replaceChildren(...Object.entries(themes())
-      .filter(([, t]) => !famille || t.categorie === famille)
+      // Un thème animé peut aussi être immersif : il figure alors dans les deux familles.
+      .filter(([, t]) => !famille || t.categorie === famille || (famille === 'immersif' && t.immersif))
       .map(([cle, t]) => {
         const carte = vignette(cle, t);
         carte.addEventListener('click', () => formulaire(cle));

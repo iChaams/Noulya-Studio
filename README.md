@@ -24,7 +24,7 @@ Gratuit, sans compte.
 
 ## Comment ça marche
 
-1. **Choisissez un thème** parmi plus de 40.
+1. **Choisissez un thème** parmi 50.
 2. **Présentez votre boutique** : nom, contact, catégories de produits.
 3. **Personnalisez** en regardant le résultat : couleurs, pages, textes (double-clic), livraison.
 4. **Téléchargez** le fichier zip.
