@@ -1473,4 +1473,7 @@ $('ajouter_boite').addEventListener('click', ajouterBoite);
 $('ajouter_boite_bloc').addEventListener('click', ajouterBoiteBloc);
 poignee();
 onglet('theme');
-liste_modeles().then(assistant.ouvrir).catch((err) => message(err.message, true));
+liste_modeles().then(assistant.ouvrir).catch((err) => {
+  $('accueil').hidden = true;
+  message(err.message, true);
+});
