@@ -7,7 +7,6 @@ Stack : Node 22, Express, SQLite, nodemailer, `nginx:alpine`.
 ## Documentation
 - [DEPLOIEMENT.md](DEPLOIEMENT.md) : Cloudflare, DNS et première installation.
 - [HOWTO.md](HOWTO.md) : variables d'environnement, services, administration, sauvegardes, dépannage.
-- [AGENTS.md](AGENTS.md) : règles pour une IA qui reprend le projet.
 
 ## Commandes
 ```sh
