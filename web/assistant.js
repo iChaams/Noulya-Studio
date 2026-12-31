@@ -139,12 +139,12 @@ export function creerAssistant({
     // Accueil fermé : une boutique est ouverte dans l'éditeur, on y retourne sans la recharger.
     const enCours = $('accueil').hidden;
     const fiche = travailGarde();
-    const fichier = el('button', { type: 'button', textContent: 'ou ouvrir un projet' });
+    const fichier = el('button', { type: 'button', textContent: 'Ouvrir un projet' });
     fichier.addEventListener('click', () => $('fichier_projet').click());
     const info = el('button', { type: 'button', className: 'info', textContent: 'i', title: 'Quel fichier ouvrir ?' });
     info.setAttribute('aria-label', 'Quel fichier ouvrir ?');
     info.addEventListener('click', () => $('projet_dialogue').showModal());
-    const actions = [el('span', { className: 'ouvrir-projet' }, fichier, info)];
+    const actions = [el('span', { textContent: 'ou' }), el('span', { className: 'ouvrir-projet' }, fichier, info)];
     // Le travail gardé vient du navigateur du visiteur : rien n'est conservé sur le serveur.
     if (enCours || fiche) {
       const b = el('button', { type: 'button', textContent: enCours ? '← Revenir à ma boutique' : `Reprendre « ${fiche.site.nom} »` });
@@ -154,7 +154,7 @@ export function creerAssistant({
         await reprendre(fiche);
         onglet('theme');
       });
-      actions.push(b);
+      actions.unshift(b);
     }
     $('accueil_reprise').replaceChildren(...actions);
     galerie();
