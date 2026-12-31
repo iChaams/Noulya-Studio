@@ -187,6 +187,12 @@ input[type=color] { width:42px; height:30px; padding:2px; }
 body.pub-apercu .pub { display:grid; place-items:center; flex:none; min-height:100px; margin:24px 0; border:1px dashed #c4c9d4; border-radius:10px; background:#fafbfc; color:#9ca3af; font-size:12px; }
 /* Jamais de publicité cachée sous l'accueil (règle AdSense). */
 body.pub-apercu:has(#accueil:not([hidden])) main .pub { display:none; }
+/* Cookies : petite carte non bloquante, les deux choix ont le même poids. */
+.consent { position:fixed; right:12px; bottom:12px; z-index:30; width:min(260px, calc(100vw - 24px)); padding:12px; background:#fff; border:1px solid #e5e7eb; border-radius:10px; box-shadow:0 4px 16px rgba(0,0,0,.08); font-size:12px; }
+.consent p { margin:0 0 8px; color:#6b7280; }
+.consent p button { padding:0; border:0; background:none; color:#1f2430; font:inherit; text-decoration:underline; }
+.consent div { display:flex; gap:8px; }
+.consent div button { flex:1; padding:6px; font-size:12px; }
 .discretion { max-width:480px; margin:14px 0 0; color:#6b7280; font-size:12px; line-height:1.5; }
 #statut_resume { margin:0 0 8px; font-weight:600; }
 #statut_dialogue { width:min(560px, 92vw); max-height:88vh; padding:20px 24px; border:0; border-radius:14px; }

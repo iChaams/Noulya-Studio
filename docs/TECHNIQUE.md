@@ -21,6 +21,8 @@ Ensuite : panneau de réglages à gauche, aperçu des vraies pages (avec des pro
 
 **Publicité du studio.** `web/index.html` réserve des emplacements (`.pub`, `data-pub`), au plus deux par écran : accueil (haut, bas), formulaire de boutique, panneau de l'éditeur et « Télécharger ». Masqués tant qu'AdSense n'est pas branché ; ajouter `?pub` à l'adresse pour les voir. Au branchement : autoriser Google dans la CSP d'`interface.py`, ajouter un consentement certifié et mettre à jour « Vos données » (qui annonce aujourd'hui l'absence de publicité). Sans rapport avec la publicité des boutiques générées.
 
+**Cookies du studio.** Carte « Accepter / Refuser » en bas à droite ; choix gardé 6 mois dans le navigateur (`studio-consentement`), modifiable par « Cookies » en bas de l'accueil. Tout script publicitaire ou de mesure devra vérifier `consenti()` (`web/app.js`).
+
 **État de la création.** `web/statut.js` dresse la liste (obligatoire : domaine, informations légales, et pour la boutique complète SMTP, administrateur, Stripe réel et webhook ; conseillé : Mondial Relay, adresse du serveur, matière). Elle s'affiche dans « Télécharger », dans une fenêtre de confirmation avant chaque téléchargement, et dans `STATUT.md` ajouté au zip par le navigateur (sans secret).
 
 **Précédent et suivant** du navigateur parcourent les écrans (accueil, formulaire, rubriques) via `history.pushState` ; l'aperçu est chargé avec `location.replace` pour ne rien ajouter à l'historique. Les fichiers du studio sont servis sous `/studio/` : sous la même adresse que ceux de la boutique en aperçu (`/style.css`, `/app.js`), le navigateur peut les confondre.

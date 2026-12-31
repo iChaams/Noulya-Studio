@@ -362,7 +362,9 @@
   <h3>Le service</h3>
   <p>Noulya Studio est un outil gratuit et open source (licence MIT), édité par iChams. Il est fourni tel quel, sans garantie, et peut changer, contenir des erreurs ou s'arrêter à tout moment.</p>
   <h3>Vos données</h3>
-  <p><strong>Noulya Studio ne conserve aucune information fournie pour créer votre site.</strong> Aucun compte n'est demandé. Tout reste dans votre navigateur et dans le fichier téléchargé. Pour l'aperçu et le téléchargement, ce que vous saisissez (textes, images, réglages, informations légales) est envoyé au serveur, traité en mémoire et aussitôt oublié. Vos mots de passe et clés secrètes ne quittent jamais votre navigateur. Votre adresse IP sert temporairement à limiter les abus. Le site passe par Cloudflare. Noulya Studio n'ajoute ni publicité ni suivi.</p>
+  <p><strong>Noulya Studio ne conserve aucune information fournie pour créer votre site.</strong> Aucun compte n'est demandé. Tout reste dans votre navigateur et dans le fichier téléchargé. Pour l'aperçu et le téléchargement, ce que vous saisissez (textes, images, réglages, informations légales) est envoyé au serveur, traité en mémoire et aussitôt oublié. Vos mots de passe et clés secrètes ne quittent jamais votre navigateur. Votre adresse IP sert temporairement à limiter les abus. Le site passe par Cloudflare. Noulya Studio n'affiche pour l'instant aucune publicité et n'ajoute aucun suivi.</p>
+  <h3>Cookies</h3>
+  <p>Votre brouillon, vos préférences d'affichage et votre choix sur les cookies sont gardés dans votre navigateur. Les cookies optionnels (publicité) ne seront utilisés que si vous les acceptez ; le choix est retenu 6 mois et se change avec « Cookies » en bas de l'accueil.</p>
   <h3>Votre boutique</h3>
   <p>Le site généré vous appartient. Vous êtes responsable de son contenu, de vos droits sur les images et les textes, de sa sécurité et de vos obligations légales (mentions légales, conditions de vente, données personnelles, TVA). Les textes fournis sont des modèles à compléter et à faire vérifier.</p>
   <h3>Ce qui n'est pas permis</h3>
@@ -420,10 +422,18 @@
   </section>
   <footer class="pied">
     <button id="voir_conditions" type="button">Conditions d'utilisation</button>
+    <button id="voir_cookies" type="button">Cookies</button>
     <a href="https://github.com/iChaams/Noulya-Studio" target="_blank" rel="noopener">GitHub ↗</a>
     <span>Powered with <span class="coeur" role="img" aria-label="love">♥</span> by iChams</span>
   </footer>
 </div>
+<section id="consentement" class="consent" aria-label="Cookies" hidden>
+  <p>Ce qui est nécessaire au studio (brouillon, préférences) reste toujours actif. Acceptez-vous les cookies optionnels (publicité) ? <button type="button" id="consent_savoir">En savoir plus</button></p>
+  <div>
+    <button type="button" data-consent="non">Refuser</button>
+    <button type="button" data-consent="oui">Accepter</button>
+  </div>
+</section>
 <datalist id="liens_connus">
   <option value="/catalogue.html"></option>
   <option value="/maison.html"></option>

@@ -1494,6 +1494,27 @@ bouton('previsualiser', previsualiser);
 bouton('telecharger', telecharger);
 document.body.classList.toggle('pub-apercu', new URLSearchParams(location.search).has('pub'));
 
+// Choix gardé 6 mois. Tout futur script publicitaire ou de mesure doit vérifier consenti().
+const CONSENTEMENT = 'studio-consentement';
+function choixCookies() {
+  try {
+    const choix = JSON.parse(localStorage.getItem(CONSENTEMENT));
+    return Date.now() - choix.at < 182 * 24 * 3600 * 1000 ? choix : null;
+  } catch {
+    return null;
+  }
+}
+export const consenti = () => choixCookies()?.accepte === true;
+for (const choix of document.querySelectorAll('[data-consent]')) {
+  choix.addEventListener('click', () => {
+    localStorage.setItem(CONSENTEMENT, JSON.stringify({ accepte: choix.dataset.consent === 'oui', at: Date.now() }));
+    $('consentement').hidden = true;
+  });
+}
+$('voir_cookies').addEventListener('click', () => { $('consentement').hidden = false; });
+$('consent_savoir').addEventListener('click', () => $('voir_conditions').click());
+$('consentement').hidden = !!choixCookies();
+
 editeur = creerEditeur({
   form, planifier, envoyer, pageAffichee, rafraichir: afficherPage, categoriesChangees: categories, pagesChangees,
 });
