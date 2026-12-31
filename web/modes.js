@@ -8,7 +8,7 @@
     aside: 'Encart', details: 'Volet', summary: 'Question', blockquote: 'Avis' };
   // Classes passagères ou issues des réglages : elles ne désignent pas un élément de façon durable.
   const VOLATILES = /^(masque-apercu|texte-repere|vu|attend|(col|disposition|taille|forme|carte|survol|l|e|f|t|h|depot)-.*)$/;
-  const COULEUR = '#7c3aed';
+  const COULEUR = '#4f46e5';
   let origine;
   let mode = 'detail';
   let section = '';

@@ -36,7 +36,7 @@ async function api(chemin, corps) {
   const res = await fetch(chemin, corps && {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps),
   }).catch(() => {
-    throw new Error('Le générateur ne répond pas : vérifiez votre connexion, puis actualisez la page.');
+    throw new Error('Noulya Studio ne répond pas : vérifiez votre connexion, puis actualisez la page.');
   });
   const donnees = await res.json();
   if (!res.ok) throw new Error(donnees.error);
@@ -232,7 +232,7 @@ async function telecharger() {
   const res = await fetch('/api/telecharger', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps),
   }).catch(() => {
-    throw new Error('Le serveur du générateur ne répond pas.');
+    throw new Error('Le serveur de Noulya Studio ne répond pas.');
   });
   if (!res.ok) throw new Error((await res.json()).error);
   const nom = `${corps.site.identifiant}.zip`;
@@ -1433,7 +1433,7 @@ $('fichier_projet').addEventListener('change', async () => {
     $('accueil').hidden = true;
   } catch (err) {
     $('accueil').hidden = true;
-    message(err instanceof SyntaxError ? 'Ce fichier n’est pas un projet du générateur.' : err.message, true);
+    message(err instanceof SyntaxError ? 'Ce fichier n’est pas un projet Noulya Studio.' : err.message, true);
   }
   $('fichier_projet').value = '';
 });

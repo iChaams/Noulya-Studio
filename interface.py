@@ -45,7 +45,7 @@ LOCAUX = ('127.0.0.1', 'localhost')
 TAILLE_MAXI = 16_000_000
 DUREE_ENVOI = 60
 # Adresse demandée → fichier de web/.
-FICHIERS = {**{n: n for n in ('index.html', 'style.css', 'app.js', 'editeur.js', 'assistant.js', 'serveur.js',
+FICHIERS = {**{n: n for n in ('index.html', 'style.css', 'logo.svg', 'app.js', 'editeur.js', 'assistant.js', 'serveur.js',
                              'boutique.js', 'zip.js')},
             '__sw.js': 'sw.js', '__modes.js': 'modes.js', '__selection.js': 'selection.js'}
 # Bornent la mémoire et le processeur quand plusieurs personnes utilisent le service.
@@ -342,7 +342,7 @@ def action(chemin, demande):
         return code(demande)
     if chemin == '/api/projet':
         if demande.get('format') != 'boutique-projet':
-            raise g.Erreur('Ce fichier n’est pas un projet du générateur.')
+            raise g.Erreur('Ce fichier n’est pas un projet Noulya Studio.')
         source, site, _ajouts = brouillon(demande)
         variables_saisies(demande)
         return lire_modele(source, site)

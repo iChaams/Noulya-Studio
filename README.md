@@ -1,4 +1,4 @@
-# 🛍️ Shop Creator
+# <img src="web/logo.svg" width="32" alt=""> Noulya Studio
 
 **Créez votre boutique en ligne sans écrire de code.** Choisissez un thème, donnez un nom, personnalisez, téléchargez : vous obtenez un site de vente complet, à héberger chez vous.
 

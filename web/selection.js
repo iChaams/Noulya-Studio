@@ -17,18 +17,18 @@
   const style = document.createElement('style');
   style.textContent = '.masque-apercu { opacity:.25 !important; }'
     + '.texte-repere { outline:3px solid #f59e0b !important; outline-offset:3px; box-shadow:0 0 0 8px rgba(245,158,11,.25) !important; }'
-    + '.boite { outline:1px dashed #2f7d5b; }'
+    + '.boite { outline:1px dashed #4f46e5; }'
     + '.boite:empty { min-width:90px; min-height:36px; }'
-    + '.boite:empty::after { content:"Panneau vide"; margin:auto; font:12px system-ui; color:#2f7d5b; }'
-    + '.depot-dedans { background:rgba(47,125,91,.15) !important; }'
-    + '[draggable=true] { cursor:grab; } [contenteditable] { cursor:text; outline:2px solid #2f7d5b; }'
-    + '.depot-gauche { box-shadow:inset 5px 0 #2f7d5b !important; } .depot-droite { box-shadow:inset -5px 0 #2f7d5b !important; }'
-    + '.depot-dessus { box-shadow:inset 0 5px #2f7d5b !important; } .depot-dessous { box-shadow:inset 0 -5px #2f7d5b !important; }'
-    + '.depot-zone { outline:3px dashed #2f7d5b !important; outline-offset:-3px; }'
+    + '.boite:empty::after { content:"Panneau vide"; margin:auto; font:12px system-ui; color:#4f46e5; }'
+    + '.depot-dedans { background:rgba(79,70,229,.15) !important; }'
+    + '[draggable=true] { cursor:grab; } [contenteditable] { cursor:text; outline:2px solid #4f46e5; }'
+    + '.depot-gauche { box-shadow:inset 5px 0 #4f46e5 !important; } .depot-droite { box-shadow:inset -5px 0 #4f46e5 !important; }'
+    + '.depot-dessus { box-shadow:inset 0 5px #4f46e5 !important; } .depot-dessous { box-shadow:inset 0 -5px #4f46e5 !important; }'
+    + '.depot-zone { outline:3px dashed #4f46e5 !important; outline-offset:-3px; }'
     + '.outils-apercu { position:absolute; z-index:99999; display:flex; flex-wrap:wrap; align-items:center; gap:4px; max-width:calc(100% - 24px); padding:5px 8px; border-radius:10px; background:#1f2430; color:#fff; box-shadow:0 6px 20px rgba(0,0,0,.35); font:13px/1 system-ui, sans-serif; text-transform:none; letter-spacing:0; }'
     + '.outils-apercu strong { margin-right:4px; font-size:12px; }'
     + '.outils-apercu button { all:unset; cursor:pointer; padding:6px 9px; border-radius:6px; background:#343b4d; color:#fff; }'
-    + '.outils-apercu button:hover { background:#2f7d5b; }';
+    + '.outils-apercu button:hover { background:#4f46e5; }';
   document.head.append(style);
 
   let page = location.pathname.replace(/^\/(preview\/)?/, '') || 'index.html';
@@ -47,7 +47,7 @@
     for (const n of [choisi, ...groupe]) if (n) surligner(n, '');
     groupe = [];
     choisi = noeud;
-    if (noeud) surligner(noeud, '3px solid #2f7d5b');
+    if (noeud) surligner(noeud, '3px solid #4f46e5');
     montrerOutils();
   }
 
@@ -59,7 +59,7 @@
     choisir(suite.length === 1 ? suite[0] : null);
     if (suite.length > 1) {
       groupe = suite;
-      for (const n of groupe) surligner(n, '3px solid #2f7d5b');
+      for (const n of groupe) surligner(n, '3px solid #4f46e5');
       montrerOutils();
     }
     envoyer({ type: 'choix', cle: choisi ? repere(choisi) : '' });
@@ -317,7 +317,7 @@
 
   addEventListener('mouseover', ({ target }) => {
     const noeud = target.closest('[data-bloc], [data-entete]');
-    if (noeud && noeud !== choisi && !groupe.includes(noeud)) surligner(noeud, '2px dashed #2f7d5b');
+    if (noeud && noeud !== choisi && !groupe.includes(noeud)) surligner(noeud, '2px dashed #4f46e5');
   });
   addEventListener('mouseout', ({ target }) => {
     const noeud = target.closest('[data-bloc], [data-entete]');
