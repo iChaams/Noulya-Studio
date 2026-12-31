@@ -181,6 +181,12 @@ input[type=color] { width:42px; height:30px; padding:2px; }
 .nav-accueil { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:18px 0; border-bottom:1px solid #dfe3f5; }
 .nav-accueil .marque-studio { margin:0; font-size:22px; }
 .nav-accueil .pastille { margin-left:auto; }
+/* Emplacements publicitaires du studio : masqués tant qu'AdSense n'est pas branché (« ?pub » les montre). */
+.pub { display:none; }
+.pub::before { content:'Publicité'; }
+body.pub-apercu .pub { display:grid; place-items:center; flex:none; min-height:100px; margin:24px 0; border:1px dashed #c4c9d4; border-radius:10px; background:#fafbfc; color:#9ca3af; font-size:12px; }
+/* Jamais de publicité cachée sous l'accueil (règle AdSense). */
+body.pub-apercu:has(#accueil:not([hidden])) main .pub { display:none; }
 .discretion { max-width:480px; margin:14px 0 0; color:#6b7280; font-size:12px; line-height:1.5; }
 #statut_resume { margin:0 0 8px; font-weight:600; }
 #statut_dialogue { width:min(560px, 92vw); max-height:88vh; padding:20px 24px; border:0; border-radius:14px; }

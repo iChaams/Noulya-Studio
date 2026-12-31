@@ -1492,6 +1492,7 @@ $('mobile').addEventListener('click', () => $('cadre').classList.add('mobile'));
 $('ordinateur').addEventListener('click', () => $('cadre').classList.remove('mobile'));
 bouton('previsualiser', previsualiser);
 bouton('telecharger', telecharger);
+document.body.classList.toggle('pub-apercu', new URLSearchParams(location.search).has('pub'));
 
 editeur = creerEditeur({
   form, planifier, envoyer, pageAffichee, rafraichir: afficherPage, categoriesChangees: categories, pagesChangees,
