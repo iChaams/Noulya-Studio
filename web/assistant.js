@@ -116,7 +116,8 @@ export function creerAssistant({
   async function ouvrir() {
     const existants = (await modeles()).filter((nom) => nom !== 'base');
     $('accueil_modeles').replaceChildren(...existants.map((nom) => {
-      const b = el('button', { type: 'button', textContent: nom });
+      const titre = nom.replace(/^exemple-/, '');
+      const b = el('button', { type: 'button', textContent: titre[0].toUpperCase() + titre.slice(1) });
       b.addEventListener('click', async () => {
         await partirDe(nom);
         fermer();

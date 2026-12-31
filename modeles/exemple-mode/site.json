@@ -1,0 +1,25 @@
+{
+  "identifiant": "fil-libre",
+  "domaine": "fil-libre.example",
+  "nom": "Fil Libre",
+  "editeur": { "nom": "Maison Fil Libre", "ville": "44000 Nantes" },
+  "serveur": { "ip_locale": "192.168.1.10" },
+  "modele_theme": "rebelle",
+  "catalogue": {
+    "categories": { "hauts": "Hauts", "bas": "Bas", "vestes": "Vestes" },
+    "matiere": "Coton biologique",
+    "finitions": { "ecru": "Écru", "noir": "Noir", "kaki": "Kaki" }
+  },
+  "textes": {
+    "public/layout.js": { "Rechercher un article": "Rechercher un vêtement", "'La Maison'": "'La Marque'" },
+    "public/contact.html": { "Une question sur un article ou une idée de cadeau ?": "Une question sur une coupe ou une commande ?" },
+    "public/shop.js": { "['Détails', p.stones]": "['Entretien', p.stones]" },
+    "public/profile.html": { "Détails (facultatif)": "Entretien (facultatif)" },
+    "public/produit.html": { "Indiquez ici comment choisir la bonne taille.": "Prenez votre taille habituelle." },
+    "public/cgv.html": {
+      "vend [À COMPLÉTER : nature des produits].": "vend des vêtements.",
+      " [À COMPLÉTER : autres exclusions éventuelles.]": ""
+    }
+  },
+  "mots_interdits": ["maboutique", "bijou", "bague", "collier", "bracelet", "parure", "inoxydable"]
+}

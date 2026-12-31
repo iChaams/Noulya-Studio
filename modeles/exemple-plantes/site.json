@@ -1,0 +1,25 @@
+{
+  "identifiant": "brin-vert",
+  "domaine": "brin-vert.example",
+  "nom": "Brin Vert",
+  "editeur": { "nom": "Pépinière Brin Vert", "ville": "35000 Rennes" },
+  "serveur": { "ip_locale": "192.168.1.10" },
+  "modele_theme": "jardin",
+  "catalogue": {
+    "categories": { "interieur": "Plantes d’intérieur", "exterieur": "Plantes d’extérieur", "pots": "Pots" },
+    "matiere": "Culture locale",
+    "finitions": { "terre": "Pot en terre", "blanc": "Pot blanc", "sans": "Sans cache-pot" }
+  },
+  "textes": {
+    "public/layout.js": { "Rechercher un article": "Rechercher une plante", "'La Maison'": "'La Pépinière'" },
+    "public/contact.html": { "Une question sur un article ou une idée de cadeau ?": "Une question sur l’entretien d’une plante ?" },
+    "public/shop.js": { "['Détails', p.stones]": "['Entretien', p.stones]" },
+    "public/profile.html": { "Détails (facultatif)": "Entretien (facultatif)" },
+    "public/produit.html": { "Indiquez ici comment choisir la bonne taille.": "La taille correspond au diamètre du pot, en centimètres." },
+    "public/cgv.html": {
+      "vend [À COMPLÉTER : nature des produits].": "vend des plantes et des pots.",
+      " [À COMPLÉTER : autres exclusions éventuelles.]": ""
+    }
+  },
+  "mots_interdits": ["maboutique", "bijou", "bague", "collier", "bracelet", "parure", "inoxydable"]
+}
