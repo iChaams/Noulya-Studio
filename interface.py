@@ -48,7 +48,7 @@ DUREE_ENVOI = 60
 # en aperçu (style.css, app.js…), le navigateur peut servir l'un à la place de l'autre.
 FICHIERS = {'index.html': 'index.html',
             **{f'studio/{n}': n for n in ('style.css', 'logo.svg', 'app.js', 'editeur.js', 'assistant.js', 'serveur.js',
-                                          'boutique.js', 'zip.js')},
+                                          'boutique.js', 'zip.js', 'statut.js')},
             '__sw.js': 'sw.js', '__modes.js': 'modes.js', '__selection.js': 'selection.js'}
 # Bornent la mémoire et le processeur quand plusieurs personnes utilisent le service.
 receptions = threading.BoundedSemaphore(8)

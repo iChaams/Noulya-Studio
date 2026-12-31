@@ -1,4 +1,5 @@
 // Accueil par le choix du thème, progression entre les rubriques et liste de ce qui reste à compléter.
+import { manquants, resume, signe } from './statut.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (balise, props = {}, ...enfants) => {
@@ -11,19 +12,6 @@ const DOMAINE = '(?!www\\.)([a-z0-9]([a-z0-9\\-]*[a-z0-9])?\\.)+[a-z]{2,}';
 
 const simplifier = (texte, garder) => texte.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(garder, '-').replace(/^-+|-+$/g, '');
-
-// Valeurs d'exemple du modèle de base : [rubrique, champ, reste à remplacer ?, libellé].
-const A_COMPLETER = [
-  ['identite', 'domaine', (v) => v.endsWith('.example'), 'Votre nom de domaine'],
-  ['identite', 'editeur', (v) => v === 'Éditeur Exemple', 'Le nom de l’éditeur (mentions légales)'],
-  ['identite', 'ville', (v) => v.startsWith('00000'), 'La ville de l’éditeur'],
-  ['identite', 'legal_adresse', (v) => !v, 'Votre adresse (pages légales et factures)'],
-  ['identite', 'legal_siret', (v) => !v, 'Votre SIRET (pages légales et factures)'],
-  ['identite', 'legal_delai', (v) => !v, 'Le délai de préparation (conditions de vente)'],
-  ['identite', 'legal_mediateur', (v) => !v, 'Le médiateur de la consommation (obligatoire)'],
-  ['serveur', 'ip_locale', (v) => v === '192.168.1.10', 'L’adresse locale de votre serveur'],
-  ['catalogue', 'matiere', (v) => v === 'Matière à préciser', 'La matière des produits'],
-];
 
 const DOUBLE_CLIC = '👉 Voici votre site. Double-cliquez un texte pour le réécrire.';
 
@@ -47,29 +35,32 @@ const GUIDES = {
 };
 
 export function creerAssistant({
-  form, themes, vignette, categories, partirDe, onglet, telecharger, modeles, travailGarde, reprendre,
+  form, themes, vignette, categories, partirDe, onglet, telecharger, modeles, travailGarde, reprendre, points,
 }) {
   let choisi;
   let famille = '';
 
-  const manques = () => A_COMPLETER.filter(([, champ, test]) => test(form.elements[champ].value.trim()));
+  function aller({ rubrique, champ, variable }) {
+    onglet(rubrique);
+    const cible = champ ? form.elements[champ] : form.querySelector(`[data-variable="${variable}"]`);
+    if (!cible) return;
+    for (let volet = cible.closest('details'); volet; volet = volet.parentElement.closest('details')) volet.open = true;
+    cible.focus();
+  }
 
   function etat(actif) {
-    const liste = manques();
+    const tous = points();
+    const liste = manquants(tous);
     for (const b of $('onglets').children) {
-      b.classList.toggle('a-completer', liste.some(([rubrique]) => rubrique === b.dataset.onglet));
+      b.classList.toggle('a-completer',
+        liste.some((p) => p.niveau === 'requis' && p.rubrique === b.dataset.onglet));
     }
-    $('manques').replaceChildren(...(liste.length ? liste.map(([rubrique, champ, , libelle]) => {
-      const lien = el('button', { type: 'button', textContent: `${libelle} →` });
-      lien.addEventListener('click', () => {
-        onglet(rubrique);
-        const cible = form.elements[champ];
-        const volet = cible.closest('details');
-        if (volet) volet.open = true;
-        cible.focus();
-      });
+    $('statut_resume').textContent = resume(tous);
+    $('manques').replaceChildren(...liste.map((p) => {
+      const lien = el('button', { type: 'button', textContent: `${signe(p)} ${p.libelle} →` });
+      lien.addEventListener('click', () => aller(p));
       return el('li', {}, lien);
-    }) : [el('li', { textContent: '✅ Tout est rempli.' })]));
+    }));
     const simple = document.body.classList.contains('simple');
     const courante = actif === 'mise' ? 'blocs' : actif;
     const visibles = [...$('onglets').children]
@@ -274,5 +265,5 @@ export function creerAssistant({
   });
   $('nouveau').addEventListener('click', ouvrir);
 
-  return { demarrer, etat, noter };
+  return { demarrer, etat, noter, aller };
 }

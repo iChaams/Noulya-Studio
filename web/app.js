@@ -3,6 +3,7 @@ import { creerBoutique } from './boutique.js';
 import { creerEditeur } from './editeur.js';
 import { creerServeur } from './serveur.js';
 import { ajouterAuZip } from './zip.js';
+import { bilan, etapes, fichierStatut, resume, signe } from './statut.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('formulaire');
@@ -232,9 +233,48 @@ async function previsualiser() {
   fenetre.location = `${APERCU}${$('vue').value}`;
 }
 
+const vitrine = () => reglagesServeur.donnees().infra.mode_prod === 'vitrine';
+
+const points = () => bilan({
+  valeur: (nom) => form.elements[nom]?.value.trim() || '',
+  variables: reglagesServeur.donnees().variables,
+  vitrine: vitrine(),
+  relais: reglagesBoutique.relais(),
+});
+
+const projetStatut = () => ({
+  nom: form.elements.nom.value.trim(),
+  identifiant: form.elements.identifiant.value.trim(),
+  domaine: form.elements.domaine.value.trim(),
+  vitrine: vitrine(),
+});
+
+// Fenêtre de confirmation : ce qui est prêt, ce qui manque ; vrai si l'utilisateur confirme.
+function confirmer(liste) {
+  const fenetre = $('statut_dialogue');
+  $('statut_titre').textContent = resume(liste);
+  $('statut_points').replaceChildren(...liste.map((p) => {
+    const contenu = [`${signe(p)} ${p.libelle}`, ...(p.detail && !p.ok ? [el('small', { textContent: p.detail })] : [])];
+    if (p.ok) return el('li', {}, ...contenu);
+    const lien = el('button', { type: 'button' }, ...contenu);
+    lien.addEventListener('click', () => {
+      fenetre.close();
+      assistant.aller(p);
+    });
+    return el('li', {}, lien);
+  }));
+  $('statut_etapes').replaceChildren(...etapes(projetStatut()).map((e) => el('li', { textContent: e })));
+  fenetre.returnValue = '';
+  fenetre.showModal();
+  return new Promise((ok) => fenetre.addEventListener('close', () => ok(fenetre.returnValue === 'ok'), { once: true }));
+}
+
 async function telecharger() {
-  message('Préparation du fichier…');
   const saisis = secrets();
+  const liste = points();
+  if (!await confirmer(liste)) return;
+  message('Préparation du fichier…');
+  const statut = fichierStatut(liste, projetStatut());
   const corps = demande();
   const res = await fetch('/api/telecharger', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps),
@@ -243,7 +283,7 @@ async function telecharger() {
   });
   if (!res.ok) throw new Error((await res.json()).error);
   const nom = `${corps.site.identifiant}.zip`;
-  let zip = await res.blob();
+  let zip = await ajouterAuZip(await res.blob(), `${corps.site.identifiant}/STATUT.md`, statut);
   const { adresse, siret } = corps.site.editeur;
   const avecEnv = saisis.length > 0 || Object.keys(corps.variables).length > 0 || Boolean(adresse && siret);
   if (avecEnv) {
@@ -1467,7 +1507,7 @@ reglagesBoutique = creerBoutique({
   },
 });
 assistant = creerAssistant({
-  form, categories, partirDe, onglet,
+  form, categories, partirDe, onglet, points,
   themes: () => themes, vignette: vignetteTheme,
   modeles: () => api('/api/modeles'),
   telecharger: () => telecharger().catch((err) => message(err.message, true)),

@@ -180,6 +180,19 @@ input[type=color] { width:42px; height:30px; padding:2px; }
 #accueil h2 { margin:0 0 4px; font-size:24px; }
 .nav-accueil { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:18px 0; border-bottom:1px solid #dfe3f5; }
 .nav-accueil .marque-studio { margin:0; font-size:22px; }
+.nav-accueil .pastille { margin-left:auto; }
+.discretion { max-width:480px; margin:14px 0 0; color:#6b7280; font-size:12px; line-height:1.5; }
+#statut_resume { margin:0 0 8px; font-weight:600; }
+#statut_dialogue { width:min(560px, 92vw); max-height:88vh; padding:20px 24px; border:0; border-radius:14px; }
+#statut_dialogue::backdrop { background:#0008; }
+#statut_dialogue h2 { margin:0 0 10px; font-size:19px; }
+#statut_dialogue h3 { margin:14px 0 4px; font-size:14px; }
+#statut_points { margin:0; padding:0; list-style:none; }
+#statut_points li { padding:3px 0; font-size:13px; }
+#statut_points button { padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; text-decoration:underline; }
+#statut_points small { display:block; color:#6b7280; }
+#statut_etapes { margin:0; padding-left:20px; font-size:13px; overflow-wrap:anywhere; }
+#statut_dialogue form { position:sticky; bottom:-20px; margin:8px 0 -20px; padding:12px 0 20px; background:#fff; text-align:right; }
 #accueil:not([hidden]) { display:flex; flex-direction:column; padding-bottom:0; }
 #accueil section { margin-bottom:32px; }
 .pied { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; margin-top:auto; padding:12px 0; border-top:1px solid #dfe3f5; color:#6b7280; font-size:12px; }

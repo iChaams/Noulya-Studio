@@ -140,6 +140,7 @@ export function creerBoutique({ planifier, aller }) {
       afficher();
     },
     donnees: () => reglages,
+    relais: () => modes().some((m) => m.relais),
     etat: () => JSON.stringify(reglages),
     restaurer(etat) {
       reglages = JSON.parse(etat);

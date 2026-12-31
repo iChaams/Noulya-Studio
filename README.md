@@ -27,7 +27,9 @@ Gratuit, sans compte.
 1. **Choisissez un thème** parmi 50.
 2. **Présentez votre boutique** : nom, contact, catégories de produits.
 3. **Personnalisez** en regardant le résultat : couleurs, pages, textes (double-clic), livraison.
-4. **Téléchargez** le fichier zip.
+4. **Téléchargez** le fichier zip : une fenêtre montre d'abord ce qui est prêt et ce qui reste à faire (aussi dans `STATUT.md`, dans le zip).
+
+Noulya Studio ne conserve aucune information fournie pour créer votre site : tout reste dans votre navigateur et dans le fichier téléchargé.
 
 Le mode simple guide pas à pas. « Tous les réglages » ouvre le reste : style, animations, menu, publicité, serveur.
 

@@ -259,7 +259,8 @@
     </section>
 
     <section data-panneau="generer">
-      <h2>À compléter avant la mise en ligne</h2>
+      <h2>État de la création</h2>
+      <p id="statut_resume"></p>
       <ul id="manques"></ul>
       <ul class="alertes"></ul>
       <p class="aide">Rien n'empêche de télécharger tout de suite pour essayer.</p>
@@ -326,6 +327,14 @@
   <p>Votre travail est gardé dans ce navigateur. Les produits, prix et photos s'ajoutent ensuite sur votre site en ligne, dans son espace administrateur.</p>
   <form method="dialog"><button class="principal">J'ai compris</button></form>
 </dialog>
+<dialog id="statut_dialogue" aria-labelledby="statut_titre">
+  <h2 id="statut_titre">État de la création</h2>
+  <ul id="statut_points"></ul>
+  <h3>Après le téléchargement</h3>
+  <ol id="statut_etapes"></ol>
+  <p class="aide">Ce bilan est aussi dans le zip (<code>STATUT.md</code>). Noulya Studio ne conserve aucune information fournie.</p>
+  <form method="dialog"><button value="">Retour</button> <button class="principal" value="ok">Télécharger (zip)</button></form>
+</dialog>
 <dialog id="projet_dialogue" aria-labelledby="projet_titre">
   <h2 id="projet_titre">Quel fichier ouvrir ?</h2>
   <p>Le fichier <code>…-projet.json</code> contenu dans le zip téléchargé, à côté du dossier de votre site. Décompressez le zip, puis choisissez ce fichier : vos réglages reviennent. <strong>Vous n'avez rien à écrire vous-même.</strong></p>
@@ -351,7 +360,7 @@
   <h3>Le service</h3>
   <p>Noulya Studio est un outil gratuit et open source (licence MIT), édité par iChams. Il est fourni tel quel, sans garantie, et peut changer, contenir des erreurs ou s'arrêter à tout moment.</p>
   <h3>Vos données</h3>
-  <p>Aucun compte n'est demandé. Votre travail en cours reste dans votre navigateur. Pour l'aperçu et le téléchargement, ce que vous saisissez (textes, images, réglages) est envoyé au serveur, traité en mémoire et non conservé. Votre adresse IP sert temporairement à limiter les abus. Le site passe par Cloudflare. Noulya Studio n'ajoute ni publicité ni suivi.</p>
+  <p><strong>Noulya Studio ne conserve aucune information fournie pour créer votre site.</strong> Aucun compte n'est demandé. Tout reste dans votre navigateur et dans le fichier téléchargé. Pour l'aperçu et le téléchargement, ce que vous saisissez (textes, images, réglages, informations légales) est envoyé au serveur, traité en mémoire et aussitôt oublié. Vos mots de passe et clés secrètes ne quittent jamais votre navigateur. Votre adresse IP sert temporairement à limiter les abus. Le site passe par Cloudflare. Noulya Studio n'ajoute ni publicité ni suivi.</p>
   <h3>Votre boutique</h3>
   <p>Le site généré vous appartient. Vous êtes responsable de son contenu, de vos droits sur les images et les textes, de sa sécurité et de vos obligations légales (mentions légales, conditions de vente, données personnelles, TVA). Les textes fournis sont des modèles à compléter et à faire vérifier.</p>
   <h3>Ce qui n'est pas permis</h3>
@@ -369,6 +378,7 @@
       <div>
         <h2>Votre boutique en ligne, <em>sans écrire de code</em></h2>
         <p class="accroche">Choisissez un style, personnalisez-le en voyant le résultat, puis téléchargez un site de vente complet qui vous appartient.</p>
+        <p class="discretion">🔒 Aucune information fournie n'est conservée par Noulya Studio : tout reste dans votre navigateur et dans le fichier téléchargé.</p>
       </div>
       <div class="vitrines" aria-hidden="true">
         <img src="/exemples/mode.webp" alt="" width="220" height="220">

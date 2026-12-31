@@ -17,7 +17,9 @@ Ouvre http://127.0.0.1:8765. L'accueil propose de **choisir un thème**, puis un
 
 Ensuite : panneau de réglages à gauche, aperçu des vraies pages (avec des produits de démonstration) à droite, boutons « Prévisualiser » (aperçu dans un nouvel onglet) et « Télécharger » (zip du site et fichier projet). La largeur du panneau se règle en faisant glisser la séparation (ou avec les flèches du clavier). Le travail est gardé dans le navigateur ; « Ouvrir un projet » reprend un fichier projet. Sans réglage, l'interface n'est accessible que depuis ce poste.
 
-**Mode simple** (par défaut) : Apparence, Ma boutique, Produits, Pages, Textes, Livraison, Télécharger. « Tous les réglages » affiche les douze rubriques et les champs avancés (`data-avance` dans `web/index.html`). Chaque rubrique a une consigne et une indication au-dessus de l'aperçu (`GUIDES` dans `web/assistant.js`) ; « ? Aide » résume le fonctionnement. Un point orange signale une valeur d'exemple à remplacer.
+**Mode simple** (par défaut) : Apparence, Ma boutique, Produits, Pages, Textes, Livraison, Télécharger. « Tous les réglages » affiche les douze rubriques et les champs avancés (`data-avance` dans `web/index.html`). Chaque rubrique a une consigne et une indication au-dessus de l'aperçu (`GUIDES` dans `web/assistant.js`) ; « ? Aide » résume le fonctionnement. Un point orange signale un point obligatoire à compléter.
+
+**État de la création.** `web/statut.js` dresse la liste (obligatoire : domaine, informations légales, et pour la boutique complète SMTP, administrateur, Stripe réel et webhook ; conseillé : Mondial Relay, adresse du serveur, matière). Elle s'affiche dans « Télécharger », dans une fenêtre de confirmation avant chaque téléchargement, et dans `STATUT.md` ajouté au zip par le navigateur (sans secret).
 
 **Précédent et suivant** du navigateur parcourent les écrans (accueil, formulaire, rubriques) via `history.pushState` ; l'aperçu est chargé avec `location.replace` pour ne rien ajouter à l'historique. Les fichiers du studio sont servis sous `/studio/` : sous la même adresse que ceux de la boutique en aperçu (`/style.css`, `/app.js`), le navigateur peut les confondre.
 
