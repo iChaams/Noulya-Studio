@@ -1,0 +1,21 @@
+{
+  "nom": "Vignoble",
+  "description": "Coteaux et rangs de vigne au soleil couchant : terroir, vins et gastronomie.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#f9f3e9", "carte": "#fffcf6", "texte": "#31181f", "attenue": "#7d6266", "accent": "#7b2340",
+    "or": "#a4651c", "ligne": "#e9dccb", "surface": "#f1e6d6", "bordure_champ": "#d5c2ab",
+    "police_titres": "Garamond, 'Palatino Linotype', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true },
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

@@ -1,0 +1,42 @@
+{
+  "identifiant": "maison-ambre",
+  "domaine": "maison-ambre.example",
+  "nom": "Maison Ambre",
+  "editeur": { "nom": "Maison Ambre", "ville": "33000 Bordeaux" },
+  "serveur": { "ip_locale": "192.168.1.10" },
+  "modele_theme": "velours",
+  "catalogue": {
+    "categories": { "thes": "Thés", "tisanes": "Tisanes", "services": "Services à thé" },
+    "matiere": "Feuilles entières",
+    "finitions": { "sachet": "Sachet", "boite": "Boîte métal", "offert": "Écrin cadeau" }
+  },
+  "textes": {
+    "public/layout.js": { "Rechercher un article": "Rechercher un thé", "'La Maison'": "'Notre Maison'" },
+    "public/contact.html": { "Une question sur un article ou une idée de cadeau ?": "Une question sur un thé ou une idée de cadeau ?" },
+    "public/shop.js": {
+      "['Détails', p.stones]": "['Infusion', p.stones]",
+      "Choisissez une taille.": "Choisissez un format.",
+      "– taille ${size}": "– format ${size}"
+    },
+    "public/checkout.js": { "– taille ${size}": "– format ${size}" },
+    "src/invoices.js": { "(taille ${i.size})": "(format ${i.size})" },
+    "src/payments.js": { "– taille ${i.size}": "– format ${i.size}" },
+    "src/shop.js": { "Tailles invalides.": "Formats invalides." },
+    "public/profile.html": {
+      "Détails (facultatif)": "Infusion (facultatif)",
+      "Tailles et quantités (facultatif)": "Formats et quantités (facultatif)",
+      "Format taille:quantité": "Saisie format:quantité"
+    },
+    "public/produit.html": {
+      ">Taille</label>": ">Format</label>",
+      "Choisir une taille": "Choisir un format",
+      "Guide des tailles": "Guide des formats",
+      "Indiquez ici comment choisir la bonne taille.": "Choisissez le poids souhaité."
+    },
+    "public/cgv.html": {
+      "vend [À COMPLÉTER : nature des produits].": "vend des thés et des tisanes.",
+      " [À COMPLÉTER : autres exclusions éventuelles.]": ""
+    }
+  },
+  "mots_interdits": ["maboutique", "bijou", "bague", "collier", "bracelet", "parure", "inoxydable"]
+}

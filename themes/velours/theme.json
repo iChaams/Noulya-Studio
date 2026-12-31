@@ -1,0 +1,19 @@
+{
+  "nom": "Velours",
+  "description": "Prune profonde et filets dorés : raffiné, pour des produits précieux ou à offrir.",
+  "couleurs": {
+    "fond": "#1f0f1f", "carte": "#2d182d", "texte": "#f7eaf2", "attenue": "#b99db2", "accent": "#e0b15e",
+    "or": "#eecb85", "ligne": "#4b2c4a", "surface": "#291429", "bordure_champ": "#6a466a",
+    "police_titres": "'Palatino Linotype', 'Book Antiqua', Palatino, serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

@@ -1,0 +1,21 @@
+{
+  "categorie": "anime",
+  "nom": "Soleil",
+  "banniere": "plein",
+  "description": "Grands rayons qui tournent derrière le titre, tons orange et crème : joyeux et solaire.",
+  "couleurs": {
+    "fond": "#fffaf0", "carte": "#ffffff", "texte": "#33210d", "attenue": "#7f6a50", "accent": "#c2410c",
+    "or": "#b45309", "ligne": "#f4e3c4", "surface": "#fdeecb", "bordure_champ": "#e8cf9f",
+    "police_titres": "'Trebuchet MS', 'Segoe UI', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

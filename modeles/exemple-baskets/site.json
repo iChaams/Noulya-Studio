@@ -1,0 +1,25 @@
+{
+  "identifiant": "plein-elan",
+  "domaine": "plein-elan.example",
+  "nom": "Plein Élan",
+  "editeur": { "nom": "Plein Élan", "ville": "69002 Lyon" },
+  "serveur": { "ip_locale": "192.168.1.10" },
+  "modele_theme": "stade",
+  "catalogue": {
+    "categories": { "course": "Course", "ville": "Ville", "chaussettes": "Chaussettes" },
+    "matiere": "Mesh recyclé",
+    "finitions": { "noir": "Noir", "blanc": "Blanc", "jaune": "Jaune" }
+  },
+  "textes": {
+    "public/layout.js": { "Rechercher un article": "Rechercher une paire", "'La Maison'": "'La Team'" },
+    "public/contact.html": { "Une question sur un article ou une idée de cadeau ?": "Une question sur une pointure ou un modèle ?" },
+    "public/shop.js": { "['Détails', p.stones]": "['Semelle', p.stones]" },
+    "public/profile.html": { "Détails (facultatif)": "Semelle (facultatif)" },
+    "public/produit.html": { "Indiquez ici comment choisir la bonne taille.": "Prenez votre pointure habituelle." },
+    "public/cgv.html": {
+      "vend [À COMPLÉTER : nature des produits].": "vend des chaussures de sport.",
+      " [À COMPLÉTER : autres exclusions éventuelles.]": ""
+    }
+  },
+  "mots_interdits": ["maboutique", "bijou", "bague", "collier", "bracelet", "parure", "inoxydable"]
+}

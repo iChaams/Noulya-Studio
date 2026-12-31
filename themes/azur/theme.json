@@ -1,0 +1,19 @@
+{
+  "nom": "Azur",
+  "description": "Blanc et bleu méditerranéen, images en arches : frais, lumineux et élégant.",
+  "couleurs": {
+    "fond": "#f8fbff", "carte": "#ffffff", "texte": "#10294a", "attenue": "#5d7089", "accent": "#1456a8",
+    "or": "#b9610f", "ligne": "#d9e6f5", "surface": "#e6f0fb", "bordure_champ": "#bdd2ea",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

@@ -1,0 +1,21 @@
+{
+  "nom": "Banquise",
+  "description": "Icebergs et ciel polaire en fond fixe, boutique claire et glacée : net et apaisant.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#eef6fa", "carte": "#ffffff", "texte": "#0f2b3d", "attenue": "#577286", "accent": "#0b6e99",
+    "or": "#0b7f8c", "ligne": "#d5e6ef", "surface": "#e0eef5", "bordure_champ": "#b9d3e1",
+    "police_titres": "'Century Gothic', 'Segoe UI', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

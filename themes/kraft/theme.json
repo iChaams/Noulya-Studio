@@ -1,0 +1,19 @@
+{
+  "nom": "Kraft",
+  "description": "Papier brun, cadres en pointillés et bannière tamponnée : épicerie et produits maison.",
+  "couleurs": {
+    "fond": "#ebdcc0", "carte": "#f7eeda", "texte": "#2e2114", "attenue": "#6b553c", "accent": "#7a2e14",
+    "or": "#8c4f12", "ligne": "#c9b18a", "surface": "#dfcaa4", "bordure_champ": "#b49a70",
+    "police_titres": "Rockwell, 'Courier New', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

@@ -1,0 +1,21 @@
+{
+  "nom": "Volcan",
+  "description": "Coulées de lave au crépuscule, fond fixe et apparitions : ardent, pour des produits qui ont du caractère.",
+  "immersif": true,
+  "banniere": "plein",
+  "couleurs": {
+    "fond": "#150907", "carte": "#24100c", "texte": "#fdeee6", "attenue": "#c1a094", "accent": "#ff6a2b",
+    "or": "#ffb13d", "ligne": "#47201a", "surface": "#1e0d0a", "bordure_champ": "#6b332a",
+    "police_titres": "Impact, 'Arial Narrow', sans-serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "gauche", "visible": true },
+      { "id": "menu", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "droite", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true }
+    ]
+  },
+  "animations": "douces"
+}

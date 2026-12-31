@@ -1,0 +1,9 @@
+h1, h2 { font-weight:400; letter-spacing:.03em; }
+h2 { text-align:center; }
+.hero { padding:88px 24px; border:1px solid var(--accent); outline:1px solid var(--accent); outline-offset:6px; margin-top:24px; background:var(--banniere, radial-gradient(ellipse at 50% 0%, #5a2a52, #22101f 70%)) center / cover; }
+.hero h1 { font-size:clamp(2.4rem, 5.5vw, 4.6rem); font-style:italic; }
+.hero .overline { color:var(--gold); }
+.card { background:var(--card); border:1px solid var(--line); padding:10px 10px 16px; text-align:center; }
+.card:hover { border-color:var(--accent); }
+.card-price { color:var(--gold); }
+button, .btn { border-radius:2px; color:#2a1508; }

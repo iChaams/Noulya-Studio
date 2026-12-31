@@ -1,0 +1,42 @@
+{
+  "identifiant": "le-bocal",
+  "domaine": "le-bocal.example",
+  "nom": "Le Bocal",
+  "editeur": { "nom": "Le Bocal", "ville": "24000 Périgueux" },
+  "serveur": { "ip_locale": "192.168.1.10" },
+  "modele_theme": "kraft",
+  "catalogue": {
+    "categories": { "confitures": "Confitures", "miels": "Miels", "coffrets": "Coffrets" },
+    "matiere": "Fruits de saison",
+    "finitions": { "petit": "Petit bocal", "grand": "Grand bocal", "offert": "Emballage cadeau" }
+  },
+  "textes": {
+    "public/layout.js": { "Rechercher un article": "Rechercher un parfum", "'La Maison'": "'La Cuisine'" },
+    "public/contact.html": { "Une question sur un article ou une idée de cadeau ?": "Une question sur une recette ou un coffret ?" },
+    "public/shop.js": {
+      "['Détails', p.stones]": "['Ingrédients', p.stones]",
+      "Choisissez une taille.": "Choisissez un format.",
+      "– taille ${size}": "– format ${size}"
+    },
+    "public/checkout.js": { "– taille ${size}": "– format ${size}" },
+    "src/invoices.js": { "(taille ${i.size})": "(format ${i.size})" },
+    "src/payments.js": { "– taille ${i.size}": "– format ${i.size}" },
+    "src/shop.js": { "Tailles invalides.": "Formats invalides." },
+    "public/profile.html": {
+      "Détails (facultatif)": "Ingrédients (facultatif)",
+      "Tailles et quantités (facultatif)": "Formats et quantités (facultatif)",
+      "Format taille:quantité": "Saisie format:quantité"
+    },
+    "public/produit.html": {
+      ">Taille</label>": ">Format</label>",
+      "Choisir une taille": "Choisir un format",
+      "Guide des tailles": "Guide des formats",
+      "Indiquez ici comment choisir la bonne taille.": "Choisissez la contenance du bocal."
+    },
+    "public/cgv.html": {
+      "vend [À COMPLÉTER : nature des produits].": "vend des confitures et des miels.",
+      " [À COMPLÉTER : autres exclusions éventuelles.]": ""
+    }
+  },
+  "mots_interdits": ["maboutique", "bijou", "bague", "collier", "bracelet", "parure", "inoxydable"]
+}

@@ -1,0 +1,17 @@
+h1, h2 { font-weight:400; }
+.hero { position:relative; overflow:hidden; min-height:500px; display:flex; flex-direction:column; justify-content:center; align-items:center; border-radius:24px; background:var(--banniere, radial-gradient(ellipse at 50% 100%, #1f4d35, #07140f 75%)) center / cover; }
+.hero::before, .hero::after { content:''; position:absolute; inset:-30px; pointer-events:none; }
+.hero::before { background:
+  radial-gradient(circle, #e9ff8a 0 2px, rgba(217,243,107,.35) 4px, transparent 11px) 20px 30px / 210px 190px,
+  radial-gradient(circle, #fff6a8 0 1px, rgba(217,243,107,.3) 3px, transparent 8px) 90px 100px / 170px 230px; }
+.hero::after { background:radial-gradient(circle, #f5ffc4 0 2px, rgba(250,230,100,.35) 5px, transparent 14px) 130px 60px / 310px 270px; }
+.hero > :not(.pastille) { position:relative; z-index:1; }
+.hero h1 { font-size:clamp(2.6rem, 6vw, 4.8rem); font-style:italic; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding-bottom:16px; text-align:center; }
+.card:hover { border-color:var(--accent); box-shadow:0 0 34px rgba(217,243,107,.3); }
+button, .btn { border-radius:999px; color:#10210a; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before { animation:volette 7s ease-in-out infinite alternate; }
+  .hero::after { animation:volette 5s ease-in-out infinite alternate-reverse; }
+}
+@keyframes volette { from { transform:translate(-18px, 10px); opacity:.55; } 50% { opacity:1; } to { transform:translate(16px, -16px); opacity:.7; } }

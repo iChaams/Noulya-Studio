@@ -1,0 +1,25 @@
+{
+  "identifiant": "clair-givre",
+  "domaine": "clair-givre.example",
+  "nom": "Clair Givre",
+  "editeur": { "nom": "Clair Givre", "ville": "74000 Annecy" },
+  "serveur": { "ip_locale": "192.168.1.10" },
+  "modele_theme": "banquise",
+  "catalogue": {
+    "categories": { "soleil": "Lunettes de soleil", "neige": "Masques de ski", "etuis": "Étuis" },
+    "matiere": "Verres anti-UV",
+    "finitions": { "noir": "Noir", "ecaille": "Écaille", "cristal": "Cristal" }
+  },
+  "textes": {
+    "public/layout.js": { "Rechercher un article": "Rechercher une monture", "'La Maison'": "'La Marque'" },
+    "public/contact.html": { "Une question sur un article ou une idée de cadeau ?": "Une question sur une monture ou des verres ?" },
+    "public/shop.js": { "['Détails', p.stones]": "['Verres', p.stones]" },
+    "public/profile.html": { "Détails (facultatif)": "Verres (facultatif)" },
+    "public/produit.html": { "Indiquez ici comment choisir la bonne taille.": "Choisissez la largeur de monture adaptée à votre visage." },
+    "public/cgv.html": {
+      "vend [À COMPLÉTER : nature des produits].": "vend des lunettes de soleil et des masques.",
+      " [À COMPLÉTER : autres exclusions éventuelles.]": ""
+    }
+  },
+  "mots_interdits": ["maboutique", "bijou", "bague", "collier", "bracelet", "parure", "inoxydable"]
+}

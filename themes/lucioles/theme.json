@@ -1,0 +1,21 @@
+{
+  "categorie": "anime",
+  "nom": "Lucioles",
+  "banniere": "plein",
+  "description": "Des lucioles flottent dans la nuit verte : doux et féerique.",
+  "couleurs": {
+    "fond": "#07140f", "carte": "#10231b", "texte": "#eefbf2", "attenue": "#9dbcab", "accent": "#d9f36b",
+    "or": "#d9f36b", "ligne": "#1f3d2f", "surface": "#0d1d16", "bordure_champ": "#35604a",
+    "police_titres": "Georgia, 'Times New Roman', serif"
+  },
+  "entete": {
+    "elements": [
+      { "id": "marque", "ligne": 1, "position": "centre", "visible": true },
+      { "id": "recherche", "ligne": 1, "position": "gauche", "visible": false },
+      { "id": "compte", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "panier", "ligne": 1, "position": "droite", "visible": true },
+      { "id": "menu", "ligne": 2, "position": "centre", "visible": true }
+    ]
+  },
+  "animations": "vives"
+}

@@ -1,0 +1,6 @@
+:root { --bouton:#ff6a2b; --bouton-texte:#1d0804; --voile:rgba(20,6,3,.15); --voile-recit:rgba(20,6,3,.55); }
+h1, h2 { font-weight:400; text-transform:uppercase; letter-spacing:.04em; }
+.card { background:var(--card); border:1px solid var(--line); padding-bottom:14px; text-align:center; }
+.card:hover { border-color:var(--accent); box-shadow:0 12px 40px rgba(255,106,43,.35); }
+.card-price { color:var(--gold); }
+button, .btn { border-radius:6px; color:#1d0804; }

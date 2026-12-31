@@ -1,0 +1,18 @@
+h1, h2 { font-weight:900; font-style:italic; text-transform:uppercase; }
+.brand { font-style:italic; font-weight:900; text-transform:uppercase; }
+.nav { text-transform:uppercase; font-weight:800; }
+.hero { position:relative; overflow:hidden; min-height:460px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:56px 32px; color:#fff; background:var(--banniere, linear-gradient(#111, #222)) center / cover; }
+.hero::before { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(115deg, transparent 0 60px, rgba(255,214,10,.22) 60px 90px); background-size:auto; }
+.hero::after { content:''; position:absolute; left:0; right:0; bottom:0; height:18px; background:repeating-linear-gradient(115deg, #ffd60a 0 18px, #111 18px 36px); }
+.hero > :not(.pastille) { position:relative; text-shadow:0 3px 14px #000; }
+.hero h1 { font-size:clamp(2.6rem, 7vw, 6rem); line-height:1; max-width:14ch; }
+.hero .overline { color:#ffd60a; }
+.hero .btn { background:#ffd60a; color:#111; border-radius:0; transform:skewX(-10deg); text-shadow:none; font-weight:800; }
+.card { background:var(--card); border-bottom:6px solid #111; padding-bottom:12px; }
+.card:hover { border-color:#ffd60a; }
+.card-name { font-weight:800; text-transform:uppercase; }
+button, .btn, .tile { border-radius:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before { animation:defile 6s linear infinite; }
+}
+@keyframes defile { from { translate:0; } to { translate:99.3px 0; } }

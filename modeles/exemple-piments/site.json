@@ -1,0 +1,42 @@
+{
+  "identifiant": "lave-rouge",
+  "domaine": "lave-rouge.example",
+  "nom": "Lave Rouge",
+  "editeur": { "nom": "Atelier Lave Rouge", "ville": "64100 Bayonne" },
+  "serveur": { "ip_locale": "192.168.1.10" },
+  "modele_theme": "volcan",
+  "catalogue": {
+    "categories": { "sauces": "Sauces piquantes", "epices": "Épices", "coffrets": "Coffrets" },
+    "matiere": "Piments frais",
+    "finitions": { "doux": "Doux", "fort": "Fort", "extreme": "Extrême" }
+  },
+  "textes": {
+    "public/layout.js": { "Rechercher un article": "Rechercher une sauce", "'La Maison'": "'L’Atelier'" },
+    "public/contact.html": { "Une question sur un article ou une idée de cadeau ?": "Une question sur la force d’une sauce ?" },
+    "public/shop.js": {
+      "['Détails', p.stones]": "['Ingrédients', p.stones]",
+      "Choisissez une taille.": "Choisissez un format.",
+      "– taille ${size}": "– format ${size}"
+    },
+    "public/checkout.js": { "– taille ${size}": "– format ${size}" },
+    "src/invoices.js": { "(taille ${i.size})": "(format ${i.size})" },
+    "src/payments.js": { "– taille ${i.size}": "– format ${i.size}" },
+    "src/shop.js": { "Tailles invalides.": "Formats invalides." },
+    "public/profile.html": {
+      "Détails (facultatif)": "Ingrédients (facultatif)",
+      "Tailles et quantités (facultatif)": "Formats et quantités (facultatif)",
+      "Format taille:quantité": "Saisie format:quantité"
+    },
+    "public/produit.html": {
+      ">Taille</label>": ">Format</label>",
+      "Choisir une taille": "Choisir un format",
+      "Guide des tailles": "Guide des formats",
+      "Indiquez ici comment choisir la bonne taille.": "Choisissez la contenance du flacon."
+    },
+    "public/cgv.html": {
+      "vend [À COMPLÉTER : nature des produits].": "vend des sauces piquantes et des épices.",
+      " [À COMPLÉTER : autres exclusions éventuelles.]": ""
+    }
+  },
+  "mots_interdits": ["maboutique", "bijou", "bague", "collier", "bracelet", "parure", "inoxydable"]
+}

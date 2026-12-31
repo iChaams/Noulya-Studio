@@ -1,0 +1,5 @@
+:root { --bouton:#f2c46b; --bouton-texte:#3a1420; --voile:rgba(40,12,22,.22); --voile-recit:rgba(40,12,22,.5); }
+h1, h2 { font-weight:400; font-style:italic; }
+.card { background:var(--card); border-top:4px solid var(--accent); padding-bottom:14px; text-align:center; box-shadow:0 10px 30px rgba(49,24,31,.1); }
+.card-price { color:var(--gold); }
+button, .btn { border-radius:4px; }
