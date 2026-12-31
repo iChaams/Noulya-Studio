@@ -139,7 +139,13 @@ export function creerAssistant({
     // Accueil fermé : une boutique est ouverte dans l'éditeur, on y retourne sans la recharger.
     const enCours = $('accueil').hidden;
     const fiche = travailGarde();
-    const reprises = [];
+    const fichier = el('button', { type: 'button', textContent: 'ou ouvrir un projet' });
+    fichier.addEventListener('click', () => $('fichier_projet').click());
+    const info = el('button', { type: 'button', className: 'info', textContent: 'i', title: 'Quel fichier ouvrir ?' });
+    info.setAttribute('aria-label', 'Quel fichier ouvrir ?');
+    info.addEventListener('click', () => $('projet_dialogue').showModal());
+    const actions = [el('span', { className: 'ouvrir-projet' }, fichier, info)];
+    // Le travail gardé vient du navigateur du visiteur : rien n'est conservé sur le serveur.
     if (enCours || fiche) {
       const b = el('button', { type: 'button', textContent: enCours ? '← Revenir à ma boutique' : `Reprendre « ${fiche.site.nom} »` });
       b.addEventListener('click', async () => {
@@ -148,14 +154,9 @@ export function creerAssistant({
         await reprendre(fiche);
         onglet('theme');
       });
-      reprises.push(b);
+      actions.push(b);
     }
-    const fichier = el('button', { type: 'button', textContent: 'Ouvrir un fichier projet…' });
-    fichier.addEventListener('click', () => $('fichier_projet').click());
-    const info = el('button', { type: 'button', className: 'info', textContent: 'i', title: 'Quel fichier ouvrir ?' });
-    info.setAttribute('aria-label', 'Quel fichier ouvrir ?');
-    info.addEventListener('click', () => $('projet_dialogue').showModal());
-    $('accueil_reprise').replaceChildren(...reprises, el('span', { className: 'ouvrir-projet' }, fichier, info));
+    $('accueil_reprise').replaceChildren(...actions);
     galerie();
     $('accueil').hidden = false;
     etape('themes');
@@ -223,7 +224,6 @@ export function creerAssistant({
     event.preventDefault();
     creer(event.submitter?.id === 'a_generer');
   });
-  $('accueil_commencer').addEventListener('click', () => $('accueil_choix').scrollIntoView({ behavior: 'smooth' }));
   $('nouveau').addEventListener('click', ouvrir);
 
   return { ouvrir, etat };
