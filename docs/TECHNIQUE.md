@@ -19,6 +19,8 @@ Ensuite : panneau de réglages à gauche, aperçu des vraies pages (avec des pro
 
 **Mode simple** (par défaut) : Apparence, Ma boutique, Produits, Pages, Textes, Livraison, Télécharger. « Tous les réglages » affiche les douze rubriques et les champs avancés (`data-avance` dans `web/index.html`). Chaque rubrique a une consigne et une indication au-dessus de l'aperçu (`GUIDES` dans `web/assistant.js`) ; « ? Aide » résume le fonctionnement. Un point orange signale une valeur d'exemple à remplacer.
 
+**Précédent et suivant** du navigateur parcourent les écrans (accueil, formulaire, rubriques) via `history.pushState` ; l'aperçu est chargé avec `location.replace` pour ne rien ajouter à l'historique. Les fichiers du studio sont servis sous `/studio/` : sous la même adresse que ceux de la boutique en aperçu (`/style.css`, `/app.js`), le navigateur peut les confondre.
+
 | Rubrique (mode complet) | Réglages |
 | --- | --- |
 | 1. Apparence | Thème, couleurs, police, animations d'ambiance, bannière, CSS |

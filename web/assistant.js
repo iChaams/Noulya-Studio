@@ -103,19 +103,32 @@ export function creerAssistant({
       }));
   }
 
+  // Chaque écran est une étape de l'historique : précédent et suivant restent dans le studio.
+  function inscrire(etat) {
+    const actuel = history.state;
+    if (actuel && ['vue', 'onglet', 'theme'].every((cle) => actuel[cle] === etat[cle])) return;
+    // Boutique créée : le formulaire de départ cède sa place, sans quoi « précédent » y ramènerait.
+    const remplacer = !actuel || (actuel.vue === 'infos' && etat.vue === 'editeur');
+    history[remplacer ? 'replaceState' : 'pushState'](etat, '');
+  }
+
+  const noter = (nom) => { if ($('accueil').hidden) inscrire({ vue: 'editeur', onglet: nom }); };
+
   function etape(nom) {
     for (const s of $('accueil').querySelectorAll('[data-etape]')) s.hidden = s.dataset.etape !== nom;
     $('accueil').scrollTop = 0;
   }
 
-  function formulaire(cle) {
+  function formulaire(cle, retour) {
     choisi = cle;
     $('accueil_choisi').textContent = `Thème « ${themes()[cle].nom} »`;
     etape('infos');
+    if (retour !== true) inscrire({ vue: 'infos', theme: cle });
     $('a_nom').focus();
   }
 
-  async function ouvrir() {
+  // « retour » : l'écran vient de l'historique, il n'y est pas ajouté.
+  async function ouvrir({ retour = false } = {}) {
     const { modeles: noms, themes: habillages } = await modeles();
     const existants = noms.filter((nom) => nom !== 'base');
     const carteExemple = (nom) => {
@@ -151,7 +164,10 @@ export function creerAssistant({
       const b = el('button', { type: 'button', textContent: enCours ? '← Revenir à ma boutique' : `Reprendre « ${fiche.site.nom} »` });
       b.addEventListener('click', async () => {
         fermer();
-        if (enCours) return;
+        if (enCours) {
+          noter($('onglets').querySelector('[aria-selected=true]').dataset.onglet);
+          return;
+        }
         await reprendre(fiche);
         onglet('theme');
       });
@@ -161,9 +177,35 @@ export function creerAssistant({
     galerie();
     $('accueil').hidden = false;
     etape('themes');
+    if (!retour) inscrire({ vue: 'themes' });
   }
 
   const fermer = () => { $('accueil').hidden = true; };
+
+  async function demarrer() {
+    const avant = history.state;
+    await ouvrir({ retour: true });
+    const fiche = travailGarde();
+    const revenu = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    // Parti du site puis revenu : la boutique en cours est rouverte là où elle en était.
+    if (revenu && avant?.vue === 'editeur' && fiche) {
+      fermer();
+      await reprendre(fiche);
+      onglet(avant.onglet);
+    } else history.replaceState({ vue: 'themes' }, '');
+  }
+
+  addEventListener('popstate', ({ state }) => {
+    if (!state) return;
+    for (const dialogue of document.querySelectorAll('dialog[open]')) dialogue.close();
+    if (state.vue === 'editeur') {
+      fermer();
+      onglet(state.onglet);
+    } else if (state.vue === 'infos') {
+      $('accueil').hidden = false;
+      formulaire(state.theme, true);
+    } else ouvrir({ retour: true });
+  });
 
   async function creer(direct) {
     if (!$('a_form').reportValidity()) return;
@@ -221,12 +263,12 @@ export function creerAssistant({
   $('voir_conditions').addEventListener('click', () => $('conditions_dialogue').showModal());
   $('info_projet').addEventListener('click', () => $('projet_dialogue').showModal());
   $('a_domaine').pattern = DOMAINE;
-  $('a_retour').addEventListener('click', () => etape('themes'));
+  $('a_retour').addEventListener('click', () => history.back());
   $('a_form').addEventListener('submit', (event) => {
     event.preventDefault();
     creer(event.submitter?.id === 'a_generer');
   });
   $('nouveau').addEventListener('click', ouvrir);
 
-  return { ouvrir, etat };
+  return { demarrer, etat, noter };
 }

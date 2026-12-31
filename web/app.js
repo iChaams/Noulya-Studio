@@ -98,7 +98,8 @@ function demande() {
 }
 
 function afficherPage() {
-  $('cadre').src = `${APERCU}${$('vue').value}`;
+  // « replace » : l'aperçu n'ajoute rien à l'historique du navigateur.
+  $('cadre').contentWindow.location.replace(`${APERCU}${$('vue').value}`);
 }
 
 // Les pages de l'aperçu sont rangées dans le navigateur, où « sw.js » les sert sous /preview/.
@@ -1159,6 +1160,7 @@ function onglet(nom) {
   form.scrollTop = 0;
   localStorage.setItem('onglet', nom);
   assistant.etat(nom);
+  assistant.noter(nom);
   if (MODES_EDITEUR.includes(nom)) {
     choix = '';
     envoyer({ cle: '' });
@@ -1431,6 +1433,7 @@ $('fichier_projet').addEventListener('change', async () => {
   try {
     await reprendre(JSON.parse(await fichier.text()));
     $('accueil').hidden = true;
+    onglet(rubrique);
   } catch (err) {
     $('accueil').hidden = true;
     message(err instanceof SyntaxError ? 'Ce fichier n’est pas un projet Noulya Studio.' : err.message, true);
@@ -1473,7 +1476,7 @@ $('ajouter_boite').addEventListener('click', ajouterBoite);
 $('ajouter_boite_bloc').addEventListener('click', ajouterBoiteBloc);
 poignee();
 onglet('theme');
-liste_modeles().then(assistant.ouvrir).catch((err) => {
+liste_modeles().then(assistant.demarrer).catch((err) => {
   $('accueil').hidden = true;
   message(err.message, true);
 });

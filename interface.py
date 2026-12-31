@@ -44,9 +44,11 @@ URL = os.environ.get('CMS_URL', '').rstrip('/')
 LOCAUX = ('127.0.0.1', 'localhost')
 TAILLE_MAXI = 16_000_000
 DUREE_ENVOI = 60
-# Adresse demandée → fichier de web/.
-FICHIERS = {**{n: n for n in ('index.html', 'style.css', 'logo.svg', 'app.js', 'editeur.js', 'assistant.js', 'serveur.js',
-                             'boutique.js', 'zip.js')},
+# Adresse demandée → fichier de web/. Sous « studio/ » : à la même adresse qu'un fichier de la boutique
+# en aperçu (style.css, app.js…), le navigateur peut servir l'un à la place de l'autre.
+FICHIERS = {'index.html': 'index.html',
+            **{f'studio/{n}': n for n in ('style.css', 'logo.svg', 'app.js', 'editeur.js', 'assistant.js', 'serveur.js',
+                                          'boutique.js', 'zip.js')},
             '__sw.js': 'sw.js', '__modes.js': 'modes.js', '__selection.js': 'selection.js'}
 # Bornent la mémoire et le processeur quand plusieurs personnes utilisent le service.
 receptions = threading.BoundedSemaphore(8)
