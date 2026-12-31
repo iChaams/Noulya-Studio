@@ -12,7 +12,10 @@
   <h1>Générateur de boutiques</h1>
   <button id="voir_aide" type="button">? Aide</button>
   <button id="nouveau" type="button">＋ Nouveau site</button>
-  <button id="ouvrir" type="button" title="Reprendre un fichier « -projet.json » téléchargé">Ouvrir un projet</button>
+  <span class="ouvrir-projet">
+    <button id="ouvrir" type="button" title="Reprendre un fichier « -projet.json » téléchargé">Ouvrir un projet</button>
+    <button id="info_projet" type="button" class="info" aria-label="Quel fichier ouvrir ?" title="Quel fichier ouvrir ?">i</button>
+  </span>
   <input id="fichier_projet" type="file" accept=".json,application/json" hidden>
   <select id="modeles" hidden></select>
   <button id="previsualiser" type="button">Prévisualiser</button>
@@ -305,6 +308,26 @@
     <li><strong>Prévisualiser</strong> ouvre le site en grand, <strong>Télécharger</strong> vous le donne en fichier zip.</li>
   </ol>
   <p>Votre travail est gardé dans ce navigateur. Les produits, prix et photos s'ajoutent ensuite sur votre site en ligne, dans son espace administrateur.</p>
+  <form method="dialog"><button class="principal">J'ai compris</button></form>
+</dialog>
+<dialog id="projet_dialogue" aria-labelledby="projet_titre">
+  <h2 id="projet_titre">Quel fichier ouvrir ?</h2>
+  <p>Le fichier <code>…-projet.json</code> contenu dans le zip téléchargé, à côté du dossier de votre site. Décompressez le zip, puis choisissez ce fichier : vos réglages reviennent. <strong>Vous n'avez rien à écrire vous-même.</strong></p>
+  <p>Il ressemble à ceci (abrégé) :</p>
+  <pre>{
+  "format": "boutique-projet",
+  "version": 1,
+  "source": "nom du modèle de départ",
+  "site": {
+    "identifiant": "ma-boutique",
+    "nom": "Ma boutique",
+    "domaine": "ma-boutique.fr", …
+  },
+  "textes": { … },
+  "images": { … },
+  "variables": { … }
+}</pre>
+  <p>Il ne contient ni mot de passe ni clé secrète, et ne remplace pas vos produits, qui restent sur votre site en ligne.</p>
   <form method="dialog"><button class="principal">J'ai compris</button></form>
 </dialog>
 <div id="accueil" hidden>

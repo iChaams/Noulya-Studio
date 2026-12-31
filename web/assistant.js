@@ -198,6 +198,7 @@ export function creerAssistant({
     onglet(!expert && actif.hasAttribute('data-avance') ? 'theme' : actif.dataset.onglet);
   });
   $('voir_aide').addEventListener('click', () => $('aide_dialogue').showModal());
+  $('info_projet').addEventListener('click', () => $('projet_dialogue').showModal());
   $('a_domaine').pattern = DOMAINE;
   $('a_retour').addEventListener('click', () => etape('themes'));
   $('a_form').addEventListener('submit', (event) => {
