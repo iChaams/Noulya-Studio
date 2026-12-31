@@ -85,6 +85,8 @@ Chaque site tient dans `sorties/<identifiant>/`, sans `.git` : l'utilisateur cr�
 ## Créer un modèle
 Partir de `modeles/base/` (neutre) ou d'un exemple du dossier `modeles/`, copier le dossier puis adapter `site.json`. Les pages entières d'un exemple (`fichiers/`) ont un contenu figé : changer le domaine ne les met pas à jour.
 
+Un exemple `modeles/exemple-<nom>/` apparaît sur la page d'accueil, dans la famille de son thème (classique, immersif ou animé). Ajouter son aperçu `web/exemples/<nom>.webp` : une capture carrée de sa page d'accueil (320 × 320), à refaire si l'exemple change.
+
 | Clé | Rôle |
 | --- | --- |
 | `identifiant`, `depot` | Nom technique et nom du dépôt. Figer l'identifiant après la mise en service (sel de chiffrement) |

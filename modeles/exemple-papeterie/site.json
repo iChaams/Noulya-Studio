@@ -4,7 +4,7 @@
   "nom": "Plume Claire",
   "editeur": { "nom": "Studio Plume Claire", "ville": "59000 Lille" },
   "serveur": { "ip_locale": "192.168.1.10" },
-  "modele_theme": "papier",
+  "modele_theme": "pop",
   "catalogue": {
     "categories": { "carnets": "Carnets", "cartes": "Cartes", "affiches": "Affiches" },
     "matiere": "Papier recyclé",

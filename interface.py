@@ -418,7 +418,8 @@ class Interface(BaseHTTPRequestHandler):
             return self.json({'error': 'Refusé.'}, 403)
         try:
             if url.path == '/api/modeles':
-                return self.json({'modeles': modeles()})
+                return self.json({'modeles': modeles(), 'themes': {nom: g.charger(nom)[1].get('modele_theme', g.THEME_DEFAUT)
+                                                                  for nom in modeles()}})
             if url.path == '/api/modele':
                 quotas.entrer(self.visiteur(), url.path)
                 try:
@@ -435,6 +436,9 @@ class Interface(BaseHTTPRequestHandler):
         illustration = re.fullmatch(r'theme-fond/([a-z0-9-]+)\.svg', nom)
         if illustration and (g.THEMES / illustration[1] / 'fond.svg').is_file():
             return self.fichier(nom, (g.THEMES / illustration[1] / 'fond.svg').read_bytes())
+        capture = re.fullmatch(r'exemples/([a-z0-9-]+\.webp)', nom)
+        if capture and (WEB / 'exemples' / capture[1]).is_file():
+            return self.fichier(nom, (WEB / 'exemples' / capture[1]).read_bytes())
         return self.json({'error': 'Introuvable.'}, 404)
 
     def do_POST(self):

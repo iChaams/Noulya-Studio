@@ -114,17 +114,27 @@ export function creerAssistant({
   }
 
   async function ouvrir() {
-    const existants = (await modeles()).filter((nom) => nom !== 'base');
-    $('accueil_modeles').replaceChildren(...existants.map((nom) => {
-      const titre = nom.replace(/^exemple-/, '');
-      const b = el('button', { type: 'button', textContent: titre[0].toUpperCase() + titre.slice(1) });
+    const { modeles: noms, themes: habillages } = await modeles();
+    const existants = noms.filter((nom) => nom !== 'base');
+    const carteExemple = (nom) => {
+      const court = nom.replace(/^exemple-/, '');
+      const titre = court[0].toUpperCase() + court.slice(1);
+      const b = el('button', { type: 'button', className: 'exemple' }, el('strong', { textContent: titre }),
+        el('img', { src: `/exemples/${court}.webp`, alt: `Aperçu de la boutique ${titre}`, width: 160, height: 160 }));
       b.addEventListener('click', async () => {
         await partirDe(nom);
         fermer();
         onglet('theme');
       });
       return b;
-    }));
+    };
+    const groupes = Object.entries({ classique: 'Classiques', immersif: 'Immersifs', anime: 'Animés' })
+      .flatMap(([categorie, titre]) => {
+        const membres = existants.filter((nom) => themes()[habillages[nom]]?.categorie === categorie);
+        return membres.length ? [el('h4', { textContent: titre }),
+          el('div', { className: 'exemples' }, ...membres.map(carteExemple))] : [];
+      });
+    $('accueil_modeles').replaceChildren(...groupes);
     const fiche = travailGarde();
     const reprises = [];
     if (fiche) {

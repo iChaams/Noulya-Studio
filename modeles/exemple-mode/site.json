@@ -4,7 +4,7 @@
   "nom": "Fil Libre",
   "editeur": { "nom": "Maison Fil Libre", "ville": "44000 Nantes" },
   "serveur": { "ip_locale": "192.168.1.10" },
-  "modele_theme": "rebelle",
+  "modele_theme": "metropole",
   "catalogue": {
     "categories": { "hauts": "Hauts", "bas": "Bas", "vestes": "Vestes" },
     "matiere": "Coton biologique",

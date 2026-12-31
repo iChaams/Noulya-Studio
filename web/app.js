@@ -1458,7 +1458,7 @@ reglagesBoutique = creerBoutique({
 assistant = creerAssistant({
   form, categories, partirDe, onglet,
   themes: () => themes, vignette: vignetteTheme,
-  modeles: async () => (await api('/api/modeles')).modeles,
+  modeles: () => api('/api/modeles'),
   telecharger: () => telecharger().catch((err) => message(err.message, true)),
   travailGarde,
   reprendre: (fiche) => reprendre(fiche).catch((err) => message(err.message, true)),
