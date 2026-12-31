@@ -4,7 +4,7 @@ Présentation pour les utilisateurs : [README.md](../README.md).
 
 Produit, à partir d'un modèle, une boutique complète : code, Docker, staging, production, scripts et guide Cloudflare.
 
-**État :** en ligne ; génération, tests et affichage des sites produits vérifiés. `deploy.sh`, paiements et e-mails restent à essayer.
+**État :** en ligne ; génération, tests et affichage des sites produits vérifiés. Sur un serveur : `deploy.sh` (installation, test et production), inscription avec 2FA, annonce avec photo, contact et e-mails (faux SMTP). Restent à essayer : paiement Stripe, domaine et Cloudflare, vrai SMTP, Mondial Relay.
 
 ## Utilisation
 Il faut Python 3 (bibliothèque standard seule). Sous Linux, remplacer `py` par `python3`.
