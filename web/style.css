@@ -176,17 +176,15 @@ input[type=color] { width:42px; height:30px; padding:2px; }
 [data-panneau=serveur] .reglages small { color:#6b7280; font-weight:400; }
 #manques li { margin-bottom:4px; }
 #manques button { width:100%; text-align:left; border-color:#f59e0b; background:#fffbeb; }
-:root { --bande:32px; }
-#bande { position:relative; z-index:30; flex:0 0 var(--bande); display:flex; align-items:center; justify-content:center; padding:0 8px; background:#fbbf24; color:#1f2430; font-size:13px; font-weight:600; text-align:center; }
-@media (max-width:420px) { :root { --bande:46px; } }
-#accueil { position:fixed; inset:var(--bande) 0 0; z-index:20; overflow:auto; padding:0 max(16px, calc(50vw - 560px)) 48px; background:linear-gradient(#eef2ff, #f4f5f7 560px) local, #f4f5f7; }
+#accueil { position:fixed; inset:0; z-index:20; overflow:auto; padding:0 max(16px, calc(50vw - 560px)) 48px; background:linear-gradient(#eef2ff, #f4f5f7 560px) local, #f4f5f7; }
 #accueil h2 { margin:0 0 4px; font-size:24px; }
-.nav-accueil { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:18px 0; border-bottom:1px solid #dfe3f5; }
+.nav-accueil { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:18px 0; border-bottom:1px solid #dfe3f5; }
+.nav-accueil a { margin-left:auto; }
 .nav-accueil .marque-studio { margin:0; font-size:22px; }
 .nav-accueil a { color:#4b5563; font-size:14px; text-decoration:none; }
 .nav-accueil a:hover { color:#4f46e5; }
 .heros { display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr); align-items:center; gap:32px; padding:52px 0 44px; }
-.pastille { display:inline-block; margin:0 0 16px; padding:5px 14px; border:1px solid #c7d2fe; border-radius:99px; background:#fff; color:#4f46e5; font-size:13px; font-weight:600; }
+.pastille { display:inline-block; margin:0; padding:5px 14px; border:1px solid #c7d2fe; border-radius:99px; background:#fff; color:#4f46e5; font-size:13px; font-weight:600; }
 #accueil .heros h2 { margin:0 0 18px; font-size:clamp(30px, 4vw, 48px); line-height:1.12; letter-spacing:-.02em; }
 .heros h2 em { display:block; color:#4f46e5; font-style:normal; }
 .accroche { max-width:480px; margin:0 0 26px; color:#4b5563; font-size:17px; line-height:1.55; }

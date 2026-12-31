@@ -22,8 +22,6 @@ Gratuit, sans compte.
 
 </div>
 
-> 🚧 Projet en cours de développement : des bugs sont possibles.
-
 ## Comment ça marche
 
 1. **Choisissez un thème** parmi plus de 30.
