@@ -137,7 +137,10 @@ export function creerAssistant({
     }
     const fichier = el('button', { type: 'button', textContent: 'Ouvrir un fichier projet…' });
     fichier.addEventListener('click', () => $('fichier_projet').click());
-    $('accueil_reprise').replaceChildren(...reprises, fichier);
+    const info = el('button', { type: 'button', className: 'info', textContent: 'i', title: 'Quel fichier ouvrir ?' });
+    info.setAttribute('aria-label', 'Quel fichier ouvrir ?');
+    info.addEventListener('click', () => $('projet_dialogue').showModal());
+    $('accueil_reprise').replaceChildren(...reprises, el('span', { className: 'ouvrir-projet' }, fichier, info));
     galerie();
     etape('themes');
     $('accueil').hidden = false;
