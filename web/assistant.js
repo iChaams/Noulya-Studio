@@ -104,6 +104,7 @@ export function creerAssistant({
 
   function etape(nom) {
     for (const s of $('accueil').querySelectorAll('[data-etape]')) s.hidden = s.dataset.etape !== nom;
+    $('accueil').scrollTop = 0;
   }
 
   function formulaire(cle) {
@@ -135,12 +136,15 @@ export function creerAssistant({
           el('div', { className: 'exemples' }, ...membres.map(carteExemple))] : [];
       });
     $('accueil_modeles').replaceChildren(...groupes);
+    // Accueil fermé : une boutique est ouverte dans l'éditeur, on y retourne sans la recharger.
+    const enCours = $('accueil').hidden;
     const fiche = travailGarde();
     const reprises = [];
-    if (fiche) {
-      const b = el('button', { type: 'button', textContent: `Reprendre « ${fiche.site.nom} »`, className: 'principal' });
+    if (enCours || fiche) {
+      const b = el('button', { type: 'button', textContent: enCours ? '← Revenir à ma boutique' : `Reprendre « ${fiche.site.nom} »` });
       b.addEventListener('click', async () => {
         fermer();
+        if (enCours) return;
         await reprendre(fiche);
         onglet('theme');
       });
@@ -153,8 +157,8 @@ export function creerAssistant({
     info.addEventListener('click', () => $('projet_dialogue').showModal());
     $('accueil_reprise').replaceChildren(...reprises, el('span', { className: 'ouvrir-projet' }, fichier, info));
     galerie();
-    etape('themes');
     $('accueil').hidden = false;
+    etape('themes');
   }
 
   const fermer = () => { $('accueil').hidden = true; };
@@ -219,7 +223,7 @@ export function creerAssistant({
     event.preventDefault();
     creer(event.submitter?.id === 'a_generer');
   });
-  $('accueil_fermer').addEventListener('click', fermer);
+  $('accueil_commencer').addEventListener('click', () => $('accueil_choix').scrollIntoView({ behavior: 'smooth' }));
   $('nouveau').addEventListener('click', ouvrir);
 
   return { ouvrir, etat };

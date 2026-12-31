@@ -36,6 +36,8 @@ Le mode simple guide pas à pas. « Tous les réglages » ouvre le reste : style
 Votre travail reste dans votre navigateur. Vos mots de passe et clés secrètes ne sont jamais envoyés au serveur.
 
 <div align="center">
+<img src="docs/images/accueil.webp" width="900" alt="La page d'accueil du studio">
+
 <img src="docs/images/themes.webp" width="900" alt="Le choix du thème">
 </div>
 
