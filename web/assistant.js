@@ -144,7 +144,7 @@ export function creerAssistant({
     const info = el('button', { type: 'button', className: 'info', textContent: 'i', title: 'Quel fichier ouvrir ?' });
     info.setAttribute('aria-label', 'Quel fichier ouvrir ?');
     info.addEventListener('click', () => $('projet_dialogue').showModal());
-    const actions = [el('span', { textContent: 'ou' }), el('span', { className: 'ouvrir-projet' }, fichier, info)];
+    const actions = [el('span', { className: 'ouvrir-projet' }, fichier, info)];
     // Le travail gardé vient du navigateur du visiteur : rien n'est conservé sur le serveur.
     if (enCours || fiche) {
       const b = el('button', { type: 'button', textContent: enCours ? '← Revenir à ma boutique' : `Reprendre « ${fiche.site.nom} »` });
@@ -156,7 +156,7 @@ export function creerAssistant({
       });
       actions.unshift(b);
     }
-    $('accueil_reprise').replaceChildren(...actions);
+    $('accueil_reprise').replaceChildren(el('span', { textContent: 'ou' }), ...actions);
     galerie();
     $('accueil').hidden = false;
     etape('themes');
