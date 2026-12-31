@@ -1,6 +1,6 @@
 # Documentation technique
 
-Présentation pour les utilisateurs : [README.md](README.md).
+Présentation pour les utilisateurs : [README.md](../README.md).
 
 Produit, à partir d'un modèle, une boutique complète : code, Docker, staging, production, scripts et guide Cloudflare.
 
@@ -53,8 +53,8 @@ Ensuite : panneau de réglages à gauche, aperçu des vraies pages (avec des pro
 ### Mise en ligne
 Avec Docker et un tunnel Cloudflare, sur un seul nom d'hôte :
 ```sh
-git clone https://github.com/iChaams/shop-creator.git
-cd shop-creator
+git clone https://github.com/iChaams/Noulya-Studio.git
+cd Noulya-Studio
 cp .env.example .env    # CMS_URL=https://votre-adresse
 docker compose up -d --build
 ```
@@ -148,5 +148,5 @@ Vérifier avec `py generateur.py verifier`.
 | [04-PROCHAINE-ETAPE.md](04-PROCHAINE-ETAPE.md) | **Pour reprendre** : état, demande en cours, décisions |
 | [05-EVOLUTIONS-NOYAU.md](05-EVOLUTIONS-NOYAU.md) | Externalisations à faire dans le noyau |
 | [06-FEUILLE-DE-ROUTE.md](06-FEUILLE-DE-ROUTE.md) | Avancement et décisions |
-| [noyau/DEPLOIEMENT.md](noyau/DEPLOIEMENT.md) | Guide Cloudflare et DNS livré avec chaque site |
-| [AGENTS.md](AGENTS.md) | Consignes pour les assistants IA |
+| [noyau/DEPLOIEMENT.md](../noyau/DEPLOIEMENT.md) | Guide Cloudflare et DNS livré avec chaque site |
+| [AGENTS.md](../AGENTS.md) | Consignes pour les assistants IA |

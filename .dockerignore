@@ -5,3 +5,5 @@ sorties
 **/__pycache__
 *.md
 *.cmd
+docs
+.github

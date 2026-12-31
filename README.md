@@ -1,8 +1,26 @@
-# <img src="web/logo.svg" width="32" alt=""> Noulya Studio
+<div align="center">
 
-**Créez votre boutique en ligne sans écrire de code.** Choisissez un thème, donnez un nom, personnalisez, téléchargez : vous obtenez un site de vente complet, à héberger chez vous.
+<img src="web/logo.svg" width="96" alt="Logo Noulya Studio">
 
-👉 **Essayer : https://cms.noulya.fr** (gratuit, sans compte)
+# Noulya Studio
+
+**Créez votre boutique en ligne sans écrire de code.**<br>
+Choisissez un thème, personnalisez, téléchargez : le site de vente est à vous.
+
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-4f46e5)](LICENSE)
+![Python 3](https://img.shields.io/badge/Python-3-4f46e5?logo=python&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-prêt-4f46e5?logo=docker&logoColor=white)
+![Statut](https://img.shields.io/badge/statut-en%20développement-fbbf24)
+
+### [👉 Essayer en ligne](https://cms.noulya.fr)
+
+Gratuit, sans compte.
+
+[Comment ça marche](#comment-ça-marche) · [La boutique générée](#ce-que-contient-la-boutique-générée) · [Mise en ligne](#mettre-la-boutique-en-ligne) · [Héberger le studio](#héberger-le-studio-soi-même) · [Documentation](docs/TECHNIQUE.md)
+
+<img src="docs/images/editeur.webp" width="900" alt="L'éditeur : réglages à gauche, aperçu de la boutique à droite">
+
+</div>
 
 > 🚧 Projet en cours de développement : des bugs sont possibles.
 
@@ -16,6 +34,10 @@
 Le mode simple guide pas à pas. « Tous les réglages » ouvre le reste : style, animations, menu, publicité, serveur.
 
 Votre travail reste dans votre navigateur. Vos mots de passe et clés secrètes ne sont jamais envoyés au serveur.
+
+<div align="center">
+<img src="docs/images/themes.webp" width="900" alt="Le choix du thème">
+</div>
 
 ## Ce que contient la boutique générée
 
@@ -37,22 +59,22 @@ Le fichier `DEPLOIEMENT.md`, dans le zip, explique chaque étape.
 
 **À savoir avant de vendre :** les textes légaux fournis sont des modèles à compléter et à faire relire. Essayez les paiements, les remboursements et les e-mails sur votre site de test. La mise en production automatique ne publie pour l'instant que la vitrine (sans commande).
 
-## Héberger le générateur soi-même
+## Héberger le studio soi-même
 
 ```sh
-git clone https://github.com/iChaams/shop-creator.git
-cd shop-creator
+git clone https://github.com/iChaams/Noulya-Studio.git
+cd Noulya-Studio
 cp .env.example .env    # CMS_URL=https://votre-adresse
 docker compose up -d --build
 ```
 
 Ou sans Docker, avec Python 3 : `python3 interface.py`, puis ouvrez http://127.0.0.1:8765.
 
-Détails (tunnel Cloudflare, sécurité, ligne de commande, création de thèmes) : [TECHNIQUE.md](TECHNIQUE.md).
+Détails (tunnel Cloudflare, sécurité, ligne de commande, création de thèmes) : [docs/TECHNIQUE.md](docs/TECHNIQUE.md).
 
 ## Contribuer
 
-Les idées et les signalements de bugs sont bienvenus dans les [issues](https://github.com/iChaams/shop-creator/issues).
+Les idées et les signalements de bugs sont bienvenus dans les [issues](https://github.com/iChaams/Noulya-Studio/issues). Pour proposer du code : [guide de contribution](.github/CONTRIBUTING.md).
 
 ## Licence
 
