@@ -142,11 +142,4 @@ Vérifier avec `py generateur.py verifier`.
 ## Documents
 | Fichier | Contenu |
 | --- | --- |
-| [01-AUDIT.md](01-AUDIT.md) | Possibilités, limites, risques |
-| [02-SPECIFICATION.md](02-SPECIFICATION.md) | Besoin et critères de réussite |
-| [03-ARCHITECTURE.md](03-ARCHITECTURE.md) | Fonctionnement et limites actuelles |
-| [04-PROCHAINE-ETAPE.md](04-PROCHAINE-ETAPE.md) | **Pour reprendre** : état, demande en cours, décisions |
-| [05-EVOLUTIONS-NOYAU.md](05-EVOLUTIONS-NOYAU.md) | Externalisations à faire dans le noyau |
-| [06-FEUILLE-DE-ROUTE.md](06-FEUILLE-DE-ROUTE.md) | Avancement et décisions |
 | [noyau/DEPLOIEMENT.md](../noyau/DEPLOIEMENT.md) | Guide Cloudflare et DNS livré avec chaque site |
-| [AGENTS.md](../AGENTS.md) | Consignes pour les assistants IA |

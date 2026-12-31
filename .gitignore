@@ -2,3 +2,7 @@ sorties/
 secrets/
 __pycache__/
 /.env
+# Notes de travail pour l'IA, gardées en local
+/AGENTS.md
+/docs/0*.md
+.idea/
