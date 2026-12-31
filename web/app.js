@@ -55,6 +55,9 @@ const paires = (texte) => Object.fromEntries(texte.split('\n').map((l) => l.trim
 }));
 const lignes = (objet) => Object.entries(objet).map(([k, v]) => `${k} = ${v}`).join('\n');
 
+const MENTIONS = ['adresse', 'siret', 'forme', 'produits', 'delai', 'mediateur', 'tva_taux', 'tva_numero',
+  'exclusions', 'directeur', 'hebergeur', 'journaux'];
+
 function demande() {
   const v = (nom) => form.elements[nom].value.trim();
   const theme = Object.fromEntries([...Object.keys(COULEURS), 'police_titres'].map((k) => [k, v(k)]));
@@ -67,7 +70,10 @@ function demande() {
     site: {
       identifiant: v('identifiant'), domaine: v('domaine'), nom: v('nom'), depot: v('depot'), contact: v('contact'),
       enseigne: v('enseigne'),
-      editeur: { nom: v('editeur'), ville: v('ville') },
+      editeur: {
+        nom: v('editeur'), ville: v('ville'),
+        ...Object.fromEntries(MENTIONS.map((k) => [k, v(`legal_${k}`)]).filter(([, x]) => x)),
+      },
       serveur: {
         ip_locale: v('ip_locale'),
         ...((autres || 'autres_sites' in modele.site.serveur) && { autres_sites: autres }),
@@ -238,7 +244,8 @@ async function telecharger() {
   if (!res.ok) throw new Error((await res.json()).error);
   const nom = `${corps.site.identifiant}.zip`;
   let zip = await res.blob();
-  const avecEnv = saisis.length > 0 || Object.keys(corps.variables).length > 0;
+  const { adresse, siret } = corps.site.editeur;
+  const avecEnv = saisis.length > 0 || Object.keys(corps.variables).length > 0 || Boolean(adresse && siret);
   if (avecEnv) {
     const env = new TextDecoder().decode(octets(res.headers.get('X-Env')));
     zip = await ajouterAuZip(zip, `${corps.site.identifiant}/.env`, completerEnv(env, saisis));
@@ -1310,6 +1317,7 @@ async function charger(nom, recu, fiche) {
   afficherEntete();
   const valeurs = {
     ...site, ...site.catalogue, ...theme, editeur: site.editeur.nom, ville: site.editeur.ville,
+    ...Object.fromEntries(MENTIONS.map((k) => [`legal_${k}`, site.editeur[k] || ''])),
     ip_locale: site.serveur.ip_locale, autres_sites: site.serveur.autres_sites || '',
     selecteur_dkim: site.serveur.selecteur_dkim || '', modele_theme: site.modele_theme || 'classique',
     animations: modele.animations,

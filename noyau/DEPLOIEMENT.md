@@ -2,7 +2,7 @@
 
 Guide **non encore testé** sur un serveur vierge ; les noms de menus Cloudflare peuvent changer. Détails du site : [HOWTO.md](HOWTO.md).
 
-**Limite actuelle :** `./deploy.sh prod` publie la **vitrine** (sans compte ni commande). Le staging est la boutique complète, réservée au réseau local.
+`./deploy.sh prod` publie la boutique complète (comptes, panier, paiement, administration), sauf si l'option « Vitrine seule » a été choisie à la génération. Le staging est réservé au réseau local.
 
 ## 1. Serveur
 Linux (Debian ou Ubuntu) avec Docker Compose, Git, rsync, curl, openssl ; utilisateur 1000 dans le groupe `docker`. Aucune redirection de port sur la box, pare-feu IPv6 actif.
@@ -52,6 +52,10 @@ git clone <votre-dépôt> maboutique-site && cd maboutique-site
 **Sauvegarder les clés `secrets/data_key` hors du serveur.**
 
 ## 8. Services
-- Stripe : clé de test d'abord, puis webhook `https://www.maboutique.example/api/stripe/webhook` (`checkout.session.completed`).
+- E-mail (obligatoire en production) : `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` ; `ADMIN_EMAILS` pour administrer la boutique (créer ensuite un compte avec cette adresse).
+- Stripe : compte ouvert avec votre SIRET. Essayer avec la clé de test, créer le webhook `https://www.maboutique.example/api/stripe/webhook` (événement `checkout.session.completed`), renseigner `STRIPE_SECRET_KEY` et `STRIPE_WEBHOOK_SECRET`, puis passer à la clé `sk_live_` et au webhook réel.
+- Points relais : identifiants du contrat Mondial Relay dans `MR_ENSEIGNE` et `MR_PRIVATE_KEY` ; sans contrat, désactiver le mode « point relais » dans l'administration (« Livraison »).
 - OAuth (option) : retour `https://www.maboutique.example/api/oauth/<fournisseur>/callback`.
-- Avant de vendre : mentions légales, CGV, variables `SELLER_*`. Faire relire les textes juridiques.
+- Avant de vendre : relire les mentions légales et les CGV (aucun « À COMPLÉTER » ne doit rester) et les faire valider ; faire un paiement et un remboursement d'essai.
+
+Après une modification de `.env`, dans `~/maboutique-prod` : `docker compose -p maboutique-prod -f docker-compose.yml -f docker-compose.prod.yml up -d api` (`vitrine` à la place de `prod` en mode vitrine).

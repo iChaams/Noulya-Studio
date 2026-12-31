@@ -12,7 +12,7 @@ Stack : Node 22, Express, SQLite, nodemailer, `nginx:alpine`.
 ```sh
 ./deploy.sh init       # première installation
 ./deploy.sh staging    # site de test
-./deploy.sh prod       # production (vitrine)
+./deploy.sh prod       # production
 ./check.sh             # vérifier le serveur
 ```
 **Sauvegarder les clés `secrets/data_key` hors du serveur.**

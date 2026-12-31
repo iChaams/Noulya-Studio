@@ -70,6 +70,8 @@ REGLAGES = [
           'Exemple : https://images.fournisseur.fr (séparés par des espaces).', True),
     texte('domaines_scripts', 'Sécurité', 'Sites autorisés pour les scripts', '', DOMAINES,
           'À éviter : ces sites pourraient agir à la place des visiteurs.', True),
+    choix('mode_prod', 'Déploiement', 'Site en production', 'boutique',
+          {'boutique': 'Boutique complète (vente en ligne)', 'vitrine': 'Vitrine seule (sans compte ni commande)'}),
     texte('branche_prod', 'Déploiement', 'Branche Git de la production', 'master', r'(?!.*\.\.)[A-Za-z0-9][\w./-]{0,60}'),
     oui_non('tests_avant', 'Déploiement', 'Lancer les tests avant de déployer', True),
     oui_non('sauvegardes', 'Déploiement', 'Script de sauvegarde des données', False,
@@ -199,12 +201,13 @@ def remplacements(chemin, contenu, r, v):
             volumes = ''.join(f'\n  {s["nom"]}-data:' for s in r['services'] if s['dossier'])
             if volumes:
                 table['\nvolumes:\n  dbdata:'] = f'\nvolumes:\n  dbdata:{volumes}'
-    elif chemin == 'docker-compose.vitrine.yml':
+    elif chemin in ('docker-compose.prod.yml', 'docker-compose.vitrine.yml'):
         si('port_prod', '${PUBLIC_PORT:-80}:80', f'${{PUBLIC_PORT:-{r["port_prod"]}}}:80')
         si('journaux_taille journaux_fichiers', 'max-size: 10m, max-file: "5"',
            f'max-size: {r["journaux_taille"]}m, max-file: "{r["journaux_fichiers"]}"')
     elif chemin == 'docker-compose.staging.yml':
         si('port_https', ':443:8443', f':{r["port_https"]}:8443')
+        si('mode_prod', 'PUBLISH_DIR: ""', 'PUBLISH_DIR: /publish')
     elif chemin == 'Dockerfile':
         si('image_node', 'FROM node:22-alpine', f'FROM {r["image_node"]}')
     elif chemin == 'src/shop.js':
@@ -218,6 +221,7 @@ def remplacements(chemin, contenu, r, v):
         si('port_https', test, test_port)
         si('branche_prod', 'local branch=master', f'local branch={r["branche_prod"]}')
         si('tests_avant', '      run_tests\n', '')
+        si('mode_prod', 'MODE_PROD=boutique', f'MODE_PROD={r["mode_prod"]}')
         si('certificat_jours', '-days 365', f'-days {r["certificat_jours"]}')
     elif chemin == 'check.sh':
         si('port_prod', '"http://127.0.0.1:80/"', f'"http://127.0.0.1:{r["port_prod"]}/"')
@@ -363,7 +367,8 @@ VARIABLES = [
     variable('MR_ENSEIGNE', 'Points relais', 'Enseigne Mondial Relay', r'[A-Za-z0-9 ]{0,8}'),
     variable('MR_PRIVATE_KEY', 'Points relais', 'Clé privée Mondial Relay', secret=True),
     variable('RELAY_DEMO', 'Points relais', 'Points relais fictifs (essais)', choix_=OUI_NON),
-    variable('SELLER_NAME', 'Facturation', 'Raison sociale', aide='Sans nom, adresse et SIRET : pas de facture.'),
+    variable('SELLER_NAME', 'Facturation', 'Raison sociale',
+             aide='Facturation remplie depuis « Ma boutique » : à saisir ici seulement pour la changer.'),
     variable('SELLER_ADDRESS', 'Facturation', 'Adresse', aide='Lignes séparées par « ; ».'),
     variable('SELLER_SIRET', 'Facturation', 'SIRET', r'(\d[\d ]{12,16})?'),
     variable('SELLER_LEGAL', 'Facturation', 'Statut', aide='Exemple : Entrepreneur individuel'),

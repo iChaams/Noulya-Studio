@@ -10,6 +10,7 @@ import html
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 import blocs
@@ -130,6 +131,95 @@ def variables(site):
         'autres_sites': controle(serveur.get('autres_sites', ''), r'[a-z0-9 -]*', 'serveur.autres_sites'),
         'dkim': controle(serveur.get('selecteur_dkim', 'default'), r'[A-Za-z0-9_-]+', 'serveur.selecteur_dkim'),
     }
+
+
+TEXTE_LEGAL = r'[^<>&"\\\x00-\x1f]{0,200}'
+MENTIONS = {
+    'forme': TEXTE_LEGAL, 'adresse': TEXTE_LEGAL, 'siret': r'(\d[\d ]{12,16})?',
+    'tva_taux': r'(\d{1,2}([.,]\d)?)?', 'tva_numero': r'[A-Z0-9 ]{0,20}', 'produits': TEXTE_LEGAL,
+    'delai': TEXTE_LEGAL, 'mediateur': TEXTE_LEGAL, 'exclusions': TEXTE_LEGAL, 'directeur': TEXTE_LEGAL,
+    'hebergeur': TEXTE_LEGAL, 'journaux': TEXTE_LEGAL,
+}
+MOIS = ('janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre',
+        'novembre', 'décembre')
+
+
+def mentions(site):
+    """Informations légales facultatives du vendeur (clé « editeur »)."""
+    editeur = site['editeur']
+    if set(editeur) - {'nom', 'ville', *MENTIONS}:
+        raise Erreur('editeur : champ inconnu.')
+    resultat = {}
+    for cle, motif in MENTIONS.items():
+        x = editeur.get(cle, '')
+        if isinstance(x, str):
+            x = x.strip().replace("'", '’')
+        resultat[cle] = controle(x, motif, f'editeur.{cle}')
+    return resultat
+
+
+def identite_complete(m):
+    return bool(m['adresse'] and m['siret'])
+
+
+def tva(m):
+    if m['tva_numero']:
+        return f'numéro de TVA {m["tva_numero"]}'
+    return '' if float(m['tva_taux'].replace(',', '.') or 0) else 'TVA non applicable, art. 293 B du CGI'
+
+
+def vendeur(site, v):
+    """Variables de facturation déduites des informations légales."""
+    m = mentions(site)
+    if not identite_complete(m):
+        return {}
+    valeurs = {
+        'SELLER_NAME': v['editeur'], 'SELLER_ADDRESS': f'{m["adresse"]};{v["ville"]}', 'SELLER_SIRET': m['siret'],
+        'SELLER_LEGAL': m['forme'], 'SELLER_VAT_RATE': m['tva_taux'], 'SELLER_VAT_NUMBER': m['tva_numero'],
+    }
+    return {cle: x for cle, x in valeurs.items() if x}
+
+
+def completer_mentions(chemin, contenu, v, m):
+    """Remplit les « [À COMPLÉTER] » des pages légales avec ce qui a été saisi."""
+    page = chemin.removeprefix('public/').removesuffix('.html')
+    if page not in ('cgv', 'conditions', 'mentions-legales', 'confidentialite', 'confidentialite-vitrine'):
+        return contenu
+    identite = f'{v["editeur"]}, {v["ville"]}'
+    table = {
+        '[À COMPLÉTER : nature des produits]': m['produits'],
+        '[À COMPLÉTER : délai de préparation]': m['delai'],
+        '[À COMPLÉTER : nom et coordonnées du médiateur]': m['mediateur'],
+    }
+    if identite_complete(m):
+        parties = [v['editeur'], m['forme'], m['adresse'], v['ville'], f'SIRET {m["siret"]}']
+        complete = ', '.join(x for x in (*parties, tva(m)) if x)
+        aujourdhui = time.localtime()
+        jour = '1er' if aujourdhui.tm_mday == 1 else aujourdhui.tm_mday
+        directeur = m['directeur'] or v['editeur']
+        table.update({
+            '[À COMPLÉTER : nom ou raison sociale, forme juridique, adresse, numéro SIRET, numéro de TVA ou mention '
+            '« TVA non applicable, art. 293 B du CGI »]': complete,
+            '[À COMPLÉTER : nom ou raison sociale, forme juridique, adresse, numéro SIRET le cas échéant]': complete,
+            'Directeur de la publication : [À COMPLÉTER]': f'Directeur de la publication : {directeur}',
+            f'Directeur de la publication : {v["editeur"]}.': f'Directeur de la publication : {directeur}.',
+            '[À COMPLÉTER : nom, adresse et téléphone de l’hébergeur]':
+                m['hebergeur'] or 'le site est hébergé par son éditeur, sur son propre serveur',
+            '[À COMPLÉTER : date]': f'{jour} {MOIS[aujourdhui.tm_mon - 1]} {aujourdhui.tm_year}',
+            '[À COMPLÉTER : durée, 6 à 12 mois recommandés]': m['journaux'] or '12 mois au maximum',
+            ' [À COMPLÉTER : autres exclusions éventuelles.]': f' {m["exclusions"]}' if m['exclusions'] else '',
+            f'{identite}, France<br>': ', '.join(x for x in (v['editeur'], m['forme'], m['adresse'], v['ville'])
+                                                 if x) + f', France<br>\nSIRET : {m["siret"]}<br>'
+                                       + (f'\n{tva(m)[0].upper()}{tva(m)[1:]}<br>' if tva(m) else ''),
+            f'{identite}, éditeur': f'{v["editeur"]}, {m["adresse"]}, {v["ville"]}, éditeur',
+        })
+    for ancien, nouveau in table.items():
+        # Seules les exclusions, facultatives, peuvent disparaître.
+        if nouveau or 'exclusions' in ancien:
+            contenu = contenu.replace(ancien, nouveau)
+    if page == 'cgv' and '[À COMPLÉTER' not in contenu:
+        contenu = re.sub(r'<p class="hint">Projet à compléter[^<]*</p>\n?', '', contenu)
+    return contenu
 
 
 def publicite(site):
@@ -524,6 +614,7 @@ def construire(nom_modele, brouillon=None, ajouts=None, annoter=False, plans=Non
         noyau[f'public/{p["slug"]}.html'] = page_vide(p['titre'])
     infra = reglages_serveur(site)
     vente = reglages_boutique(site)
+    legales = mentions(site)
     for chemin, source in {**noyau, **propres}.items():
         if not est_texte(chemin):
             sortie[chemin] = source.read_bytes()
@@ -573,7 +664,7 @@ def construire(nom_modele, brouillon=None, ajouts=None, annoter=False, plans=Non
             contenu = serveur.appliquer(chemin, boutique.appliquer(chemin, contenu, vente), infra, v)
         except serveur.Invalide as e:
             raise Erreur(str(e)) from e
-        sortie[chemin] = contenu.encode('utf-8')
+        sortie[chemin] = completer_mentions(chemin, contenu, v, legales).encode('utf-8')
 
     for chemin, contenu in serveur.fichiers_ajoutes(infra, v).items():
         sortie[chemin] = contenu.encode('utf-8')
@@ -645,7 +736,7 @@ def restes(site, sortie):
 
 def generer(args):
     site, v, sortie = construire(args.modele)
-    ajouter_env(sortie, v, serveur.valeurs(args.modele))
+    ajouter_env(sortie, v, {**vendeur(site, v), **serveur.valeurs(args.modele)})
     cible = ecrire(v['identifiant'], sortie, args.forcer)
     print(f'{len(sortie)} fichiers dans {cible}')
     trouves = restes(site, sortie)

@@ -3,7 +3,7 @@ services:
   api:
     environment:
       NODE_ENV: development
-      PUBLISH_DIR: /publish
+      PUBLISH_DIR: ""  # « /publish » quand la production est une vitrine
     volumes:
       - ${PUBLISH_PATH:-${HOME}/maboutique-catalogue}:/publish
   web:

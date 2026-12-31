@@ -36,6 +36,10 @@ Ensuite : panneau de réglages à gauche, aperçu des vraies pages (avec des pro
 | 11. Serveur et Docker | Adresse du serveur, ports, ressources, images, conteneurs, nginx, sécurité, sauvegardes, redirections, services ajoutés, variables du `.env` |
 | 12. Télécharger | Ce qui reste à compléter (liens directs), avertissements, prévisualisation, téléchargement, consultation du code généré (lecture seule, sans le `.env`) |
 
+**Informations légales.** Dans « Ma boutique » : avec l'adresse et le SIRET, les `[À COMPLÉTER]` des pages légales sont remplis (`completer_mentions` dans `generateur.py`) et les variables `SELLER_*` ajoutées au `.env`. Un champ vide laisse son `[À COMPLÉTER]`. Domaine et contact sont repris partout.
+
+**Production.** Boutique complète par défaut ; « Serveur et Docker → Déploiement » permet la vitrine seule.
+
 **Secrets.** Facultatifs et masqués, ils restent dans le navigateur, qui les ajoute au `.env` du zip : ni envoyés au serveur, ni enregistrés, ni gardés dans le fichier projet. À saisir à nouveau après un rechargement.
 
 **Aperçu.** Les pages sont gardées par le navigateur du visiteur et affichées sous `/preview/` (service worker) : chacun a le sien, le serveur ne garde rien. Il faut HTTPS ou `127.0.0.1`, hors navigation privée.
@@ -94,7 +98,7 @@ Un exemple `modeles/exemple-<nom>/` apparaît sur la page d'accueil, dans la fam
 | `identifiant`, `depot` | Nom technique et nom du dépôt. Figer l'identifiant après la mise en service (sel de chiffrement) |
 | `domaine`, `contact` | Domaine sans `www`, adresse de contact |
 | `nom`, `enseigne` | Nom du site ; texte à côté du logo (le nom par défaut) |
-| `editeur` | `nom`, `ville` |
+| `editeur` | `nom`, `ville` ; facultatifs : `adresse`, `siret`, `forme`, `produits`, `delai`, `mediateur`, `tva_taux`, `tva_numero`, `exclusions`, `directeur`, `hebergeur`, `journaux` |
 | `serveur` | `ip_locale`, `autres_sites`, `selecteur_dkim` |
 | `infra` | Réglages Docker, nginx et déploiement différents du défaut, `redirections`, `services` (voir `serveur.py`) |
 | `boutique` | `pays`, `livraison` (tarifs de départ, prix en centimes), `retirees`, `mail_couleur`, `signature` (voir `boutique.py`) |

@@ -332,9 +332,10 @@ def archive(identifiant, sortie, fiche):
 
 def telecharger(demande):
     """Le zip et le texte du .env, auquel le navigateur ajoute les secrets avant de l'y ranger."""
-    _site, v, sortie = construire(demande)
+    site, v, sortie = construire(demande)
     valeurs = variables_saisies(demande)
-    env = g.serveur.fichier_env(sortie['.env.example'].decode('utf-8'), valeurs, v) if '.env.example' in sortie else ''
+    env = (g.serveur.fichier_env(sortie['.env.example'].decode('utf-8'), {**g.vendeur(site, v), **valeurs}, v)
+           if '.env.example' in sortie else '')
     return v['identifiant'], archive(v['identifiant'], sortie, projet(demande, valeurs)), env
 
 

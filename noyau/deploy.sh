@@ -6,6 +6,8 @@ NAME=${MABOUTIQUE_NAME:-maboutique}
 PROD=$HOME/$NAME-prod
 STAGING=$HOME/$NAME-staging
 CATALOG=$HOME/$NAME-catalogue
+# « boutique » : vente en ligne ; « vitrine » : catalogue publié depuis le test, sans compte ni commande.
+MODE_PROD=boutique
 
 usage() { echo "Usage : ./deploy.sh init | staging [branche] | prod" >&2; exit 2; }
 die() { echo "Erreur : $*" >&2; exit 1; }
@@ -65,8 +67,10 @@ deploy_prod() {
   [ -f "$PROD/.env" ] || die "lancer d'abord ./deploy.sh init"
   step "Déploiement production ($(git log -1 --format='%h %s'))"
   copy_files "$PROD"
-  rsync -lt --chmod=F644 docker-compose.vitrine.yml "$PROD/"
-  start "$PROD" 80 -p "$NAME-prod" -f docker-compose.yml -f docker-compose.vitrine.yml
+  local compose=docker-compose.prod.yml
+  [ "$MODE_PROD" = boutique ] || compose=docker-compose.vitrine.yml
+  rsync -lt --chmod=F644 "$compose" "$PROD/"
+  start "$PROD" 80 -p "$NAME-prod" -f docker-compose.yml -f "$compose"
   step "Production à jour : https://www.maboutique.example"
 }
 

@@ -17,6 +17,10 @@ const A_COMPLETER = [
   ['identite', 'domaine', (v) => v.endsWith('.example'), 'Votre nom de domaine'],
   ['identite', 'editeur', (v) => v === 'Éditeur Exemple', 'Le nom de l’éditeur (mentions légales)'],
   ['identite', 'ville', (v) => v.startsWith('00000'), 'La ville de l’éditeur'],
+  ['identite', 'legal_adresse', (v) => !v, 'Votre adresse (pages légales et factures)'],
+  ['identite', 'legal_siret', (v) => !v, 'Votre SIRET (pages légales et factures)'],
+  ['identite', 'legal_delai', (v) => !v, 'Le délai de préparation (conditions de vente)'],
+  ['identite', 'legal_mediateur', (v) => !v, 'Le médiateur de la consommation (obligatoire)'],
   ['serveur', 'ip_locale', (v) => v === '192.168.1.10', 'L’adresse locale de votre serveur'],
   ['catalogue', 'matiere', (v) => v === 'Matière à préciser', 'La matière des produits'],
 ];

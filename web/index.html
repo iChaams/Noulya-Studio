@@ -65,8 +65,24 @@
         <tr><th>Nom de la boutique</th><td><input name="nom" required></td></tr>
         <tr><th>Adresse du site<br><small>sans www, ex. maboutique.fr</small></th><td><input name="domaine" required></td></tr>
         <tr><th>E-mail de contact<br><small>pour vos clients</small></th><td><input name="contact" placeholder="contact@domaine"></td></tr>
-        <tr><th>Responsable du site<br><small>votre nom ou société</small></th><td><input name="editeur" required></td></tr>
+        <tr><th>Responsable du site<br><small>votre nom ou raison sociale</small></th><td><input name="editeur" required></td></tr>
         <tr><th>Sa ville<br><small>code postal et ville</small></th><td><input name="ville" required></td></tr>
+      </table>
+      <h2>Informations légales</h2>
+      <p class="aide">Pour vendre. Avec l'adresse et le SIRET, les pages légales et les factures sont remplies automatiquement. Faites relire les textes.</p>
+      <table class="reglages">
+        <tr><th>Adresse<br><small>numéro et rue</small></th><td><input name="legal_adresse" maxlength="200"></td></tr>
+        <tr><th>SIRET</th><td><input name="legal_siret" maxlength="17" inputmode="numeric" placeholder="14 chiffres"></td></tr>
+        <tr><th>Statut</th><td><input name="legal_forme" maxlength="200" placeholder="Entrepreneur individuel"></td></tr>
+        <tr><th>Ce que vous vendez</th><td><input name="legal_produits" maxlength="200" placeholder="des bougies"></td></tr>
+        <tr><th>Délai de préparation</th><td><input name="legal_delai" maxlength="200" placeholder="3 jours ouvrés"></td></tr>
+        <tr><th>Médiateur de la consommation<br><small>nom et coordonnées</small></th><td><input name="legal_mediateur" maxlength="200"></td></tr>
+        <tr><th>Taux de TVA<br><small>vide : non applicable</small></th><td><input name="legal_tva_taux" maxlength="4" placeholder="0"></td></tr>
+        <tr><th>Numéro de TVA</th><td><input name="legal_tva_numero" maxlength="20" placeholder="FR00000000000"></td></tr>
+        <tr data-avance><th>Exclusions du droit de rétractation</th><td><input name="legal_exclusions" maxlength="200"></td></tr>
+        <tr data-avance><th>Directeur de la publication</th><td><input name="legal_directeur" maxlength="200" placeholder="le responsable du site"></td></tr>
+        <tr data-avance><th>Hébergeur<br><small>nom, adresse, téléphone</small></th><td><input name="legal_hebergeur" maxlength="200" placeholder="votre propre serveur"></td></tr>
+        <tr data-avance><th>Conservation des journaux</th><td><input name="legal_journaux" maxlength="200" placeholder="12 mois au maximum"></td></tr>
       </table>
       <h2>Logo (facultatif, image SVG)</h2>
       <table class="liste"><tbody id="logo"></tbody></table>
@@ -195,7 +211,7 @@
       </div>
       <h2>Paiement et pages légales</h2>
       <div class="actions">
-        <button type="button" data-aller="serveur">Saisir mes clés de paiement et d'e-mail (facultatif)</button>
+        <button type="button" data-aller="serveur">Saisir mes clés Stripe, Mondial Relay et e-mail</button>
         <button type="button" data-aller="textes public/mentions-legales.html">Mentions légales</button>
         <button type="button" data-aller="textes public/cgv.html">Conditions de vente</button>
         <button type="button" data-aller="textes public/confidentialite.html">Confidentialité</button>

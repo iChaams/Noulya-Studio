@@ -29,8 +29,8 @@ La première fois, `init` crée les dossiers, les clés et les fichiers `.env`, 
 | --- | --- | --- |
 | le clone `maboutique-site` | Code Git, d'où partent les déploiements (ne rien y modifier sur le serveur). | — |
 | `~/maboutique-staging` | Site de test complet, avec administration. | `https://staging.maboutique.example` (réseau local) |
-| `~/maboutique-prod` | Site public en [mode vitrine](#mode-vitrine-production). | `https://www.maboutique.example` |
-| `~/maboutique-catalogue` | Annonces publiées du staging vers la production. | — |
+| `~/maboutique-prod` | Site public : boutique complète, ou [vitrine](#mode-vitrine-production) si choisie. | `https://www.maboutique.example` |
+| `~/maboutique-catalogue` | En mode vitrine : annonces publiées du staging vers la production. | — |
 
 Sans certificat, `init` en crée un auto-signé pour le staging ; remplacer `~/maboutique-staging/certs/staging.crt` et `staging.key` par un vrai (Let's Encrypt, défi DNS). `init` note l'adresse locale du serveur dans `LAN_IP` (`~/maboutique-staging/.env`) : la corriger si elle change.
 
@@ -49,7 +49,7 @@ Après fusion de la pull request dans `master` et vérification sur le staging :
 ```
 Déploie toujours `master`, après les tests. La base est migrée au démarrage.
 
-Les autres commandes Docker de ce guide se lancent dans `~/maboutique-prod` (ou `~/maboutique-staging`), avec `-p maboutique-prod` (ou `-p maboutique-staging`) ; en production, ajouter `-f docker-compose.yml -f docker-compose.vitrine.yml`.
+Les autres commandes Docker de ce guide se lancent dans `~/maboutique-prod` (ou `~/maboutique-staging`), avec `-p maboutique-prod` (ou `-p maboutique-staging`) ; en production, ajouter `-f docker-compose.yml -f docker-compose.prod.yml` (`docker-compose.vitrine.yml` en mode vitrine).
 
 ## Vérifier le serveur
 Après un redémarrage, une mise à jour ou un déploiement, depuis le clone :
@@ -131,6 +131,8 @@ Déjà réglées par Docker : ne pas les ajouter à `.env` en temps normal.
 | `HIBP_CHECK` | activé | `false` désactive le refus des mots de passe divulgués (tests). |
 
 ## Mode vitrine (production)
+Option (`MODE_PROD=vitrine` dans `deploy.sh`) ; par défaut, la production est la boutique complète.
+
 Catalogue, fiches, « La Maison », contact et pages légales seulement : ni compte, ni panier, ni commande, ni administration. Le catalogue est préparé sur le site de test puis **publié** depuis son administration (« Annonces » → chaque annonce porte son état : « Brouillon » avec le bouton « Publier », « Modifications à publier » avec « Publier », ou « En ligne » sans bouton). « Supprimer » propose de retirer une annonce publiée partout ou seulement de la production, qui reprend le changement en 10 secondes.
 
 | Variable | Où | Rôle |
@@ -149,7 +151,7 @@ Les annonces publiées sont déjà dans la base de production, avec les mêmes n
 ```sh
 docker compose -p maboutique-prod -f docker-compose.yml -f docker-compose.vitrine.yml exec api sh -c 'mkdir -p -m 700 /data/uploads && cp /catalogue/media/* /data/uploads/'
 ```
-`deploy.sh` devra ensuite être adapté avant tout nouveau déploiement : retirer le fichier vitrine de `deploy_prod`, choisir un port pour le tunnel (le `8080` par défaut est pris par le staging) et ne plus publier depuis le test (`PUBLISH_DIR`). Le catalogue se gère alors dans l'administration de production ; compléter d'abord son `.env` (administrateurs, Stripe, vendeur).
+Passer ensuite `MODE_PROD=boutique` dans `deploy.sh`, retirer `PUBLISH_DIR` du fichier `docker-compose.staging.yml` (dans le dépôt), compléter le `.env` de production (administrateurs, Stripe, vendeur) et redéployer. Le catalogue se gère alors dans l'administration de production.
 
 ## Développer en local
 Avec Node 22.5 ou plus, sans Docker :
@@ -204,7 +206,7 @@ docker run --rm -v "$PWD":/src:ro node:22-alpine sh -c "cp -r /src/package*.json
 La base et les photos sont dans le volume de données. Les commandes ci-dessous se lancent dans `~/maboutique-prod` (pour le staging : `~/maboutique-staging`, `-p maboutique-staging`, sans les `-f`). Sauvegarde (quelques secondes d'interruption) :
 ```sh
 cd ~/maboutique-prod
-dc="docker compose -p maboutique-prod -f docker-compose.yml -f docker-compose.vitrine.yml"
+dc="docker compose -p maboutique-prod -f docker-compose.yml -f docker-compose.prod.yml"
 mkdir -p ~/sauvegardes
 $dc stop api
 $dc cp api:/data ~/sauvegardes/maboutique-$(date +%F)
